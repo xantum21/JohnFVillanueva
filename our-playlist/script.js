@@ -188,7 +188,7 @@
     const hasLyrics = lyricInfo.views.some((view) => String(view.text || '').trim());
     const isInstrumental = track.uri === 'spotify:track:6m9mdoawCitwN8XKjpsBKb';
     lyricsButton.className = `stream-link lyrics-link${isInstrumental ? ' is-instrumental' : (hasLyrics ? ' is-ready' : ' is-pending')}`;
-    lyricsButton.textContent = isInstrumental ? 'Instrumental ♫' : (hasLyrics ? 'Lyrics ♡' : 'Lyrics · soon');
+    lyricsButton.textContent = isInstrumental ? 'Instrumental ♫' : (hasLyrics ? 'Lyrics ♡' : 'Lyrics in Spotify');
     lyricsButton.setAttribute('aria-label', isInstrumental ? `${track.title} is an instrumental track` : `View lyrics for ${track.title}`);
     if (isInstrumental) {
       lyricsButton.disabled = true;
@@ -303,7 +303,7 @@
     const isInstrumental = track.uri === 'spotify:track:6m9mdoawCitwN8XKjpsBKb';
     const playerLyricsButton = $('#player-lyrics');
     playerLyricsButton.setAttribute('aria-label', isInstrumental ? `${track.title} is an instrumental track` : `View lyrics for ${track.title}`);
-    playerLyricsButton.textContent = isInstrumental ? 'Instrumental ♫' : (hasLyrics ? 'Lyrics ♡' : 'Lyrics · soon');
+    playerLyricsButton.textContent = isInstrumental ? 'Instrumental ♫' : (hasLyrics ? 'Lyrics ♡' : 'Lyrics in Spotify');
     playerLyricsButton.classList.toggle('is-ready', hasLyrics && !isInstrumental);
     playerLyricsButton.classList.toggle('is-instrumental', isInstrumental);
     playerLyricsButton.disabled = isInstrumental;

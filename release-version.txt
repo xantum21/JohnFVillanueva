@@ -1,12 +1,7 @@
-JohnFVillanueva website release: 2026-09-10-v8.3
-
-Prepared for deployment on September 10, 2026.
+JohnFVillanueva website release: 2026-12-06-v10.0 (2027 design)
 
 Verification markers:
-- Life / Gaming: user-supplied rank artwork for Marvel Rivals Grandmaster, Tekken 8 Tekken King, StarCraft II Masters, and Pokémon Sword / Shield Master Ball Tier
-- Gaming history: Tekken 7 Vanquisher (2021) and Tekken 8 Tenryu with Jack-8 (2024)
-- Timeline archive: 91 dated entries across 2011–2026
-- Fanime Pokémon VGC semifinalist correctly remains under 2014
-- 2016 AMV history: one SacAnime entry and two Fanime entries
-- Public-facing timeline/recruiter meta commentary cleaned up
-- /our-playlist/ synchronized to standalone playlist v42 (superseding the v28 copy embedded in v8.2)
+- Home opens with "I'm a banker who speaks Japanese and vibe codes video games on the weekends."
+- Timeline is the interactive "Ride the line" map, starting in 2010
+- John-cade lists The Siege of Manila: 1574, Dino-Kart Racer 2, and Dino Kart Racer
+- No employer is named anywhere; no dating page, internal notes, or song lyrics are published

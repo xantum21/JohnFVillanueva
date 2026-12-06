@@ -3,3 +3,6 @@ __pycache__/
 .DS_Store
 .venv/
 tmp/
+
+# Large in-progress game builds stay out of git until they ship
+play/Battle of Manila/

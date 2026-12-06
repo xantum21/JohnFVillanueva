@@ -1,325 +1,139 @@
-#!/usr/bin/env python3
-"""Build the privacy-safe, ATS-friendly public resume linked from the site."""
+"""Build the public one-page résumé (employer-neutral).
 
+Run from the repo root:  python3 build-public-resume.py
+Writes assets/john-villanueva-resume.pdf (and a plain-text copy if a second path is given).
+After changing the text, also update the résumé text on resume.html.
+"""
+import os, sys
 from pathlib import Path
-
 from reportlab.lib.colors import HexColor
 from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import letter
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Frame, Paragraph, Spacer
 
+PDF = sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parent / "assets" / "john-villanueva-resume.pdf")
+TXT = sys.argv[2] if len(sys.argv) > 2 else os.devnull
+NAVY, RED, GOLD, INK, MUTED, LINE = (HexColor(c) for c in ("#102A34", "#A43A42", "#D7A85A", "#243238", "#5C5B56", "#D8D0C4"))
+D = "/usr/share/fonts/truetype/dejavu/"
+pdfmetrics.registerFont(TTFont("R", D + "DejaVuSans.ttf"))
+pdfmetrics.registerFont(TTFont("B", D + "DejaVuSans-Bold.ttf"))
+pdfmetrics.registerFont(TTFont("S", D + "DejaVuSerif-Bold.ttf"))
+pdfmetrics.registerFontFamily("R", normal="R", bold="B", italic="R", boldItalic="B")
 
-ROOT = Path(__file__).resolve().parent
-OUTPUT = ROOT / "assets" / "john-villanueva-resume.pdf"
+NAME = "JOHN F. VILLANUEVA"
+HEADLINE = "Associate Banker | Business Banking Background | East Bay, California"
+CONTACT = "johnfvillanueva.com/contact.html  |  linkedin.com/in/johnfvillanueva"
 
-PAPER = HexColor("#FBF8F2")
-NAVY = HexColor("#102A34")
-RED = HexColor("#A43A42")
-GOLD = HexColor("#D7A85A")
-INK = HexColor("#243238")
-MUTED = HexColor("#5C5B56")
-LINE = HexColor("#D8D0C4")
+# (section title, [items]); item = ("p", text) | ("role", title, meta, [bullets])
+SECTIONS = [
+    ("Profile", [
+        ("p", "Associate Banker with business-banking experience at PNC and finance coursework from Harvard Business "
+              "School Online and Babson College. Building toward commercial credit for healthcare and tech companies, with a strong interest in payments and fintech. "
+              "Japanese speaker (JLPT N4) with community involvement in Houston and the Bay Area."),
+    ]),
+    ("Banking Experience", [
+        ("role", "Associate Banker", "Retail banking, East Bay, CA | November 2026-Present", [
+            "Help customers with transactions and account questions and connect them with specialist colleagues when they need more help.",
+        ]),
+        ("role", "Business Banking Development Associate - PNC Bank", "Houston, TX | August 2022-September 2023", [
+            "Supported six business banking relationship managers whose clients included companies with $1 million to $5 million in annual revenue.",
+            "Connected clients with lending, treasury, and merchant-services specialists; tracked activity in Salesforce; rotated through underwriting and shadowed healthcare banking.",
+            "Earned PNC Certified Minority Business Advocate (2022) and Certified Women's Business Advocate (2023) designations.",
+        ]),
+    ]),
+    ("Earlier Experience", [
+        ("p", "<b>Lead Web Development Associate</b>, 3STEPS4WARD (2023) | <b>Marketing Director</b>, COPMORE Partners (2021) | "
+              "<b>Japanese Teaching Assistant and Tutor</b>, CSU East Bay (2021-2022) | <b>Customer Service Supervisor III</b>, "
+              "Fry's Electronics (2018-2019; promoted to supervisor within three weeks)"),
+    ]),
+    ("Education", [
+        ("p", "<b>BS Business Administration, Marketing Management</b> - California State University, East Bay | 2022 | GPA 3.82 | "
+              "Minor in Japanese Language and Culture | President, American Marketing Association chapter"),
+        ("p", "<b>Bachelor of Science in Nursing coursework</b> - Nightingale College | 2024-Present | GPA 3.84 | Sigma Theta Tau International"),
+        ("p", "<b>Associate of Liberal Arts, Honors</b> - Los Medanos College | 2015 | Honors Scholar"),
+    ]),
+    ("Certificates", [
+        ("p", "<b>Harvard Business School Online</b> - Certificate of Specialization in Finance and Accounting (2022): Leading with Finance, "
+              "Financial Accounting, Alternative Investments"),
+        ("p", "<b>HarvardX</b> - Leadership and Communication (2024); Leading in a Remote Environment (2024)"),
+        ("p", "<b>Cornell University (eCornell)</b> - Digital Marketing (2023) | <b>Babson College</b> - Fundamentals of Financial Analysis | "
+              "<b>Indiana University</b> - Personal Finance"),
+    ]),
+    ("Languages and Community", [
+        ("p", "<b>Languages:</b> English (native); Japanese (JLPT N4); Mandarin (HSK 2); Tagalog and Spanish (beginner)"),
+        ("p", "Filipino Young Professionals of Houston, member (2022-2023) | Houston Japanese-language meetup, now Houston Nihongo Kai (2022-2023) | "
+              "Tokyo Night Festival, guest services volunteer (2022) | CSU East Bay American Language Program and Global Academy, "
+              "speaking volunteer (2021-2022)"),
+    ]),
+    ("Honors and Skills", [
+        ("p", "Honors research presentations at Stanford University (2015) and UC Berkeley (2018); Smith Center Pitch Day finalist (2022); "
+              "1st place, intramural speech competition (2015)"),
+        ("p", "Relationship management | Credit and lending fundamentals | Treasury and merchant services exposure | Salesforce | "
+              "Google Ads | WordPress | Webflow | Adobe Creative Suite"),
+    ]),
+]
 
-FONT_DIR = Path("/usr/share/fonts/truetype/dejavu")
-FONT_REGULAR = "DejaVuSans"
-FONT_BOLD = "DejaVuSans-Bold"
-FONT_DISPLAY = "DejaVuSerif-Bold"
+def plain(text):
+    import re
+    return re.sub(r"<[^>]+>", "", text)
 
+# ------------------------------------------------------------------ text version
+lines = [NAME, HEADLINE, CONTACT, ""]
+for title, items in SECTIONS:
+    lines.append(title.upper())
+    for it in items:
+        if it[0] == "p":
+            lines.append(plain(it[1]))
+        else:
+            lines += [f"{it[1]}", it[2]] + [f"- {b}" for b in it[3]]
+    lines.append("")
+lines.append("Public résumé | Contact: johnfvillanueva.com/contact.html | Updated December 6, 2026")
+open(TXT, "w", encoding="utf-8").write("\n".join(lines))
 
-def register_fonts():
-    """Embed stable fonts so the PDF renders consistently."""
-    pdfmetrics.registerFont(TTFont(FONT_REGULAR, FONT_DIR / "DejaVuSans.ttf"))
-    pdfmetrics.registerFont(TTFont(FONT_BOLD, FONT_DIR / "DejaVuSans-Bold.ttf"))
-    pdfmetrics.registerFont(TTFont(FONT_DISPLAY, FONT_DIR / "DejaVuSerif-Bold.ttf"))
+# ------------------------------------------------------------------ PDF
+c = Canvas(PDF, pagesize=letter, pageCompression=1)
+c.setTitle("John F. Villanueva - Public Resume"); c.setAuthor("John F. Villanueva")
+c.setSubject("Banking, business, education, certificates, languages, and community")
+c.setFillColor(NAVY); c.setFont("S", 20.5); c.drawString(38, 750, NAME)
+c.setFillColor(INK); c.setFont("B", 9.4); c.drawString(38, 733, HEADLINE)
+c.setFillColor(MUTED); c.setFont("R", 7.9); c.drawString(38, 718, CONTACT)
+w1 = stringWidth("johnfvillanueva.com/contact.html", "R", 7.9)
+c.linkURL("https://johnfvillanueva.com/contact.html", (38, 716, 38 + w1, 727), relative=0)
+x2 = 38 + stringWidth("johnfvillanueva.com/contact.html  |  ", "R", 7.9)
+c.linkURL("https://www.linkedin.com/in/johnfvillanueva/", (x2, 716, x2 + stringWidth("linkedin.com/in/johnfvillanueva", "R", 7.9), 727), relative=0)
+c.setStrokeColor(NAVY); c.setLineWidth(1.4); c.line(36, 705, 576, 705)
+c.setStrokeColor(GOLD); c.setLineWidth(3); c.line(36, 705, 132, 705)
 
-
-def section(title, items, styles):
-    return [
-        Paragraph(title.upper(), styles["section"]),
-        Spacer(1, 2.5),
-        *items,
-        Spacer(1, 5.5),
-    ]
-
-
-def role(title, meta, bullets, styles):
-    return [
-        Paragraph(title, styles["role"]),
-        Paragraph(meta, styles["meta"]),
-        Spacer(1, 1.5),
-        *(Paragraph(text, styles["bullet"]) for text in bullets),
-        Spacer(1, 3.5),
-    ]
-
-
-def build_resume(output_path=OUTPUT):
-    register_fonts()
-    output_path = Path(output_path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-
-    canvas = Canvas(str(output_path), pagesize=letter, pageCompression=1)
-    canvas.setTitle("John Villanueva - ATS-Friendly Public Resume")
-    canvas.setAuthor("John Villanueva")
-    canvas.setCreator("build-public-resume.py")
-    canvas.setSubject(
-        "Nursing, patient care, education, credentials, business, leadership, and professional capabilities"
-    )
-
-    page_width, page_height = letter
-    canvas.setFillColor(PAPER)
-    canvas.rect(0, 0, page_width, page_height, stroke=0, fill=1)
-
-    # A single left-to-right header keeps extraction order linear for ATS tools.
-    canvas.setFillColor(NAVY)
-    canvas.setFont(FONT_DISPLAY, 20.5)
-    canvas.drawString(38, 750, "JOHN VILLANUEVA")
-    canvas.setFillColor(INK)
-    canvas.setFont(FONT_BOLD, 9.2)
-    canvas.drawString(38, 733, "BSN Candidate | California CNA | Former Business Banking Associate")
-    canvas.setFillColor(MUTED)
-    canvas.setFont(FONT_REGULAR, 7.8)
-    contact = "johnfvillanueva.com/contact.html  |  linkedin.com/in/johnfvillanueva"
-    canvas.drawString(38, 718, contact)
-    contact_width = stringWidth("johnfvillanueva.com/contact.html", FONT_REGULAR, 7.8)
-    canvas.linkURL(
-        "https://johnfvillanueva.com/contact.html",
-        (38, 716, 38 + contact_width, 727),
-        relative=0,
-    )
-    linkedin_x = 38 + stringWidth(
-        "johnfvillanueva.com/contact.html  |  ", FONT_REGULAR, 7.8
-    )
-    canvas.linkURL(
-        "https://www.linkedin.com/in/johnfvillanueva/",
-        (
-            linkedin_x,
-            716,
-            linkedin_x + stringWidth("linkedin.com/in/johnfvillanueva", FONT_REGULAR, 7.8),
-            727,
-        ),
-        relative=0,
-    )
-
-    canvas.setStrokeColor(NAVY)
-    canvas.setLineWidth(1.4)
-    canvas.line(36, 705, 576, 705)
-    canvas.setStrokeColor(GOLD)
-    canvas.setLineWidth(3)
-    canvas.line(36, 705, 132, 705)
-
-    base = getSampleStyleSheet()
-    styles = {
-        "body": ParagraphStyle(
-            "Body",
-            parent=base["BodyText"],
-            fontName=FONT_REGULAR,
-            fontSize=8.0,
-            leading=10.2,
-            textColor=INK,
-            spaceAfter=2.2,
-            alignment=TA_LEFT,
-        ),
-        "section": ParagraphStyle(
-            "Section",
-            parent=base["Heading3"],
-            fontName=FONT_BOLD,
-            fontSize=8.8,
-            leading=10.4,
-            textColor=RED,
-            spaceBefore=0,
-            spaceAfter=0,
-        ),
-        "role": ParagraphStyle(
-            "Role",
-            parent=base["Heading4"],
-            fontName=FONT_BOLD,
-            fontSize=9.0,
-            leading=10.6,
-            textColor=NAVY,
-            spaceAfter=0,
-        ),
-        "meta": ParagraphStyle(
-            "Meta",
-            parent=base["BodyText"],
-            fontName=FONT_REGULAR,
-            fontSize=7.4,
-            leading=8.8,
-            textColor=MUTED,
-            spaceAfter=0,
-        ),
-        "bullet": ParagraphStyle(
-            "Bullet",
-            parent=base["BodyText"],
-            fontName=FONT_REGULAR,
-            fontSize=7.7,
-            leading=9.7,
-            textColor=INK,
-            leftIndent=10,
-            firstLineIndent=-7,
-            bulletIndent=0,
-            spaceAfter=1.1,
-        ),
-        "compact": ParagraphStyle(
-            "Compact",
-            parent=base["BodyText"],
-            fontName=FONT_REGULAR,
-            fontSize=7.65,
-            leading=9.6,
-            textColor=INK,
-            spaceAfter=1.5,
-        ),
-    }
-
-    flow = []
-    flow.extend(
-        section(
-            "Professional Summary",
-            [
-                Paragraph(
-                    "California Certified Nursing Assistant and BSN candidate with "
-                    "1,000+ hours of paid CNA bedside care. Supervised BSN clinical practice "
-                    "is documented separately. Brings an earlier foundation in business "
-                    "banking, marketing, leadership, technology, and client service.",
-                    styles["body"],
-                ),
-                Paragraph(
-                    "Known for clear communication, adaptability, practical systems thinking, "
-                    "and respectful patient-centered care.",
-                    styles["body"],
-                ),
-            ],
-            styles,
-        )
-    )
-    flow.extend(
-        section(
-            "Healthcare Experience",
-            [
-                *role(
-                    "Certified Nursing Assistant - Rosewood Post Acute",
-                    "Pleasant Hill, CA | January 2026-Present",
-                    [
-                        "<bullet>&bull;</bullet>Provide direct resident care including activities of daily living, mobility, transfers, repositioning, toileting, feeding, hygiene, comfort, vital signs, and intake/output observations.",
-                        "<bullet>&bull;</bullet>Report changes in condition and support accurate handoff, PointClickCare workflows, infection prevention, fall prevention, skin safety, rehabilitation, and discharge readiness.",
-                    ],
-                    styles,
-                ),
-                *role(
-                    "Student Nurse / Clinical Nursing Student",
-                    "Nightingale College supervised clinical practice | 2024-Present",
-                    [
-                        "<bullet>&bull;</bullet>Develop clinical judgment through assessment, SBAR, medication workflow, patient teaching, care planning, safety, and interdisciplinary communication.",
-                        "<bullet>&bull;</bullet>Supervised experience includes head-to-toe assessment, wound and urostomy care, insulin administration, IV discontinuation, nebulizer treatment, and mobility support.",
-                    ],
-                    styles,
-                ),
-            ],
-            styles,
-        )
-    )
-    flow.extend(
-        section(
-            "Education and RN Path",
-            [
-                Paragraph(
-                    "<b>Bachelor of Science in Nursing</b> - Nightingale College | Expected April 2027 | GPA 3.84 | Sigma Theta Tau, inducted August 2026",
-                    styles["compact"],
-                ),
-                Paragraph(
-                    "<b>BS Business Administration</b> - California State University, East Bay | 2022 | GPA 3.82 | Marketing Management | Japanese Language and Culture minor | AMA chapter president",
-                    styles["compact"],
-                ),
-                Paragraph(
-                    "<b>Associate of Liberal Arts / Honors</b> - Los Medanos College | 2015 | GPA 3.5 | Math and Science; Arts and Humanities; Behavioral and Social Sciences; Honors Scholar",
-                    styles["compact"],
-                ),
-                Paragraph(
-                    "<b>RN path:</b> Plans to take the NCLEX-RN in May-June 2027 after graduation. Seeking a structured new-graduate RN residency following licensure in Summer 2027; Bay Area and Sacramento region; night and rotating schedules welcome.",
-                    styles["compact"],
-                ),
-            ],
-            styles,
-        )
-    )
-    flow.extend(
-        section(
-            "Credentials",
-            [
-                Paragraph(
-                    "California Certified Nursing Assistant - Active | AHA BLS Provider - Current<br/>ACLS &amp; PALS - Current | Basic EKG Interpretation - Completed",
-                    styles["compact"],
-                ),
-                Paragraph(
-                    "Additional training: dementia care, infection control, HIPAA, resident safety, and medication-safety education.",
-                    styles["compact"],
-                ),
-            ],
-            styles,
-        )
-    )
-    flow.extend(
-        section(
-            "Earlier Business and Leadership Experience",
-            [
-                Paragraph(
-                    "<b>Business Banking Development Associate, PNC Bank | 2022-2023:</b> Supported business bankers and established small-business clients through relationship management, lending and treasury exposure, confidential document coordination, CRM/Salesforce tracking, and service issue resolution.",
-                    styles["compact"],
-                ),
-                Paragraph(
-                    "<b>Selected earlier roles:</b> Lead Web Development Associate, 3STEPS4WARD (2023); Marketing Director, COPMORE Partners (2021); Customer Service Supervisor III, Fry's Electronics (2018-2019).",
-                    styles["compact"],
-                ),
-            ],
-            styles,
-        )
-    )
-    flow.extend(
-        section(
-            "Core Skills, Projects, and Recognition",
-            [
-                Paragraph(
-                    "Direct patient care | Therapeutic communication | Vital signs | Clinical observation | SBAR | Safe transfers | Infection prevention | PointClickCare exposure | Patient teaching | Client service | Leadership | CRM/Salesforce | Japanese language | Digital projects",
-                    styles["compact"],
-                ),
-                Paragraph(
-                    "Built a multi-route nursing pharmacology practice tool with answer rationales and a broader 23-experience browser library. Honors research presentations at Stanford University and UC Berkeley; Smith Center Pitch Day competition finalist; American Marketing Association chapter president.",
-                    styles["compact"],
-                ),
-            ],
-            styles,
-        )
-    )
-
-    body_frame = Frame(
-        38,
-        45,
-        536,
-        650,
-        leftPadding=0,
-        rightPadding=0,
-        topPadding=0,
-        bottomPadding=0,
-    )
-    body_frame.addFromList(flow, canvas)
-    if flow:
-        raise RuntimeError(f"Resume content overflowed its one-page frame ({len(flow)} blocks remain)")
-
-    canvas.setStrokeColor(LINE)
-    canvas.setLineWidth(0.6)
-    canvas.line(36, 35, 576, 35)
-    canvas.setFillColor(MUTED)
-    canvas.setFont(FONT_REGULAR, 6.7)
-    canvas.drawString(36, 23, "Public resume | Contact: johnfvillanueva.com/contact.html")
-    canvas.drawRightString(576, 23, "Updated August 17, 2026 | Verification available to employers")
-
-    canvas.save()
-    return output_path
-
-
-if __name__ == "__main__":
-    print(build_resume())
+st = {
+    "sec": ParagraphStyle("sec", fontName="B", fontSize=9.6, leading=11.6, textColor=RED),
+    "role": ParagraphStyle("role", fontName="B", fontSize=9.8, leading=11.8, textColor=NAVY),
+    "meta": ParagraphStyle("meta", fontName="R", fontSize=8.1, leading=9.8, textColor=MUTED),
+    "bul": ParagraphStyle("bul", fontName="R", fontSize=8.7, leading=11.2, textColor=INK, leftIndent=10, firstLineIndent=-7, spaceAfter=1.2),
+    "p": ParagraphStyle("p", fontName="R", fontSize=8.7, leading=11.3, textColor=INK, spaceAfter=2.0, alignment=TA_LEFT),
+}
+flow = []
+for title, items in SECTIONS:
+    flow += [Paragraph(title.upper(), st["sec"]), Spacer(1, 2.5)]
+    for it in items:
+        if it[0] == "p":
+            flow.append(Paragraph(it[1].replace("&", "&amp;").replace("&amp;amp;", "&amp;"), st["p"]))
+        else:
+            flow += [Paragraph(it[1], st["role"]), Paragraph(it[2], st["meta"]), Spacer(1, 1.5)]
+            flow += [Paragraph("<bullet>&bull;</bullet>" + b, st["bul"]) for b in it[3]]
+            flow.append(Spacer(1, 3))
+    flow.append(Spacer(1, 6))
+frame = Frame(38, 45, 536, 650, leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+frame.addFromList(flow, c)
+if flow:
+    raise SystemExit(f"résumé overflowed one page ({len(flow)} blocks left)")
+c.setStrokeColor(LINE); c.setLineWidth(0.6); c.line(36, 35, 576, 35)
+c.setFillColor(MUTED); c.setFont("R", 6.8)
+c.drawString(36, 23, "Public résumé | Contact: johnfvillanueva.com/contact.html")
+c.drawRightString(576, 23, "Updated December 6, 2026")
+c.save()
+print("built", PDF)
