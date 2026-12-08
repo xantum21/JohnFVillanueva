@@ -32,8 +32,8 @@ CONTACT = "johnfvillanueva.com/contact.html  |  linkedin.com/in/johnfvillanueva"
 # (section title, [items]); item = ("p", text) | ("role", title, meta, [bullets])
 SECTIONS = [
     ("Profile", [
-        ("p", "Associate Banker with business-banking experience at PNC and finance coursework from Harvard Business "
-              "School Online and Babson College. Building toward commercial credit for healthcare and tech companies, with a strong interest in payments and fintech. "
+        ("p", "Associate Banker in retail banking with PNC business banking experience and finance coursework from Harvard Business "
+              "School Online and Babson College. Building toward commercial credit for healthcare and tech companies, with interests in payments and fintech. "
               "Japanese speaker (JLPT N4) with community involvement in Houston and the Bay Area."),
     ]),
     ("Banking Experience", [
@@ -42,7 +42,8 @@ SECTIONS = [
         ]),
         ("role", "Business Banking Development Associate - PNC Bank", "Houston, TX | August 2022-September 2023", [
             "Supported a team of business bankers whose clients included companies with $1 million to $5 million in annual revenue.",
-            "Connected clients with lending, treasury, and merchant-services specialists; tracked activity in Salesforce; rotated through underwriting and shadowed healthcare banking.",
+            "Worked regularly with teams in underwriting, treasury management, merchant services and payments, healthcare banking, and commercial banking.",
+            "Connected clients with lending, treasury, and merchant services specialists and tracked activity in Salesforce. Rotated through underwriting and shadowed healthcare banking.",
             "Earned PNC Certified Minority Business Advocate (2022) and Certified Women's Business Advocate (2023) designations.",
         ]),
     ]),

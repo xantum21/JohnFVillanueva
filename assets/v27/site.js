@@ -1286,6 +1286,7 @@ function mountArchive(page) {
     "body": "Supported a team of business bankers in Texas, connected clients with banking specialists, and rotated through underwriting.",
     "details": [
       "The team served companies with $1 million to $5 million in annual revenue.",
+      "Worked regularly with treasury management, merchant services and payments, healthcare banking, and commercial banking teams.",
       "Worked with Salesforce and coordinated lending, treasury and merchant-services referrals.",
       "Earned the PNC Certified Minority Business Advocate and Certified Women’s Business Advocate recognitions."
     ],
@@ -1914,7 +1915,7 @@ function mountArchive(page) {
     "org": "Retail banking · East Bay, California",
     "type": "Retail branch banking",
     "date": "November 2026–present",
-    "body": "Returned to banking, helping customers with everyday banking and connecting them with specialist colleagues.",
+    "body": "Helps customers with everyday banking at a retail branch and connects them with specialist colleagues.",
     "details": [
       "Interested in commercial credit for healthcare and tech companies, and in payments and fintech."
     ],
