@@ -1283,9 +1283,9 @@ function mountArchive(page) {
     "org": "PNC Bank",
     "type": "Business Banking",
     "date": "August 2022–September 2023",
-    "body": "Supported six business banking relationship managers in Texas, connected clients with banking specialists, and rotated through underwriting.",
+    "body": "Supported a team of business bankers in Texas, connected clients with banking specialists, and rotated through underwriting.",
     "details": [
-      "The relationship managers served companies with $1 million to $5 million in annual revenue.",
+      "The team served companies with $1 million to $5 million in annual revenue.",
       "Worked with Salesforce and coordinated lending, treasury and merchant-services referrals.",
       "Earned the PNC Certified Minority Business Advocate and Certified Women’s Business Advocate recognitions."
     ],

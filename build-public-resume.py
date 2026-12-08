@@ -41,7 +41,7 @@ SECTIONS = [
             "Help customers with transactions and account questions and connect them with specialist colleagues when they need more help.",
         ]),
         ("role", "Business Banking Development Associate - PNC Bank", "Houston, TX | August 2022-September 2023", [
-            "Supported six business banking relationship managers whose clients included companies with $1 million to $5 million in annual revenue.",
+            "Supported a team of business bankers whose clients included companies with $1 million to $5 million in annual revenue.",
             "Connected clients with lending, treasury, and merchant-services specialists; tracked activity in Salesforce; rotated through underwriting and shadowed healthcare banking.",
             "Earned PNC Certified Minority Business Advocate (2022) and Certified Women's Business Advocate (2023) designations.",
         ]),
