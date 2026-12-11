@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coin Drop: Cash Quiz Arcade | John-Cade</title>
+<meta name="description" content="Learn to recognize every U.S. coin and bill, from dimes to State Quarters to the $2 bill. A John-Cade arcade game.">
+<link rel="canonical" href="https://johnfvillanueva.com/play/coin-drop/">
+<link rel="icon" href="/assets/v27/img/c233e7484a.svg">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="rain" id="rain" aria-hidden="true"></div>
+<div class="app"><a class="exit-arcade" href="/play/john-cade/">← John-Cade</a>
+
+  <!-- TITLE -->
+  <section class="screen on" id="title">
+    <h1 class="logo">COIN<br>DROP<small>CASH QUIZ ARCADE</small></h1>
+    <div id="titleCoins" aria-hidden="true"></div>
+    <button class="start-btn" id="startBtn"><span class="blink">PLAY COIN DROP</span></button>
+    <p class="credit"><button class="first-shift" data-topic="first">New to U.S. coins? Start here →</button></p>
+  </section>
+
+  <!-- MENU -->
+  <section class="screen" id="menu">
+    <div class="top-bar">
+      <div class="mini-logo">COIN DROP</div>
+      <div class="toggles">
+        <button class="tog" data-tog="music" aria-label="Toggle music">♪ Music</button>
+        <button class="tog" data-tog="sfx" aria-label="Toggle sound effects">🔊 SFX</button>
+      </div>
+    </div>
+    <div class="menu-list">
+      <button class="big-btn" data-topic="first"><div class="ic">¢</div><div><b>FIRST SHIFT</b><span>Meet the penny, nickel, dime, and quarter in eight untimed photo questions.</span></div></button>
+      <button class="big-btn" data-go="arcade"><div class="ic">🕹️</div><div><b>ARCADE RUN</b><span>3 lives and a timer. It starts with the basics and gets harder. Build combos for big points.</span></div></button>
+      <button class="big-btn" data-go="study"><div class="ic">📚</div><div><b>STUDY MODE</b><span>No timer. Pick a topic and get an explanation after every answer.</span></div></button>
+      <button class="big-btn" data-go="guide"><div class="ic">🔍</div><div><b>MONEY GUIDE</b><span>Every coin and bill, drawn to scale, plus a teller cheat sheet.</span></div></button>
+    </div>
+    <p class="best-line">HIGH SCORE <b id="bestMenu">0</b></p>
+  </section>
+
+  <!-- STUDY PICK -->
+  <section class="screen" id="studyPick">
+    <div class="top-bar"><button class="back-btn" data-back="menu">◀ Menu</button><div class="mini-logo">STUDY</div></div>
+    <h2 class="section-title">PICK A TOPIC</h2>
+    <div class="menu-list" id="topicList"></div>
+  </section>
+
+  <!-- GAME -->
+  <section class="screen" id="game">
+    <div class="hud">
+      <button class="back-btn" id="quitBtn" aria-label="Quit to menu">✕</button>
+      <div class="score" id="hudScore">0<small id="hudSub">SCORE</small></div>
+      <div class="lives" id="hudLives">❤❤❤</div>
+    </div>
+    <div class="timer" id="timer"><i id="timerFill"></i></div>
+    <div class="combo" id="combo"></div>
+    <div id="qWrap">
+      <p class="prompt" id="prompt" tabindex="-1"></p>
+      <div class="stage" id="stage"></div>
+      <div class="choices" id="choices"></div>
+      <details id="quick-guide" hidden><summary>Coin reference</summary><div id="quick-coins"></div></details>
+      <div class="tools"><button class="tool" id="hintBtn">💡 Hint</button><button class="tog" data-tog="music" aria-label="Toggle music">♪ Music</button><button class="tog" data-tog="sfx" aria-label="Toggle sound effects">SFX</button></div>
+      <div class="feedback" id="feedback" role="status"><h3 id="fbTitle"></h3><p id="fbText"></p><button class="next-btn" id="nextBtn">NEXT ▶</button></div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="screen" id="result">
+    <div class="result-card">
+      <h2 id="resTitle">GAME OVER</h2>
+      <div class="new-best" id="resBest"></div>
+      <div class="big" id="resScore">0</div>
+      <div class="stats" id="resStats"></div>
+    </div>
+    <div class="missed" id="resMissed"></div>
+    <button class="next-btn retry" id="retryBtn" hidden>RETRY MISSED</button>
+    <div class="row-btns"><button class="next-btn" id="againBtn">PLAY AGAIN</button><button class="next-btn" style="background:var(--yellow);box-shadow:0 4px 0 #a88a10" data-back="menu">MENU</button></div>
+  </section>
+
+  <!-- GUIDE -->
+  <section class="screen" id="guide">
+    <div class="top-bar"><button class="back-btn" data-back="menu">◀ Menu</button><div class="mini-logo">MONEY GUIDE</div></div>
+    <div class="tabs" id="guideTabs"></div>
+    <div id="guideBody"></div>
+    <p class="foot-note">Everyday coin and bill photos come from the <a href="https://www.usmint.gov/news/image-library/circulating">U.S. Mint</a> and <a href="https://www.uscurrency.gov/denominations">U.S. Currency Education Program</a>. Special designs and masked bills use illustrations. Coin sizes are relative.</p>
+  </section>
+</div>
+
+  <noscript>Turn on JavaScript to play Coin Drop.</noscript>
+<script src="game.js"></script>
+</body></html>
