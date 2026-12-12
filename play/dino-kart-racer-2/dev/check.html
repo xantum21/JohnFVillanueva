@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Dino-Kart Racer 2 · balance check</title>
+<style>body{font-family:system-ui,sans-serif;background:#122c37;color:#fff5d8;margin:24px;max-width:960px}h1{font-size:22px}h2{font-size:15px;margin-top:26px;color:#ffcf61}p{color:#c9d9d6;line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #ffffff22;padding:5px 8px;text-align:left}th{color:#b4c9c5}button{font:inherit;font-weight:800;padding:10px 16px;border-radius:9px;border:0;background:#ffcf61;color:#182629;cursor:pointer}</style>
+</head><body>
+<h1>Dino-Kart Racer 2 · balance check</h1>
+<p>This page runs whole races with an autopilot, no graphics, and reports where it finishes. The autopilot never brakes and follows a fixed racing line, so compare numbers between builds rather than reading them as human lap times.
+Targets used when tuning: on Classic every style wins; on Expert the steady style does not win, nitro wins narrowly and nitro + drifts wins comfortably; on Extinction only nitro + drifts is competitive.</p>
+<button id="go">Run the check (about a minute)</button> <span id="status"></span>
+<div id="out"></div>
+<script src="../js/util.js"></script>
+<script src="../js/track.js"></script>
+<script src="../js/tracks.js"></script>
+<script src="../js/roster.js"></script>
+<script src="../js/race.js"></script>
+<script src="autopilot.js"></script>
+<script src="check.js"></script>
+</body></html>

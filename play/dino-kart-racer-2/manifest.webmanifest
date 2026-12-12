@@ -1,0 +1,16 @@
+{
+  "name": "Dino-Kart Racer 2: Fossil Rush",
+  "short_name": "Dino-Kart 2",
+  "description": "A prehistoric kart racer with eight dinosaur racers and four tracks.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#203c42",
+  "theme_color": "#122c37",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
