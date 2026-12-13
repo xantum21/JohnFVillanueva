@@ -807,7 +807,7 @@ const GUIDE_TABS = {
 };
 function guideCoins(){
   const fronts = [...BASIC_FRONT].sort((a,b)=>a.mm-b.mm);
-  const lineup = `<p>One dollar has 100 cents. A peso has 100 sentimo. The units divide the same way; their exchange values differ.</p><div class="lineup">${fronts.map(c=>`<figure>${coinSVG(c,3.2)}<figcaption><b>${COIN_NAME[c.v]}</b>${fmt(c.v)} · ${c.mm} mm</figcaption></figure>`).join("")}</div>
+  const lineup = `<p>One dollar has 100 cents.</p><div class="lineup">${fronts.map(c=>`<figure>${coinSVG(c,3.2)}<figcaption><b>${COIN_NAME[c.v]}</b>${fmt(c.v)} · ${c.mm} mm</figcaption></figure>`).join("")}</div>
   <p class="foot-note" style="margin:0 0 12px">From smallest to largest. The dime is the smallest coin but worth more than the penny and nickel.</p>`;
   const cards = [1,5,10,25,50,100].map(v=>{
     const f = BASIC.find(c=>c.v===v && c.side==="front"), b = BASIC.find(c=>c.v===v && c.side==="back");
