@@ -42,7 +42,7 @@ const COINS = [
    hint:"Look for Ida B. Wells and 25¢",
    fact:"\"QUARTER DOLLAR\" = 25¢. Many different backs exist (states, parks, famous women), but the value is always 25¢."},
   {id:"half", tier:"basic", v:50, name:"Half Dollar", metal:"silver", mm:30.61, edge:"reeded", side:"front", bust:"tuft", face:"L",
-   top:"LIBERTY", bottom:"IN GOD WE TRUST · 2017", who:"John F. Kennedy",
+   top:"LIBERTY", bottom:"IN GOD WE TRUST · 2013", who:"John F. Kennedy",
    hint:"Big silver coin · front: John F. Kennedy",
    fact:"The half dollar (50¢) is big and rarely seen in stores, but it's real money and banks can order it."},
   {id:"half_b", tier:"basic", v:50, name:"Half Dollar (back)", metal:"silver", mm:30.61, edge:"reeded", side:"back", icon:"seal",
@@ -50,7 +50,7 @@ const COINS = [
    hint:"Says HALF DOLLAR · Presidential Seal",
    fact:"\"HALF DOLLAR\" = 50¢. The back shows the Presidential Seal."},
   {id:"dollar", tier:"basic", v:100, name:"Sacagawea Dollar", metal:"gold", mm:26.5, edge:"plain", side:"front", bust:"baby", face:"R",
-   top:"LIBERTY", bottom:"IN GOD WE TRUST · 2000", who:"Sacagawea",
+   top:"LIBERTY", bottom:"IN GOD WE TRUST", who:"Sacagawea",
    hint:"Golden color · front: Sacagawea carrying her baby",
    fact:"Golden dollar coins are worth $1, the same as a $1 bill. Sacagawea guided the Lewis and Clark expedition."},
   {id:"dollar_b", tier:"basic", v:100, name:"Sacagawea Dollar (back)", metal:"gold", mm:26.5, edge:"plain", side:"back", icon:"eagle",
@@ -92,9 +92,9 @@ const COINS = [
    hint:"Ridged edge · a national park on the back",
    fact:"America the Beautiful quarters (2010–2021) show national parks and historic sites: 56 designs, all 25¢."},
   {id:"q_women", tier:"rare", v:25, name:"American Women Quarter", metal:"silver", mm:24.26, edge:"reeded", side:"back", icon:"sun",
-   top:"MAYA ANGELOU", bottom:"2022 · QUARTER DOLLAR", years:"2022–2025",
+   top:"JULIETTE GORDON LOW", bottom:"QUARTER DOLLAR", years:"2022–2025",
    hint:"Ridged edge · a famous woman's name · QUARTER DOLLAR",
-   fact:"American Women Quarters (2022–2025) honor notable women. The first was poet Maya Angelou. All 25¢."},
+   fact:"American Women Quarters (2022–2025) honor notable women. This 2025 one shows Juliette Gordon Low, founder of the Girl Scouts. The first, in 2022, was poet Maya Angelou. All 25¢."},
   {id:"q_drum", tier:"rare", v:25, name:"Bicentennial Quarter", metal:"silver", mm:24.26, edge:"reeded", side:"back", icon:"drum",
    top:"UNITED STATES OF AMERICA", bottom:"QUARTER DOLLAR", years:"dated 1776–1976",
    hint:"Ridged edge · a colonial drummer · QUARTER DOLLAR",
@@ -319,7 +319,15 @@ function iconArt(k){
   };
   return I[k]||I.star;
 }
-const photoCoins = {cent:"penny", nickel:"nickel", dime:"dime", quarter:"quarter"};
+// Real photos (U.S. Mint and public-domain Wikimedia Commons scans). A coin missing here falls back to a drawing.
+const PHOTO = {
+  cent:"penny-front", cent_b:"penny-back", nickel:"nickel-front", nickel_b:"nickel-back", dime:"dime-front", dime_b:"dime-back",
+  quarter:"quarter-front", quarter_b:"quarter-back", half:"half-front", half_b:"half-back", dollar:"dollar-front", dollar_b:"dollar-back",
+  wheat:"wheat", bison:"bison", q_ca:"q-ca", q_tx:"q-tx", q_ny:"q-ny", q_pr:"q-pr", q_park:"q-park", q_women:"q-women", q_drum:"q-drum",
+  q_2026:"q-2026", q_rev:"q-rev", q_decl:"q-decl", q_const:"q-const", q_gett:"q-gett", dime_2026:"dime-2026", half_2026:"half-2026",
+  half_bi:"half-bi", sba:"sba", ike:"ike-front", ike_b:"ike-back", pres:"pres", native:"native", innov:"innov"
+};
+const photoCoins = PHOTO;
 // Screen-reader text: what a sighted player can see (color, size, edge, printed words), never the answer itself.
 const EDGE_SAY = {plain:"smooth edge", reeded:"ridged edge", lettered:"lettered edge"};
 function coinLabel11y(c, photo){
@@ -327,10 +335,9 @@ function coinLabel11y(c, photo){
   return `${c.metal}-colored coin, ${c.side==="front"?"heads":"tails"}, ${c.mm} mm across, ${EDGE_SAY[c.edge]}${c.eleven?", 11-sided border inside the rim":""}${words?`, reads ${words}`:""}`;
 }
 function coinSVG(c, scale=SCALE, {drawn=false}={}){
-  const key = c.id.replace(/_b$/, "");
-  if (photoCoins[key] && !drawn) {
+  if (PHOTO[c.id] && !drawn) {
     const size = Math.round(c.mm * scale);
-    return `<img class="photo-coin" width="${size}" height="${size}" src="images/${photoCoins[key]}-${c.side}.webp" alt="${coinLabel11y(c,true)}">`;
+    return `<img class="photo-coin" width="${size}" height="${size}" src="images/${PHOTO[c.id]}.webp" alt="${coinLabel11y(c,true)}">`;
   }
   const m = METAL[c.metal], d = Math.round(c.mm*scale), id = "c"+(UID++);
   let edge = "";
