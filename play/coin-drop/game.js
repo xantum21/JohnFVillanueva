@@ -100,13 +100,33 @@ const COINS = [
    hint:"Ridged edge · a colonial drummer · QUARTER DOLLAR",
    fact:"Bicentennial quarters show a colonial drummer and the double date 1776–1976 for America's 200th birthday. Common in tills, still 25¢."},
   {id:"q_2026", tier:"rare", v:25, name:"2026 Mayflower Compact Quarter", metal:"silver", mm:24.26, edge:"reeded", side:"back", icon:"ship",
-   top:"MAYFLOWER COMPACT", bottom:"1776 ~ 2026", years:"2026",
-   hint:"Ridged edge · a sailing ship · dated 1776 ~ 2026",
-   fact:"For America's 250th birthday, 2026 coins have one-year designs and the double date 1776 ~ 2026. The Mayflower Compact quarter was the first of five 2026 quarters. Still 25¢."},
-  {id:"dime_2026", tier:"rare", v:10, name:"2026 America-250 Dime", metal:"silver", mm:17.91, edge:"reeded", side:"front", bust:"liberty", face:"R",
+   top:"MAYFLOWER COMPACT", bottom:"LIBERTY · 25¢", years:"2026 (1st of 5)",
+   hint:"Ridged edge · a sailing ship · MAYFLOWER COMPACT · 25¢",
+   fact:"For America's 250th birthday, 2026 coins have one-year designs and the double date 1776 ~ 2026 on the front. The Mayflower Compact quarter was the first of five 2026 quarters: the Mayflower on the back, two Pilgrims on the front. Still 25¢."},
+  {id:"q_rev", tier:"rare", v:25, name:"2026 Revolutionary War Quarter", metal:"silver", mm:24.26, edge:"reeded", side:"back", icon:"soldier",
+   top:"REVOLUTIONARY WAR", bottom:"25¢", years:"2026 (2nd of 5)",
+   hint:"Ridged edge · a Continental soldier · REVOLUTIONARY WAR",
+   fact:"The second 2026 quarter shows a Continental Army soldier at Valley Forge on the back and George Washington on the front. Still 25¢."},
+  {id:"q_decl", tier:"rare", v:25, name:"2026 Declaration of Independence Quarter", metal:"silver", mm:24.26, edge:"reeded", side:"back", icon:"bell",
+   top:"DECLARATION", bottom:"25¢", years:"2026 (3rd of 5)",
+   hint:"Ridged edge · the Liberty Bell · DECLARATION",
+   fact:"The third 2026 quarter shows the Liberty Bell on the back and Thomas Jefferson on the front. Still 25¢."},
+  {id:"q_const", tier:"rare", v:25, name:"2026 U.S. Constitution Quarter", metal:"silver", mm:24.26, edge:"reeded", side:"back", icon:"hall",
+   top:"WE THE PEOPLE", bottom:"25¢", years:"2026 (4th of 5)",
+   hint:"Ridged edge · Independence Hall · WE THE PEOPLE",
+   fact:"The fourth 2026 quarter shows Independence Hall and the words WE THE PEOPLE on the back, and James Madison on the front. Still 25¢."},
+  {id:"q_gett", tier:"rare", v:25, name:"2026 Gettysburg Address Quarter", metal:"silver", mm:24.26, edge:"reeded", side:"back", icon:"hands",
+   top:"GETTYSBURG ADDRESS", bottom:"25¢", years:"2026 (5th of 5)",
+   hint:"Ridged edge · two clasped hands · GETTYSBURG ADDRESS",
+   fact:"The last of the five 2026 quarters shows two clasped hands on the back and Abraham Lincoln on the front. Still 25¢."},
+  {id:"dime_2026", tier:"rare", v:10, name:"2026 Emerging Liberty Dime", metal:"silver", mm:17.91, edge:"reeded", side:"front", bust:"liberty", face:"R",
    top:"LIBERTY", bottom:"1776 ~ 2026", years:"2026",
    hint:"The SMALLEST coin, ridged edge · dated 1776 ~ 2026",
-   fact:"The 2026 dime has a one-year Liberty design (the first new dime design in about 80 years) and the double date 1776 ~ 2026. Small coin, still 10¢."},
+   fact:"The 2026 Emerging Liberty dime is a one-year design, the first change to the dime in about 80 years. The back shows an eagle carrying arrows and the motto LIBERTY OVER TYRANNY. Small coin, still 10¢."},
+  {id:"half_2026", tier:"rare", v:50, name:"2026 Enduring Liberty Half Dollar", metal:"silver", mm:30.61, edge:"reeded", side:"front", bust:"liberty", face:"R",
+   top:"UNITED STATES OF AMERICA", bottom:"1776 ~ 2026", years:"2026",
+   hint:"Big, ridged edge · the Statue of Liberty · 1776 ~ 2026",
+   fact:"The 2026 Enduring Liberty half dollar shows a close-up of the Statue of Liberty on the front and says HALF DOLLAR on the back. Worth 50¢."},
   {id:"half_bi", tier:"rare", v:50, name:"Bicentennial Half Dollar", metal:"silver", mm:30.61, edge:"reeded", side:"back", icon:"hall",
    top:"UNITED STATES OF AMERICA", bottom:"HALF DOLLAR", years:"dated 1776–1976",
    hint:"Big, ridged edge · Independence Hall · HALF DOLLAR",
@@ -218,7 +238,9 @@ const RARE_FACTS = [
   {q:"A golden coin showing a woman carrying a baby is the…", a:"Sacagawea dollar ($1)", w:["Golden quarter (25¢)","Half dollar (50¢)","Gold penny (1¢)"], ex:"The golden Sacagawea dollar is worth $1. U.S. quarters and pennies are never golden."},
   {q:"A coin with words printed on its EDGE is probably a…", a:"Dollar coin", w:["Dime","Penny","Nickel"], ex:"Presidential, Native American and Innovation dollars have the date and motto on the edge."},
   {q:"Old pennies with two wheat stalks on the back are worth (at the bank)…", a:"1¢", w:["10¢","$1","5¢"], ex:"Wheat pennies (1909–1958) are still 1¢ at face value, though collectors may pay more."},
-  {q:"The American Women Quarters were made in…", a:"2022–2025", w:["1999–2008","2010–2021","1976"], ex:"The 50 State Quarters ran 1999–2008, America the Beautiful 2010–2021, and American Women 2022–2025."}
+  {q:"The American Women Quarters were made in…", a:"2022–2025", w:["1999–2008","2010–2021","1976"], ex:"The 50 State Quarters ran 1999–2008, America the Beautiful 2010–2021, and American Women 2022–2025."},
+  {q:"How many different quarter designs did the Mint make for 2026?", a:"5", w:["1","3","50"], ex:"Five: Mayflower Compact, Revolutionary War, Declaration of Independence, U.S. Constitution and Gettysburg Address. All 25¢."},
+  {q:"Which 2026 quarter shows the Liberty Bell?", a:"Declaration of Independence", w:["Mayflower Compact","Gettysburg Address","Revolutionary War"], ex:"The Declaration of Independence quarter has the Liberty Bell on the back and Thomas Jefferson on the front."}
 ];
 
 /* =========================================================
@@ -282,6 +304,9 @@ function iconArt(k){
     sun:`<path d="M14 72 A36 36 0 0 1 86 72 Z"/>${[...Array(9)].map((_,i)=>{const a=Math.PI+i/8*Math.PI;return `<line x1="${50+40*Math.cos(a)}" y1="${72+40*Math.sin(a)}" x2="${50+48*Math.cos(a)}" y2="${72+48*Math.sin(a)}" stroke-width="3" class="dks"/>`}).join("")}<path d="M30 44 L42 38 L50 44 L58 34 L70 30 L62 42 L50 50 Z" class="dk"/><rect x="10" y="74" width="80" height="6"/>`,
     drum:`<ellipse cx="54" cy="66" rx="18" ry="8"/><rect x="36" y="56" width="36" height="12"/><ellipse cx="54" cy="56" rx="18" ry="7" class="dk"/><circle cx="34" cy="22" r="7"/><path d="M28 30 H40 L44 56 H24 Z"/><line x1="40" y1="36" x2="58" y2="50" stroke-width="3" class="dks"/><line x1="28" y1="36" x2="48" y2="52" stroke-width="3" class="dks"/><path d="M70 20 L86 18 L84 30 Z" class="dk"/>`,
     ship:`<path d="M12 64 H88 L78 80 H22 Z"/><rect x="48" y="16" width="3" height="48" class="dk"/><path d="M53 20 C68 26 70 44 53 52 Z"/><path d="M47 24 C34 30 32 46 47 54 Z"/><rect x="28" y="34" width="2" height="30" class="dk"/><path d="M31 38 C40 42 40 54 31 58 Z"/><path d="M8 86 C20 82 30 90 42 86 C54 82 64 90 76 86 C84 84 90 86 92 86" fill="none" stroke-width="3" class="dks"/>`,
+    soldier:`<circle cx="50" cy="24" r="8"/><path d="M38 20 L50 10 L62 20 Z" class="dk"/><path d="M38 34 H62 L66 66 H34 Z"/><path d="M40 66 H48 L47 88 H40 Z"/><path d="M52 66 H60 L60 88 H53 Z"/><line x1="70" y1="10" x2="66" y2="86" stroke-width="3" class="dks"/><path d="M6 88 C24 82 40 92 56 86 C70 82 84 90 94 86" fill="none" stroke-width="3" class="dks"/>`,
+    bell:`<rect x="30" y="12" width="40" height="6" class="dk"/><rect x="46" y="18" width="8" height="8"/><path d="M50 24 C34 24 30 38 30 54 C30 64 24 70 20 74 H80 C76 70 70 64 70 54 C70 38 66 24 50 24 Z"/><rect x="18" y="74" width="64" height="7"/><path d="M52 34 L48 46 L53 54 L49 70" fill="none" stroke-width="2.5" class="dks"/><circle cx="50" cy="86" r="4" class="dk"/>`,
+    hands:`<path d="M8 58 C16 50 26 46 38 46 L54 46 C60 46 62 52 56 54 L44 56 L60 56 C66 56 68 62 62 64 L40 66 C28 68 18 66 8 66 Z"/><path d="M92 42 C84 50 74 54 62 54 L48 54 C42 54 40 48 46 46 L58 44 L42 44 C36 44 34 38 40 36 L62 34 C74 32 84 34 92 34 Z" class="dk"/>`,
     hall:`<rect x="14" y="52" width="72" height="28"/><rect x="40" y="34" width="20" height="18"/><rect x="44" y="20" width="12" height="14"/><path d="M42 20 L50 6 L58 20 Z" class="dk"/><circle cx="50" cy="42" r="4" class="dk"/>${[20,28,66,74].map(x=>`<rect x="${x}" y="58" width="5" height="9" class="dk"/>`).join("")}<rect x="46" y="66" width="8" height="14" class="dk"/><rect x="8" y="80" width="84" height="5"/>`,
     bison:`<path d="M18 70 C14 52 24 38 44 38 C56 38 64 42 70 46 C80 44 88 52 86 62 C84 70 78 72 74 70 L72 82 H66 L64 70 H36 L34 82 H28 L26 70 C22 72 20 72 18 70 Z"/><path d="M70 46 C76 34 86 38 88 48 C86 44 80 44 76 48 Z" class="dk"/><path d="M84 48 C90 44 92 40 90 36" fill="none" stroke-width="2.5" class="dks"/>`,
     moon:`<circle cx="50" cy="82" r="30"/><circle cx="40" cy="74" r="4" class="dk"/><circle cx="60" cy="80" r="3" class="dk"/><path d="M50 44 L24 30 L32 44 L20 48 L36 54 L50 62 L64 54 L80 48 L68 44 L76 30 Z" class="dk"/><circle cx="50" cy="38" r="5" class="dk"/><circle cx="80" cy="18" r="8"/>`,
@@ -295,13 +320,17 @@ function iconArt(k){
   return I[k]||I.star;
 }
 const photoCoins = {cent:"penny", nickel:"nickel", dime:"dime", quarter:"quarter"};
-const backClues = {cent:"a shield",nickel:"Monticello",dime:"a torch and branches",quarter:"Ida B. Wells"};
-function coinSVG(c, scale=SCALE){
+// Screen-reader text: what a sighted player can see (color, size, edge, printed words), never the answer itself.
+const EDGE_SAY = {plain:"smooth edge", reeded:"ridged edge", lettered:"lettered edge"};
+function coinLabel11y(c, photo){
+  const words = photo ? (c.side==="back" ? c.bottom : "") : [c.top, c.bottom].filter(Boolean).join(" / ");
+  return `${c.metal}-colored coin, ${c.side==="front"?"heads":"tails"}, ${c.mm} mm across, ${EDGE_SAY[c.edge]}${c.eleven?", 11-sided border inside the rim":""}${words?`, reads ${words}`:""}`;
+}
+function coinSVG(c, scale=SCALE, {drawn=false}={}){
   const key = c.id.replace(/_b$/, "");
-  if (photoCoins[key]) {
+  if (photoCoins[key] && !drawn) {
     const size = Math.round(c.mm * scale);
-    const detail = c.side === "front" ? c.who : backClues[key];
-    return `<img class="photo-coin" width="${size}" height="${size}" src="images/${photoCoins[key]}-${c.side}.webp" alt="${c.metal}-colored coin showing ${detail}">`;
+    return `<img class="photo-coin" width="${size}" height="${size}" src="images/${photoCoins[key]}-${c.side}.webp" alt="${coinLabel11y(c,true)}">`;
   }
   const m = METAL[c.metal], d = Math.round(c.mm*scale), id = "c"+(UID++);
   let edge = "";
@@ -310,7 +339,7 @@ function coinSVG(c, scale=SCALE){
   const art = c.side==="front" ? bustArt(c.bust) : iconArt(c.icon);
   const flip = c.side==="front" && c.face==="L" ? "translate(100 0) scale(-1 1)" : "";
   const fs = (s)=> s.length>22 ? 12 : s.length>16 ? 14 : 16;
-  return `<svg class="coin" width="${d}" height="${d}" viewBox="0 0 200 200" role="img" aria-label="coin">
+  return `<svg class="coin" width="${d}" height="${d}" viewBox="0 0 200 200" role="img" aria-label="${coinLabel11y(c,false)}">
   <defs><radialGradient id="${id}g" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="${m.hi}"/><stop offset=".55" stop-color="${m.mid}"/><stop offset="1" stop-color="${m.lo}"/></radialGradient>
   <path id="${id}t" d="M 30 100 A 70 70 0 0 1 170 100"/><path id="${id}b" d="M 20 100 A 80 80 0 0 0 180 100"/></defs>
   <circle cx="100" cy="100" r="100" fill="${m.lo}"/><circle cx="100" cy="100" r="95" fill="url(#${id}g)"/>${edge}
@@ -325,7 +354,7 @@ function coinSVG(c, scale=SCALE){
 }
 function billSVG(b, {side="front", mask=false, w=null}={}){
   if (side === "front" && !mask) {
-    return `<img class="photo-bill" width="${Number(w)||420}" src="images/bill-${b.v}.webp" alt="Banknote showing ${b.who}">`;
+    return `<img class="photo-bill" width="${Number(w)||420}" src="images/bill-${b.v}.webp" alt="$${b.v} banknote showing ${b.who}">`;
   }
   const id="b"+(UID++), num = mask ? "?" : String(b.v);
   const ink=b.ink, acc=b.accent;
@@ -364,7 +393,7 @@ function billSVG(b, {side="front", mask=false, w=null}={}){
     ${b.v===5 ? (mask?"":`<text x="400" y="150" font-size="96" text-anchor="middle" fill="${acc}" font-family="Georgia,serif" font-weight="700" opacity=".85">5</text>`) : (mask ? `<g><circle cx="395" cy="110" r="28" fill="${ink}" opacity=".85"/><text x="395" y="122" font-size="34" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-weight="700">?</text></g>` : `<text x="395" y="134" font-size="${b.v>=100?52:64}" text-anchor="middle" fill="${acc}" font-family="Georgia,serif" font-weight="700" stroke="${ink}" stroke-width="1">${b.v}</text>`)}
     ${corner(24,48,"start")} ${corner(446,48,"end")} ${corner(24,182,"start")} ${b.v===5?"":corner(446,182,"end")}`;
   }
-  return `<svg class="bill" viewBox="0 0 470 200" ${w?`width="${w}"`:""} role="img" aria-label="bill">
+  return `<svg class="bill" viewBox="0 0 470 200" ${w?`width="${w}"`:""} role="img" aria-label="${mask ? `Banknote, ${side}, numbers hidden${side==="front"?`, portrait labeled ${b.short}`:`, captioned ${b.backCap}`}` : `$${b.v} banknote, ${side}`}">
   <defs><linearGradient id="${id}s" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#b8743a"/><stop offset="1" stop-color="#2f8f4a"/></linearGradient>
   <pattern id="${id}p" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 7 Q3.5 0 7 7 T14 7" fill="none" stroke="${acc}" stroke-width=".8" opacity=".5"/></pattern></defs>
   <rect x="1" y="1" width="468" height="198" rx="8" fill="${b.paper}" stroke="${ink}" stroke-width="2"/>
@@ -440,14 +469,17 @@ function genCoinValue(c){
 function genTap(){
   const targetV = rand([1,5,10,10,25,25,50,100]);
   const target = BASIC_FRONT.find(c=>c.v===targetV);
-  let others = sample(BASIC_FRONT.filter(c=>c.v!==targetV), 3);
+  // Only the penny, nickel, dime and quarter have photos. Photo targets get the other three photo coins;
+  // half-dollar and dollar targets get an all-drawn set. Either way, the odd one out is never a giveaway.
+  const drawn = !photoCoins[target.id];
+  let others = sample(BASIC_FRONT.filter(c=>c.v!==targetV && (drawn || photoCoins[c.id])), 3);
   if(targetV===10 && !others.some(c=>c.v===1||c.v===5)) others[0] = BASIC_FRONT.find(c=>c.v===5); // dime vs nickel is the classic mix-up
   const set = shuffle([target, ...others]);
   const byName = Math.random()<.6;
   const prompt = byName ? `Tap the ${COIN_NAME[targetV].toUpperCase()}` : `Tap the coin worth ${fmt(targetV)}`;
   const tips = {1:"The penny is the only copper (brown-orange) coin.",5:"The nickel is silver with a smooth edge, bigger than the penny.",10:"The dime is the smallest coin of all.",25:"The quarter is silver with a ridged edge, bigger than the nickel.",50:"The half dollar is the big silver one.",100:"The dollar coin is golden."};
   return {key:"tap:"+targetV, kind:"pick", prompt, visual:`<span class="note">Coins are shown to scale. Size matters!</span>`,
-    options:set.map(c=>coinSVG(c)), answer:set.indexOf(target),
+    options:set.map(c=>coinSVG(c,SCALE,{drawn})), answer:set.indexOf(target),
     explain:`${COIN_NAME[targetV][0].toUpperCase()+COIN_NAME[targetV].slice(1)} = ${fmt(targetV)}. ${tips[targetV]}`,
     hint:tips[targetV], answerText:`the ${COIN_NAME[targetV]}`};
 }
@@ -527,18 +559,67 @@ function beginnerDeck(){
   };
   return [...shuffle(coins).map(c=>build(c,false)),...shuffle(coins).map(c=>build(c,true))];
 }
-function genChange(){
+const cash = cents=>"$"+(cents/100).toFixed(2);
+// A realistic sale: someone paying with a $20 bought at least $5 of stuff, and so on.
+function changeCase(){
   const paid = rand([100,500,1000,2000]);
-  const change = 1 + Math.floor(Math.random()*Math.min(paid-1,485));
-  const due = paid-change;
-  const cash = cents=>"$"+(cents/100).toFixed(2);
-  const wrong = sample([-25,-10,-5,-1,1,5,10,25].map(offset=>change+offset).filter(c=>c>0),3);
+  const minDue = {100:1,500:101,1000:301,2000:501}[paid];
+  const due = minDue + Math.floor(Math.random()*(paid-minDue));
+  return {paid, due, change:paid-due};
+}
+function genChange(){
+  const {paid, due, change} = changeCase();
+  const wrong = sample([-25,-10,-5,-1,1,5,10,25,100].map(offset=>change+offset).filter(c=>c>0),3);
   return choiceQ("change:"+paid+":"+due,"How much change does the customer get?",
-    `<div class="receipt">Total due: ${cash(due)}<br>Cash paid: ${cash(paid)}</div>`,cash(change),wrong.map(cash),
+    `<div class="receipt">Total due: <b>${cash(due)}</b><br>Cash paid: <b>${cash(paid)}</b></div>`,cash(change),wrong.map(cash),
     `${cash(paid)} − ${cash(due)} = ${cash(change)}. Count up from the total due to the cash paid.`,"Subtract the total due from the cash paid.");
+}
+
+/* ---- BUILD THE CHANGE: tap real coins and bills into the drawer, then count it back ---- */
+const DENOMS = [1000,500,100,25,10,5,1];
+const DENOM_ART = {1000:()=>billSVG(BILLS.find(b=>b.v===10),{w:96}),500:()=>billSVG(BILLS.find(b=>b.v===5),{w:96}),100:()=>billSVG(BILLS.find(b=>b.v===1),{w:96}),
+  25:()=>coinSVG(byId("quarter"),2.2),10:()=>coinSVG(byId("dime"),2.2),5:()=>coinSVG(byId("nickel"),2.2),1:()=>coinSVG(byId("cent"),2.2)};
+const pieceName = v => v>=100 ? `$${v/100} bill` : COIN_NAME[v];
+// Fewest pieces (greedy is exact for U.S. denominations)
+function fewest(cents){ const out=[]; for(const d of DENOMS){ while(cents>=d){ out.push(d); cents-=d; } } return out; }
+// How a teller counts back: the fewest pieces, smallest first, from the total due up to the cash paid
+function countBack(due, paid){
+  let at=due; return fewest(paid-due).reverse().map(d=>[d, at+=d]);
+}
+function genBuild(){
+  const {paid, due, change} = changeCase();
+  const best = fewest(change);
+  const steps = countBack(due, paid);
+  const said = steps.map(([d,at])=>`${pieceName(d)} → ${cash(at)}`).join(", ");
+  return {key:"build:"+paid+":"+due, kind:"build", prompt:"BUILD THE CHANGE: hand back the right money",
+    visual:`<div class="receipt">Total due: <b>${cash(due)}</b><br>Cash paid: <b>${cash(paid)}</b></div>`,
+    options:[], answer:1, target:change, best:best.length, paid, due,
+    explain:`Change is ${cash(change)}. Count it back from ${cash(due)}: ${said}. Fewest pieces: ${best.length}.`,
+    hint:`Change due: ${cash(change)}. Start with pennies until you reach a nickel, dime or quarter amount.`, answerText:cash(change)};
+}
+function buildUI(q){
+  q.given = [];
+  return `<div class="drawer" aria-live="polite"><div class="drawer-head"><span>Your hand</span><b id="givenTotal">$0.00</b></div><div class="given" id="given"><span class="empty">Tap money below to add it. Tap it here to take it back.</span></div></div>
+  <div class="denoms">${DENOMS.map(v=>`<button class="denom${v>=100?" bill":""}" data-denom="${v}" aria-label="Add a ${pieceName(v)}">${DENOM_ART[v]()}<span>${v>=100?"$"+v/100:v+"¢"}</span></button>`).join("")}</div>
+  <div class="build-actions"><button class="tool" id="clearBtn">Clear</button><button class="next-btn give" id="giveBtn">GIVE CHANGE ▶</button></div>`;
+}
+function renderGiven(){
+  const q=S.q, total=q.given.reduce((a,b)=>a+b,0);
+  $("#givenTotal").textContent = cash(total);
+  $("#given").innerHTML = q.given.length ? q.given.map((v,i)=>`<button class="piece" data-piece="${i}" aria-label="Take back a ${pieceName(v)}">${v>=100?"$"+v/100:v+"¢"}</button>`).join("") : `<span class="empty">Tap money below to add it. Tap it here to take it back.</span>`;
+}
+function giveChange(){
+  const q=S.q; if(q.done) return;
+  const total=q.given.reduce((a,b)=>a+b,0);
+  const right = total===q.target;
+  q.result = right
+    ? (q.given.length<=q.best ? `Fewest pieces possible (${q.best}). ` : `Right amount, but you used ${q.given.length} pieces. ${q.best} is the fewest. `)
+    : `You handed back ${cash(total)}${total>q.target?", too much":", not enough"}. `;
+  answer(right?1:0);
 }
 const GEN = {
   change:genChange,
+  build:genBuild,
   tap:genTap,
   coinBasic:()=>genCoinValue(rand(BASIC)),
   coinRare:()=>genCoinValue(rand(RARE)),
@@ -554,7 +635,7 @@ const GEN = {
 };
 const TOPICS = {
   first:{icon:"¢",name:"FIRST SHIFT",desc:"Learn four everyday coins by name and value using real photos."},
-  counter:{icon:"±",name:"CASH COUNTER",desc:"Count a customer’s cash and give exact change.",mix:[["change",1],["countCash",1]]},
+  counter:{icon:"±",name:"CASH COUNTER",desc:"Count a customer’s cash, then build and count back exact change.",mix:[["build",2],["change",1],["countCash",1]]},
   coins:{icon:"🪙",name:"EVERYDAY COINS",desc:"Penny, nickel, dime, quarter, half dollar and dollar coin: size, color and faces.",
     mix:[["tap",3],["coinBasic",3],["coinPortrait",1],["countCoins",2]]},
   bills:{icon:"💵",name:"BILLS",desc:"$1 to $100: portraits, back designs, colors and security features.",
@@ -562,14 +643,14 @@ const TOPICS = {
   rare:{icon:"⭐",name:"RARE & SPECIAL",desc:"State quarters, Bicentennial and 2026 coins, Susan B. Anthony, Eisenhower and golden dollars.",
     mix:[["coinRare",4],["rareFact",2]]},
   teller:{icon:"🏦",name:"TELLER DESK",desc:"Coin rolls, bill straps, UV threads and counting a customer's cash.",
-    mix:[["teller",4],["countCash",2],["change",2]]},
+    mix:[["teller",4],["countCash",2],["change",1],["build",2]]},
   mix:{icon:"🎲",name:"EVERYTHING MIX",desc:"A little bit of every topic.",
     mix:[["tap",2],["coinBasic",2],["coinRare",2],["billValue",2],["billPortrait",1],["billPick",1],["countCash",1],["teller",2],["rareFact",1],["coinPortrait",1]]}
 };
 function arcadeMix(level){
   const m = [["tap",3],["coinBasic",3]];
   if(level>=1) m.push(["billValue",3],["billPortrait",2],["coinPortrait",1]);
-  if(level>=2) m.push(["change",2],["countCoins",2],["billPick",2],["teller",2]);
+  if(level>=2) m.push(["change",1],["build",2],["countCoins",2],["billPick",2],["teller",2]);
   if(level>=3) m.push(["coinRare",4],["rareFact",2],["countCash",2],["billFact",1]);
   return m;
 }
@@ -609,24 +690,25 @@ function nextQ(){
   if (S.deck) q = {...S.deck[S.n]};
   else do { q = GEN[pickWeighted(mix)](); } while(S.recent.includes(q.key) && ++tries<15);
   S.recent.push(q.key); if(S.recent.length>6) S.recent.shift();
-  S.q = q; S.n++; q.hinted = false; q.done = false;
+  S.q = q; S.n++; q.hinted = false; q.done = false; q.result = "";
   $("#prompt").textContent = q.prompt;
   $("#stage").innerHTML = q.visual;
-  $("#stage").classList.toggle("slim", !/<(?:svg|img|div)/.test(q.visual));
+  $("#stage").classList.toggle("slim", q.kind==="build" || !/<(?:svg|img|div)/.test(q.visual));
   const ch = $("#choices");
-  ch.className = "choices" + (q.kind==="pick" ? " pick"+(q.bills?" bills":"") : "");
-  ch.innerHTML = q.options.map((o,i)=>`<button class="choice" data-i="${i}"><span class="k">${i+1}</span>${o}</button>`).join("");
+  ch.className = "choices" + (q.kind==="pick" ? " pick"+(q.bills?" bills":"") : q.kind==="build" ? " build" : "");
+  ch.innerHTML = q.kind==="build" ? buildUI(q) : q.options.map((o,i)=>`<button class="choice" data-i="${i}"><span class="k">${i+1}</span>${o}</button>`).join("");
   $("#hintBtn").disabled = false;
   $("#feedback").className = "feedback";
   renderHud();
   $("#prompt").focus({preventScroll:true});
-  if(S.mode==="arcade") startTimer(Math.max(8, 15-level));
+  if(S.mode==="arcade") startTimer(q.kind==="build" ? Math.max(18, 30-level) : Math.max(8, 15-level));
   else $("#combo").textContent = `QUESTION ${S.n} OF ${S.total}`;
 }
-function startTimer(sec){
-  const fill = $("#timerFill"), bar = $("#timer"), total = sec*1000;
-  S.timeLeft = sec; bar.classList.remove("low"); fill.style.transform = "scaleX(1)";
-  let lastSec = Math.ceil(sec), elapsed = 0, previous = performance.now();
+function startTimer(sec, fullSec=sec){
+  // sec = time left; fullSec = the question's full length, so the bar resumes where it was after a tab switch
+  const fill = $("#timerFill"), bar = $("#timer"), total = fullSec*1000;
+  S.timeLeft = sec; S.timeFull = fullSec; bar.classList.remove("low"); fill.style.transform = `scaleX(${sec/fullSec})`;
+  let lastSec = Math.ceil(sec), elapsed = (fullSec-sec)*1000, previous = performance.now();
   timerId = setInterval(()=>{
     const now = performance.now();
     if (!document.hidden) elapsed += now-previous;
@@ -650,12 +732,13 @@ function answer(i){
   const right = i===q.answer;
   S.answered++;
   $$("#choices .choice").forEach((b,k)=>{ b.disabled = true; if(k===q.answer) b.classList.add("right"); else if(k===i) b.classList.add("wrong"); });
+  $$("#choices .denom, #choices .piece, #clearBtn, #giveBtn").forEach(b=>b.disabled = true);
   $("#hintBtn").disabled = true;
   const fb = $("#feedback");
   if(right){
     S.correct++; S.streak++; S.bestStreak = Math.max(S.bestStreak,S.streak);
     let pts = 0;
-    if(S.mode==="arcade"){ pts = Math.round((100 + Math.ceil(S.timeLeft)*10) * mult() * (q.hinted?.5:1)); S.score += pts; floatText("+"+pts); }
+    if(S.mode==="arcade"){ pts = Math.round((100 + Math.ceil(S.timeLeft)*10) * mult() * (q.hinted?.5:1) * (q.kind==="build" && q.given.length<=q.best ? 1.5 : 1)); S.score += pts; floatText("+"+pts); }
     sfx.right();
     $("#fbTitle").textContent = rand(["CORRECT!","NICE!","CHA-CHING!","YOU GOT IT!","PERFECT!"]) + (S.mode==="arcade" && mult()>1 ? ` x${mult()}` : "");
     fb.className = "feedback on good";
@@ -666,7 +749,7 @@ function answer(i){
     fb.className = "feedback on bad";
     S.missed.push(q);
   }
-  $("#fbText").textContent = q.explain;
+  $("#fbText").textContent = (q.result||"") + q.explain;
   $("#nextBtn").textContent = (S.mode==="arcade" && S.lives<=0) || (S.mode==="study" && S.n>=S.total) ? "SEE RESULTS ▶" : "NEXT ▶";
   renderHud();
   // Players advance after reading the explanation, including during an arcade run.
@@ -753,7 +836,7 @@ function guideTeller(){
   <div class="gcard"><h3>Security features on current bill designs</h3><table class="tt"><tr><th>Bill</th><th>UV thread</th><th>Color-shift</th><th>Watermark</th></tr>
     ${BILLS.map(b=>`<tr><td>$${b.v}</td><td>${uv[b.v]?`<span class="sw" style="background:${uv[b.v][1]}"></span>${uv[b.v][0]}`:"None"}</td><td>${b.shift?"Yes":"No"}</td><td>${b.v<5?"None":b.v===5?"5s":"Portrait"}</td></tr>`).join("")}</table>
     <p style="margin-top:8px">Only the <b>$100</b> has the blue 3-D ribbon. The <b>$1</b> and <b>$2</b> have no thread, watermark or color-shifting ink, and older series may differ from the designs shown here.</p></div>
-  <div class="gcard"><h3>Quick reminders</h3><p>• Production of pennies for circulation ended in November 2025 but are still legal tender.<br>• $2 bills and half dollars are real money, just rare.<br>• A silver coin a bit bigger than a quarter with an 11-sided inner border is a <b>Susan B. Anthony dollar ($1)</b>, not a quarter.<br>• On a Roosevelt dime, look for “ONE DIME”.</p></div>`;
+  <div class="gcard"><h3>Quick reminders</h3><p>• Pennies stopped being made for circulation in November 2025, but they are still legal tender.<br>• $2 bills and half dollars are real money, just rare.<br>• A silver coin a bit bigger than a quarter with an 11-sided inner border is a <b>Susan B. Anthony dollar ($1)</b>, not a quarter.<br>• On a Roosevelt dime, look for “ONE DIME”.</p></div>`;
 }
 function openGuide(tab="coins"){
   $("#guideTabs").innerHTML = Object.entries(GUIDE_TABS).map(([k,t])=>`<button class="tab${k===tab?" on":""}" data-tab="${k}">${t}</button>`).join("");
@@ -792,6 +875,10 @@ document.addEventListener("click", e=>{
   if(t.dataset.back){ sfx.tap(); show(t.dataset.back); return; }
   if(t.dataset.tab){ sfx.tap(); openGuide(t.dataset.tab); return; }
   if(t.classList.contains("choice")){ answer(+t.dataset.i); return; }
+  if(t.dataset.denom && !S.q.done){ sfx.tap(); S.q.given.push(+t.dataset.denom); renderGiven(); return; }
+  if(t.dataset.piece && !S.q.done){ sfx.tap(); S.q.given.splice(+t.dataset.piece,1); renderGiven(); return; }
+  if(t.id==="clearBtn" && !S.q.done){ sfx.tap(); S.q.given = []; renderGiven(); return; }
+  if(t.id==="giveBtn"){ giveChange(); return; }
   if(t.id==="hintBtn"){ useHint(); return; }
   if(t.id==="nextBtn"){ sfx.tap(); nextQ(); return; }
   if(t.id==="quitBtn"){ clearInterval(timerId); clearTimeout(advanceId); show("menu"); playTrack("menu"); return; }
@@ -802,7 +889,7 @@ document.addEventListener("keydown", e=>{
   if(e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   if($("#title").classList.contains("on") && (document.activeElement===document.body || document.activeElement===$("#startBtn")) && (e.key==="Enter"||e.key===" ")){ $("#startBtn").click(); e.preventDefault(); return; }
   if(!$("#game").classList.contains("on") || !S) return;
-  if(/^[1-4]$/.test(e.key) && !S.q.done){ const b = $$("#choices .choice")[+e.key-1]; if(b && !b.disabled) answer(+e.key-1); }
+  if(/^[1-4]$/.test(e.key) && !S.q.done && S.q.kind!=="build"){ const b = $$("#choices .choice")[+e.key-1]; if(b && !b.disabled) answer(+e.key-1); }
   else if((e.key==="Enter"||e.key===" ") && S.q.done){ e.preventDefault(); nextQ(); }
   else if(e.key==="h" || e.key==="H"){ useHint(); }
   else if(e.key==="Escape"){ $("#quitBtn").click(); }
@@ -812,7 +899,7 @@ document.addEventListener("visibilitychange", ()=>{ if(document.hidden) {
   clearInterval(timerId);
 } else {
   if(current && !$("#title").classList.contains("on")) playTrack(current);
-  if($("#game").classList.contains("on") && S?.mode==="arcade" && !S.q.done) startTimer(S.timeLeft);
+  if($("#game").classList.contains("on") && S?.mode==="arcade" && !S.q.done) startTimer(S.timeLeft, S.timeFull);
 } });
 window.addEventListener("DOMContentLoaded", ()=>{
   $("#quick-coins").innerHTML = ["cent","nickel","dime","quarter"].map(id=>{
