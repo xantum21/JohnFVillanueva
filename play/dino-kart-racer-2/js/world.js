@@ -34,7 +34,15 @@
     function ground(x, z) {
       const n = trk.nearest(x, z), rise = clamp((n.d - 25) / 58, 0, 1);
       const far = -0.7 + n.y * 0.6 + th.amp * (1.9 * Math.sin(x * 0.023) + 1.4 * Math.cos(z * 0.026) + 0.8 * Math.sin((x + z) * 0.041));
-      return mix(n.y - 0.7, far, rise);
+      // Flat run-off beside the road (karts can drive here), then the land rolls away.
+      if (n.d < W + 9) return n.y - 0.05;
+      const land = mix(mix(n.y - 0.05, n.y - 0.7, clamp((n.d - W - 9) / 8, 0, 1)), far, rise);
+      // Shortcut corridors are levelled, with the land easing back up beside them.
+      for (const c of trk.cuts) {
+        const q = trk.cutLocal(c, x, z);
+        if (q.t > -0.08 && q.t < 1.08 && Math.abs(q.d) < c.hw + 16) return mix(q.y - 0.05, land, clamp((Math.abs(q.d) - c.hw - 5) / 11, 0, 1));
+      }
+      return land;
     }
     // Terrain height, flattened under the podium so it stands level.
     const flat = (x, z) => { const y = ground(x, z); if (!podium) return y; const d = Math.hypot(x - podium.x, z - podium.z); return d > 30 ? y : mix(podium.y, y, clamp((d - 16) / 14, 0, 1)); };
@@ -47,7 +55,7 @@
       if (n.d > W + 24) { const a = trk.at(s); podium = { x: p[0], z: p[2], y: ground(p[0], p[2]), yaw: a.yaw + (o < 0 ? -PI / 2 : PI / 2) }; break; }
     }
     // Keep the podium and the ceremony camera's orbit free of trees and rocks.
-    const clear = (x, z, r) => !podium || Math.hypot(x - podium.x, z - podium.z) > r + 22;
+    const clear = (x, z, r) => (!podium || Math.hypot(x - podium.x, z - podium.z) > r + 22) && (!trk.cuts.length || trk.cutDist(x, z) > 12 + r * 0.3);
 
     // Terrain.
     const step = 15, minX = Math.floor((b.minX - 230) / step) * step, maxX = b.maxX + 230, minZ = Math.floor((b.minZ - 230) / step) * step, maxZ = b.maxZ + 230;
@@ -80,6 +88,15 @@
       if (Math.floor(a / 10) % 2 === 0) strip(a, bS, -0.1, 0.1, 0.095, th.center);
     }
     for (const z of trk.zones) {
+      if (z.type === 'lava') {
+        const n = Math.ceil((z.s1 - z.s0) / 2.6);
+        for (let i = 0; i < n; i++) {
+          const a = mix(z.s0, z.s1, i / n), bS = mix(z.s0, z.s1, (i + 1) / n);
+          strip(a, bS, z.o0, z.o1, 0.04, i % 3 ? '#ff6a1f' : '#ff8e3c');
+          strip(a, bS, z.o0 > 0 ? z.o0 - 0.4 : z.o1, z.o0 > 0 ? z.o0 : z.o1 + 0.4, 0.045, '#3a2420');
+        }
+        continue;
+      }
       const col = z.type === 'tar' ? '#1d1719' : '#cfeeff', n = Math.max(4, Math.ceil((z.s1 - z.s0) / 1.3));
       for (let i = 0; i < n; i++) {
         // An oval patch: narrow at both ends, full width in the middle.
@@ -117,20 +134,59 @@
       world.quad(trk.road(r.s, -W, 0.13), trk.road(r.s, W, 0.13), trk.road(r.s, W, 0.13 + r.h), trk.road(r.s, -W, 0.13 + r.h), '#3a3a3a');
     }
 
-    // Finish arch, barrier posts and direction signs on bends.
+    // Walls at the edge of the run-off: the karts bounce off these.
+    const WALL = W + 6.6, wallCols = { island: ['#e8ca94', '#e46b47'], tar: ['#8a6a4a', '#5e4632'], ice: ['#ffffff', '#4f9fd6'], lava: ['#3a2f30', '#ff8e3c'] }[def.theme];
+    const inGap = (s, o) => trk.cuts.some(c => { const p = trk.road(s, o, 0), q = trk.cutLocal(c, p[0], p[2]); return q.t > -0.1 && q.t < 1.1 && Math.abs(q.d) < c.hw + 0.6; });
+    for (const [a, bS, i] of segs) for (const side of [-1, 1]) {
+      const o = side * WALL, o2 = side * (WALL + 0.5), c = wallCols[Math.floor(i / 3) % 2];
+      if (inGap((a + bS) / 2, o)) continue;
+      world.quad(trk.road(a, o, 0), trk.road(bS, o, 0), trk.road(bS, o, 0.95), trk.road(a, o, 0.95), c);
+      world.quad(trk.road(a, o, 0.95), trk.road(bS, o, 0.95), trk.road(bS, o2, 0.95), trk.road(a, o2, 0.95), wallCols[1 - Math.floor(i / 3) % 2]);
+    }
+    // Shortcut corridors: a dirt track with tyre ruts, rocks along both edges and marker posts at the entry.
+    const CUT_COL = { island: ['#b98d58', '#a57b4b', '#8f6a40'], tar: ['#6b5238', '#5c4630', '#4a3826'], ice: ['#e3f1f8', '#d2e6f0', '#b9d3e1'], lava: ['#5a3b30', '#4b3128', '#3a2620'] }[def.theme];
+    for (const c of trk.cuts) {
+      const P = c.pts;
+      for (let i = 0; i < P.length - 1; i++) {
+        const a = P[i], b2 = P[i + 1], dx = b2.x - a.x, dz = b2.z - a.z, l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
+        const q = (p, d, y) => [p.x + nx * d, p.y + y, p.z + nz * d];
+        world.quad(q(a, -c.hw, 0.1), q(b2, -c.hw, 0.1), q(b2, c.hw, 0.1), q(a, c.hw, 0.1), CUT_COL[i % 2], [0, 1, 0]);
+        for (const d of [-1.4, 1.4]) world.quad(q(a, d - 0.35, 0.12), q(b2, d - 0.35, 0.12), q(b2, d + 0.35, 0.12), q(a, d + 0.35, 0.12), CUT_COL[2], [0, 1, 0]);
+      }
+      for (let k = 2; k < c.len; k += 6.5) for (const sd of [-1, 1]) {
+        const q = P[Math.min(P.length - 1, Math.round(k / c.len * (P.length - 1)))], j = Math.min(P.length - 2, Math.round(k / c.len * (P.length - 1)));
+        const dx = P[j + 1].x - P[j].x, dz = P[j + 1].z - P[j].z, l = Math.hypot(dx, dz) || 1, x = q.x - dz / l * sd * (c.hw + 0.8), z = q.z + dx / l * sd * (c.hw + 0.8);
+        if (trk.nearest(x, z).d < W + 7) continue;
+        rock(world, x, q.y - 0.1, z, range(0.6, 1.1), def.theme === 'ice' ? ['#dfeaf0', '#c9d6de'] : def.theme === 'lava' ? ['#2a2427', '#3a3033'] : ['#8f8171', '#a99a82', '#746f63']);
+      }
+      const e = P[2], dx = P[3].x - P[1].x, dz = P[3].z - P[1].z, l = Math.hypot(dx, dz) || 1;
+      for (const sd of [-1, 1]) { const x = e.x - dz / l * sd * (c.hw + 1.2), z = e.z + dx / l * sd * (c.hw + 1.2); box(world, x, e.y + 1.4, z, 0.3, 2.8, 0.3, th.signPost, 0); box(world, x, e.y + 2.9, z, 0.7, 0.7, 0.7, th.arrow, 0.785); }
+    }
+    // Warning signs before a crossing hazard: a yellow diamond with a little dino or snowball silhouette.
+    for (const h of def.hazards || []) {
+      if (h.type !== 'herd' && h.type !== 'snowball') continue;
+      for (const ds of [-55, 55]) for (const side of [-1, 1]) {
+        const s = h.at * L + ds, p = trk.road(s, side * (W + 8.2), 0); if (trk.cuts.length && trk.cutDist(p[0], p[2]) < 9) continue;
+        roadBox(s, side * (W + 8.2), 1.6, 0.25, 3.2, 0.25, th.signPost);
+        roadBox(s, side * (W + 8.2), 3.6, 1.9, 1.9, 0.18, '#ffcf3a', Math.PI / 4 * 0 + 0.0001);
+        roadBox(s, side * (W + 8.2), 3.6, 1.2, 0.6, 0.22, '#1b2226');
+        roadBox(s, side * (W + 8.2), 3.95, h.type === 'herd' ? 0.25 : 0.8, h.type === 'herd' ? 0.5 : 0.25, 0.22, '#1b2226');
+      }
+    }
+    // Finish arch and direction signs on bends.
     function roadBox(s, o, y, w, h, d, col, angle = 0) { const p = trk.at(s), r = trk.road(s, o, y); box(world, ...r, w, h, d, col, p.yaw + angle); }
     // The arch banner sits above the chase camera's highest point so the camera never passes through it.
-    for (const o of [-W - 2, W + 2]) { roadBox(0, o, 6.0, 2.4, 12, 2.4, '#d8b47c'); roadBox(0, o, 1.1, 3.3, 2.2, 3.3, '#65524b'); roadBox(0, o, 11.4, 2.8, 1.5, 2.8, '#ea8348'); }
-    roadBox(0, 0, 12.2, 2 * W + 5.4, 2.2, 2.1, '#264c50'); roadBox(0, 0, 13.45, 2 * W + 5.4, 0.45, 2.4, '#ffcf61');
+    for (const o of [-W - 7.8, W + 7.8]) { roadBox(0, o, 6.0, 2.4, 12, 2.4, '#d8b47c'); roadBox(0, o, 1.1, 3.3, 2.2, 3.3, '#65524b'); roadBox(0, o, 11.4, 2.8, 1.5, 2.8, '#ea8348'); }
+    roadBox(0, 0, 12.2, 2 * W + 16, 2.2, 2.1, '#264c50'); roadBox(0, 0, 13.45, 2 * W + 16, 0.45, 2.4, '#ffcf61');
     for (let i = 0; i < 15; i++) roadBox(0, -14 + i * 2, 12.2, 0.95, 0.9, 2.2, i % 2 ? '#ebdfb9' : '#1e3338');
     for (let s = 20; s < L; s += 17) {
       const p = trk.at(s), q = trk.at(s + 16), curvature = wrap(q.yaw - p.yaw);
-      for (const side of [-1, 1]) { roadBox(s, side * (W + 2.15), 0.7, 0.48, 1.4, 0.48, '#e8ca94'); roadBox(s, side * (W + 2.15), 1.26, 0.52, 0.38, 0.52, '#e46b47'); }
       if (Math.abs(curvature) > 0.13) {
-        const side = curvature > 0 ? 1 : -1;
-        roadBox(s, side * (W + 3.1), 2.3, 0.28, 4.5, 0.28, th.signPost); roadBox(s, side * (W + 3.1), 3.6, 3.3, 1.8, 0.25, th.sign);
+        const side = curvature > 0 ? 1 : -1, sp = trk.road(s, side * (W + 8.2), 0);
+        if (trk.cuts.length && trk.cutDist(sp[0], sp[2]) < 9) continue;
+        roadBox(s, side * (W + 8.2), 2.3, 0.28, 4.5, 0.28, th.signPost); roadBox(s, side * (W + 8.2), 3.6, 3.3, 1.8, 0.25, th.sign);
         for (let j = 0; j < 2; j++) {
-          const base = trk.road(s, side * (W + 3.1) + (j - 0.5) * 1.15, 3.6), zz = trk.at(s), u = zz.rx, v = zz.rz, dir = curvature > 0 ? -1 : 1;
+          const base = trk.road(s, side * (W + 8.2) + (j - 0.5) * 1.15, 3.6), zz = trk.at(s), u = zz.rx, v = zz.rz, dir = curvature > 0 ? -1 : 1;
           for (const qq of [-1, 1]) {
             const a = [base[0] - dir * 0.4 * u, base[1] + qq * 0.5, base[2] - dir * 0.4 * v], bb = [base[0] + dir * 0.4 * u, base[1], base[2] + dir * 0.4 * v], c = [base[0] + dir * 0.12 * u, base[1] + qq * 0.12, base[2] + dir * 0.12 * v], d = [base[0] - dir * 0.4 * u, base[1] + qq * 0.24, base[2] - dir * 0.4 * v];
             for (const off of [-0.16, 0.16]) world.quad(...[a, bb, c, d].map(pp => [pp[0] + zz.tx * off, pp[1], pp[2] + zz.tz * off]), th.arrow);
@@ -183,8 +239,8 @@
 
     function placeNearRoad(fn) {
       for (let i = 0; i < 490; i++) {
-        const s = range(0, L), o = range(W + 4.7, W + 56) * (rnd() < 0.5 ? -1 : 1), p = trk.road(s, o, 0), x = p[0], z = p[2];
-        if (trk.nearest(x, z).d < W + 4.5 || !clear(x, z, 16)) continue;
+        const s = range(0, L), o = range(W + 9.5, W + 60) * (rnd() < 0.5 ? -1 : 1), p = trk.road(s, o, 0), x = p[0], z = p[2];
+        if (trk.nearest(x, z).d < W + 9 || !clear(x, z, 16)) continue;
         fn(x, ground(x, z), z, rnd());
       }
       for (let i = 0; i < 190; i++) {
@@ -201,7 +257,7 @@
         if (x * mx > 205 && z < -65) { if (r < 0.65) rock(world, x, y, z, range(1.4, 4.5)); else fern(world, x, y, z, range(0.9, 2.8)); }
         else if (r < 0.43) palm(world, x, y, z, range(6, 13)); else if (r < 0.65) tree(world, x, y, z, range(7, 13)); else if (r < 0.84) fern(world, x, y, z, range(1.4, 3)); else rock(world, x, y, z, range(1, 3.8));
       });
-      const vx = 100 * mx, vz = -70;
+      const [vx, vz] = def.volcano || [100 * mx, -70];
       for (let k = 0; k < 3; k++) cone(world, vx, -1 + k * 11, vz, 65 - k * 17, 48 - k * 15, 18 + k * 4, pick(['#77645e', '#8b6d5c', '#8e7564']), 12, k * 0.13);
       cone(world, vx, 32, vz, 24, 15, 12, '#614c4b', 12); disc(world, vx, 44.1, vz, 15, 15, '#ff8e3c', 24); disc(world, vx, 44.2, vz, 9, 9, '#ffca62', 18);
       for (let j = 0; j < 4; j++) {

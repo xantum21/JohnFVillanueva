@@ -3,8 +3,8 @@
 (function (DK) {
   'use strict';
   const { clamp, wrap } = DK.util;
-  const ACTIONS = [['gas', 'Accelerate'], ['brake', 'Brake / reverse'], ['left', 'Steer left'], ['right', 'Steer right'], ['drift', 'Drift (and air trick)'], ['nitro', 'Nitro'], ['item', 'Use power-up'], ['pause', 'Pause']];
-  const DEFAULTS = { gas: ['KeyW', 'ArrowUp'], brake: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], drift: ['Space'], nitro: ['ShiftLeft', 'ShiftRight'], item: ['KeyE'], pause: ['KeyP', 'Escape'] };
+  const ACTIONS = [['gas', 'Accelerate'], ['brake', 'Brake / reverse'], ['left', 'Steer left'], ['right', 'Steer right'], ['drift', 'Hop and drift (and air trick)'], ['nitro', 'Nitro / turbo tap'], ['item', 'Use power-up'], ['primal', 'Primal Rush'], ['pause', 'Pause']];
+  const DEFAULTS = { gas: ['KeyW', 'ArrowUp'], brake: ['KeyS', 'ArrowDown'], left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'], drift: ['Space'], nitro: ['ShiftLeft', 'ShiftRight'], item: ['KeyE'], primal: ['KeyQ'], pause: ['KeyP', 'Escape'] };
   const NAMES = { ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', ShiftLeft: 'L Shift', ShiftRight: 'R Shift', ControlLeft: 'L Ctrl', ControlRight: 'R Ctrl', AltLeft: 'L Alt', AltRight: 'R Alt', Escape: 'Esc', Space: 'Space', Enter: 'Enter' };
   const keyName = c => !c ? '—' : NAMES[c] || c.replace(/^Key/, '').replace(/^Digit/, '').replace(/^Numpad/, 'Num ');
   const touchDevice = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
@@ -112,7 +112,7 @@
       const b = i => I.pad.buttons[i] && (I.pad.buttons[i].pressed || I.pad.buttons[i].value > 0.4);
       const ax = I.pad.axes[0] || 0;
       const steer = Math.abs(ax) > 0.18 ? Math.sign(ax) * (Math.abs(ax) - 0.18) / 0.82 : (b(15) ? 1 : 0) - (b(14) ? 1 : 0);
-      return { steer, gas: b(0) || b(7), brake: b(1) || b(6), drift: b(5) || b(10), nitro: b(2), item: b(3) || b(4), pause: b(9) || b(8),
+      return { steer, gas: b(0) || b(7), brake: b(1) || b(6), drift: b(5) || b(10), nitro: b(2), item: b(4), primal: b(3), pause: b(9) || b(8),
         up: b(12) || (I.pad.axes[1] || 0) < -0.5, down: b(13) || (I.pad.axes[1] || 0) > 0.5, left: b(14) || ax < -0.5, right: b(15) || ax > 0.5, a: b(0), bk: b(1) };
     },
     // The combined input for one frame of racing.
@@ -132,7 +132,7 @@
       const item = I.down('item') || !!g.item, pause = !!g.pause;
       const out = {
         gas: I.down('gas') || !!g.gas || (I.autoGas && !I.down('brake') && !g.brake), brake: I.down('brake') || !!g.brake,
-        manualGas: I.down('gas') || !!g.gas, steer, drift, nitro: I.down('nitro') || !!g.nitro,
+        manualGas: I.down('gas') || !!g.gas, steer, drift, nitro: I.down('nitro') || !!g.nitro, primal: I.down('primal') || !!g.primal,
         driftEdge: drift && !I.prevDrift, item: item && !I.prevItem, pauseEdge: pause && !I.prevPause
       };
       I.prevDrift = drift; I.prevItem = item; I.prevPause = pause; I.padPrev = { ...g };

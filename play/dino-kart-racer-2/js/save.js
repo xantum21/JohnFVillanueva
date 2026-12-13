@@ -6,10 +6,11 @@
   const defaults = () => ({
     v: 2, amber: 0,
     owned: { racers: ['rex', 'frost', 'spike', 'ember'], tracks: ['island', 'tar'], paints: {} },
-    paint: {}, best: {}, ghosts: {}, stats: { races: 0, wins: 0, cups: 0 },
+    paint: {}, best: {}, ghosts: {}, roar: {}, adv: {}, stats: { races: 0, wins: 0, cups: 0 },
     settings: { mode: 'race', track: 'island', mirror: false, difficulty: 1, combat: true, racer: 'rex',
       menuMusic: 'shuffle', raceMusic: 'track', musicVol: 65, sfxVol: 80, autoGas: touch, bindings: null,
-      touchSteer: 'drag', touchDrift: 'button', haptics: true }
+      touchSteer: 'drag', touchDrift: 'button', haptics: true, turboAssist: 'phone',
+      reduceShake: typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches }
   });
   function merge(base, extra) {
     for (const k of Object.keys(extra || {})) {
@@ -37,6 +38,8 @@
     },
     reset() { const keep = S.data.settings; S.data = defaults(); S.data.settings = keep; S.save(); },
     owns(kind, id) { return S.data.owned[kind].includes(id); },
+    // Adventure unlocks a track for every mode once its world opens.
+    ownTrack(id) { if (!S.data.owned.tracks.includes(id)) S.data.owned.tracks.push(id); },
     ownsPaint(racerId, i) { return i === 0 || (S.data.owned.paints[racerId] || []).includes(i); },
     buy(kind, id, price, paintIndex) {
       if (S.data.amber < price) return false;

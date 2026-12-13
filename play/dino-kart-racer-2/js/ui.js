@@ -8,7 +8,8 @@
   const MODE_NOTES = {
     race: 'One race against seven rivals. Better finishes and harder rivals earn more amber.',
     gp: 'The Fossil Cup: all four tracks in a row, locked ones included. Points for every finish: 10, 8, 6, 5, 4, 3, 2, 1.',
-    tt: 'Race the clock alone, with no rivals or power-ups. Your best run comes back as a ghost to chase.'
+    tt: 'Race the clock alone, with no rivals or power-ups. Your best run comes back as a ghost to chase.',
+    adv: 'Drive around Adventure Island and through a portal into each world: win races, collect R-O-A-R, smash crates and beat four giant bosses. Trophies open new worlds.'
   };
 
   UI.init = G => {
@@ -23,7 +24,9 @@
     $('autoGas').onchange = e => G.setSetting('autoGas', e.target.value === '1');
     $('touchSteer').onchange = e => G.setSetting('touchSteer', e.target.value);
     $('touchDrift').onchange = e => G.setSetting('touchDrift', e.target.value);
+    $('turboAssist').onchange = e => G.setSetting('turboAssist', e.target.value);
     $('haptics').onchange = e => G.setSetting('haptics', e.target.value === '1');
+    $('reduceShake').onchange = e => G.setSetting('reduceShake', e.target.value === '1');
     const fsOK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
     $('fullBtn').hidden = $('fsBtn').hidden = !fsOK;
     $('fullBtn').onclick = $('fsBtn').onclick = () => G.fullscreen();
@@ -42,6 +45,8 @@
     $('quitBtn').onclick = () => G.quit();
     $('againBtn').onclick = () => G.again();
     $('resMenu').onclick = () => G.quit();
+    $('hubBtn').onclick = () => G.toHub();
+    $('portalBack').onclick = () => G.closePortal();
     $('pauseBtn').onclick = () => G.pause();
     $('soundBtn').onclick = () => G.toggleSound();
   };
@@ -50,10 +55,11 @@
     $('menu').classList.toggle('hidden', which !== 'menu');
     $('paused').classList.toggle('hidden', which !== 'paused');
     $('results').classList.toggle('hidden', which !== 'results');
+    $('portal').classList.toggle('hidden', which !== 'portal');
     $('hud').classList.toggle('on', which === 'hud' || which === 'paused');
     UI.current = which;
   };
-  UI.activeRoot = () => ({ menu: $('menu'), paused: $('paused'), results: $('results') }[UI.current] || null);
+  UI.activeRoot = () => ({ menu: $('menu'), paused: $('paused'), results: $('results'), portal: $('portal') }[UI.current] || null);
 
   function pips(n) { let s = '<div class="pips">'; for (let i = 1; i <= 5; i++) s += `<i class="${i <= n ? 'f' : ''}"></i>`; return s + '</div>'; }
 
@@ -79,9 +85,21 @@
     const trackOwned = st.mode === 'gp' || S.owns('tracks', st.track);
     const racerOwned = S.owns('racers', st.racer);
     $('startBtn').disabled = !trackOwned || !racerOwned;
+    // Adventure: progress summary in place of the track list and race options.
+    const adv = st.mode === 'adv', A = DK.ADV;
+    $('advSummary').classList.toggle('on', adv);
+    for (const id of ['trackLabel', 'trackPick']) $(id).style.display = adv ? 'none' : '';
+    document.querySelector('.raceOptions').style.display = adv ? 'none' : '';
+    if (adv) {
+      $('advSummary').innerHTML = `<div class="label">ADVENTURE PROGRESS</div><div class="advBig">🏆 ${A.trophies()}<small>of ${A.MAX} trophies${A.champion() ? ' · ISLAND CHAMPION' : ''}</small></div>
+        <div class="advWorlds">${A.WORLDS.map(w => { const t = DK.trackById(w.track), r = A.data()[w.track] || {}, open = A.open(w.track);
+          return `<div class="advWorld ${open ? '' : 'locked'}"><b>${esc(t.name)}</b>${open ? `<span class="tr">${'★'.repeat(A.trophiesIn(w.track))}${'☆'.repeat(6 - A.trophiesIn(w.track))}</span>${r.boss ? ' · boss beaten' : ''}` : `Opens at ${w.need} trophies`}</div>`; }).join('')}</div>`;
+      $('startBtn').disabled = !racerOwned;
+      $('startBtn').textContent = racerOwned ? 'ENTER ADVENTURE ISLAND ▸' : 'PICK A RACER YOU OWN';
+    } else
     $('startBtn').textContent = !trackOwned ? 'UNLOCK THIS TRACK FIRST' : !racerOwned ? 'PICK A RACER YOU OWN' : { race: 'START RACE ▸', gp: 'START GRAND PRIX ▸', tt: 'START TIME TRIAL ▸' }[st.mode];
     const I = DK.input;
-    $('controlsHint').innerHTML = [['gas', 'Accelerate'], ['left', 'Steer left'], ['right', 'Steer right'], ['brake', 'Brake'], ['drift', 'Drift / air trick'], ['nitro', 'Nitro'], ['item', 'Power-up'], ['pause', 'Pause']]
+    $('controlsHint').innerHTML = [['gas', 'Accelerate'], ['left', 'Steer left'], ['right', 'Steer right'], ['brake', 'Brake'], ['drift', 'Hop, drift / air trick'], ['nitro', 'Nitro / turbo tap'], ['item', 'Power-up'], ['primal', 'Primal Rush'], ['pause', 'Pause']]
       .map(([a, l]) => `<span><kbd>${esc(I.keyLabel(a))}</kbd> ${l}</span>`).join('') + '<span>Tip: press <b>accelerate</b> just after <b>1</b> for a rocket start.</span>';
     // Racers.
     if (!UI.viewRacer) UI.viewRacer = st.racer;
@@ -94,6 +112,7 @@
     $('racerDetail').innerHTML = `<div class="cls">${esc(r.cls)}</div><h3>${esc(r.name)} <span style="font-size:14px;color:#b8cbc7;font-style:normal">${esc(r.species)}</span></h3>
       <div class="stats"><span>SPEED</span>${pips(r.spd)}<span>ACCEL</span>${pips(r.acc)}<span>WEIGHT</span>${pips(r.wgt)}</div>
       <div class="trait"><b>${esc(r.traitName)}:</b> ${esc(r.traitText)}</div>
+      <div class="trait primal"><b>Primal Rush · ${esc(r.primalName)}:</b> ${esc(r.primalText)}</div>
       ${owned ? '' : `<button class="buyBtn" id="buyRacer" ${d.amber < r.price ? 'disabled' : ''}>Unlock ${esc(r.name)} for ◆ ${r.price}</button>${d.amber < r.price ? ` <span class="small">${r.price - d.amber} more amber needed</span>` : ''}`}`;
     if ($('buyRacer')) $('buyRacer').onclick = () => G.buyRacer(r.id);
     $('paintPick').innerHTML = DK.PAINTS.map((p, i) => {
@@ -104,7 +123,7 @@
     // Options.
     $('menuTrack').value = st.menuMusic; $('raceTrack').value = st.raceMusic;
     $('musicVolume').value = $('pauseVolume').value = st.musicVol; $('sfxVolume').value = $('pauseSfx').value = st.sfxVol;
-    $('autoGas').value = st.autoGas ? '1' : '0'; $('touchSteer').value = st.touchSteer; $('touchDrift').value = st.touchDrift; $('haptics').value = st.haptics ? '1' : '0';
+    $('autoGas').value = st.autoGas ? '1' : '0'; $('touchSteer').value = st.touchSteer; $('touchDrift').value = st.touchDrift; $('turboAssist').value = st.turboAssist || 'phone'; $('haptics').value = st.haptics ? '1' : '0'; $('reduceShake').value = st.reduceShake ? '1' : '0';
     const framed = window.self !== window.top, T = DK.input.tilt;
     $('tiltNote').textContent = st.touchSteer !== 'tilt' ? '' : framed ? 'Tilt uses the motion sensor, which this preview window may block. It works when the game is opened on its own page.' :
       T.allowed === false ? 'Motion access was refused. Allow motion and orientation access for this site in your browser settings, or pick another steering option.' :
@@ -132,7 +151,12 @@
   UI.tiltMeter = v => { $('tiltDot').style.left = (50 + clamp(v, -1, 1) * 45) + '%'; };
   UI.setCounting = on => $('hud').classList.toggle('counting', on);
   UI.announce = (t, s = 1.6) => { $('notice').textContent = t; $('notice').classList.add('show'); UI.noticeTime = s; };
-  UI.tick = dt => { if (UI.noticeTime > 0) { UI.noticeTime -= dt; if (UI.noticeTime <= 0) $('notice').classList.remove('show'); } };
+  // A smaller line for what rivals are doing, so it never hides the player's own callouts.
+  UI.notice = (t, s = 1.6) => { $('feed').textContent = t; $('feed').classList.add('show'); UI.feedTime = s; };
+  UI.tick = dt => {
+    if (UI.noticeTime > 0) { UI.noticeTime -= dt; if (UI.noticeTime <= 0) $('notice').classList.remove('show'); }
+    if (UI.feedTime > 0) { UI.feedTime -= dt; if (UI.feedTime <= 0) $('feed').classList.remove('show'); }
+  };
   UI.clearNotice = () => { UI.noticeTime = 0; $('notice').classList.remove('show'); };
 
   UI.setupHud = (race, trk, info) => {
@@ -142,7 +166,7 @@
     // Phones show on-screen buttons, so the HUD leaves out keyboard keys there.
     $('itemLabel').textContent = I.touchDevice ? 'POWER-UP' : 'POWER-UP · ' + I.keyLabel('item').split(' / ')[0];
     $('nitroLabel').textContent = I.touchDevice ? 'NITRO' : 'NITRO · ' + I.keyLabel('nitro').split(' / ')[0].toUpperCase();
-    $('help').textContent = `${I.keyLabel('gas').split(' / ')[0]}/${I.keyLabel('left').split(' / ')[0]}/${I.keyLabel('right').split(' / ')[0]} DRIVE • ${I.keyLabel('drift').split(' / ')[0].toUpperCase()} DRIFT • ${I.keyLabel('nitro').split(' / ')[0].toUpperCase()} NITRO • ${I.keyLabel('item').split(' / ')[0]} ITEM • ${I.keyLabel('pause').split(' / ')[0]} PAUSE`;
+    $('help').textContent = `${I.keyLabel('gas').split(' / ')[0]}/${I.keyLabel('left').split(' / ')[0]}/${I.keyLabel('right').split(' / ')[0]} DRIVE • ${I.keyLabel('drift').split(' / ')[0].toUpperCase()} HOP/DRIFT • ${I.keyLabel('nitro').split(' / ')[0].toUpperCase()} NITRO • ${I.keyLabel('item').split(' / ')[0]} ITEM • ${I.keyLabel('primal').split(' / ')[0]} PRIMAL • ${I.keyLabel('pause').split(' / ')[0]} PAUSE`;
     $('infoLine').classList.toggle('on', !!info);
     UI.setupMap(trk);
   };
@@ -157,6 +181,9 @@
     mc.clearRect(0, 0, 310, 280); mc.beginPath();
     trk.pts.forEach((p, i) => i ? mc.lineTo(X(p.x), Y(p.z)) : mc.moveTo(X(p.x), Y(p.z)));
     mc.closePath(); mc.lineJoin = 'round'; mc.lineWidth = 13; mc.strokeStyle = '#0d2028'; mc.stroke(); mc.lineWidth = 7; mc.strokeStyle = '#9eb8ae'; mc.stroke();
+    // Shortcuts: a dashed dirt line across the infield.
+    for (const c of trk.cuts || []) { mc.beginPath(); c.pts.forEach((p, i) => i ? mc.lineTo(X(p.x), Y(p.z)) : mc.moveTo(X(p.x), Y(p.z))); mc.setLineDash([4, 4]); mc.lineWidth = 3; mc.strokeStyle = '#d9a35f'; mc.stroke(); mc.setLineDash([]); }
+    for (const h of trk.portalSpots || []) { mc.fillStyle = h.world.color; mc.beginPath(); mc.arc(X(h.x), Y(h.z), 7, 0, TAU); mc.fill(); mc.strokeStyle = '#fff'; mc.lineWidth = 2; mc.stroke(); }
     const a = trk.at(0); mc.fillStyle = '#ffce64'; mc.fillRect(X(a.x) - 4, Y(a.z) - 4, 8, 8);
     if (ghost) { mc.beginPath(); mc.arc(X(ghost.x), Y(ghost.z), 5, 0, TAU); mc.fillStyle = '#d9f4ff88'; mc.fill(); }
     for (const r of [...racers.filter(x => x !== player), player]) {
@@ -186,9 +213,27 @@
     $('resRows').innerHTML = (o.heading ? `<div class="label" style="text-align:left;margin:4px 0">${esc(o.heading)}</div>` : '') + o.rows.map(r =>
       `<div class="resultrow ${r.you ? 'you' : ''}"><strong>${r.pos}</strong><i class="swatch" style="background:${r.color}"></i><span>${esc(r.name)}${r.you ? ' (YOU)' : ''}</span>${r.pts !== undefined ? `<span class="pts">${r.pts}</span>` : ''}<span>${esc(r.right)}</span></div>`).join('');
     $('againBtn').textContent = o.again;
+    $('hubBtn').classList.toggle('on', !!o.hub);
     UI.show('results');
     setTimeout(() => $('againBtn').focus(), 50);
   };
 
+  // Adventure portal: the four challenges of one world.
+  UI.showPortal = (worldId, onPick) => {
+    const A = DK.ADV, w = A.world(worldId), t = DK.trackById(worldId), r = A.data()[worldId] || {};
+    $('portalEyebrow').textContent = `Adventure Island · ${A.trophiesIn(worldId)} of 6 trophies here`;
+    $('portalTitle').textContent = t.name.toUpperCase();
+    $('portalNote').textContent = t.blurb;
+    $('portalEvents').innerHTML = A.EVENTS.map(e => {
+      const locked = e.id === 'boss' && !A.bossOpen(worldId);
+      const status = e.id === 'crates' ? (r.crates ? r.crates.toUpperCase() + ' RELIC' : '') + (r.bestCrates ? ' · best ' + timeText(r.bestCrates) : '') : r[e.id] ? '🏆 WON' : '';
+      const name = e.id === 'boss' ? `Boss Race: ${w.boss.name}` : e.name;
+      const extra = e.id === 'crates' ? ` Gold ${timeText(w.crates[2])} · silver ${timeText(w.crates[1])} · bronze ${timeText(w.crates[0])}.` : '';
+      return `<button class="evBtn" data-ev="${e.id}" ${locked ? 'disabled' : ''}><span class="st">${locked ? '🔒 WIN THE RACE FIRST' : status}</span><b>${esc(name)}</b><small>${esc(e.text + extra)}</small></button>`;
+    }).join('');
+    $('portalEvents').querySelectorAll('[data-ev]').forEach(b => b.onclick = () => onPick(b.dataset.ev));
+    UI.show('portal');
+    setTimeout(() => { const f = $('portalEvents').querySelector('button:not([disabled])'); if (f) f.focus(); }, 50);
+  };
   DK.ui = UI;
 })(window.DK = window.DK || {});

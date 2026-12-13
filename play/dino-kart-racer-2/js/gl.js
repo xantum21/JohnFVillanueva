@@ -130,6 +130,13 @@ void main(){vec3 c=mix(vColor,uTint.rgb,uTint.a);gl_FragColor=vec4(mix(c,uFog,vF
       return { b, count: data.length / 9 };
     };
     R.free = mesh => { if (!software && mesh && mesh.b) gl.deleteBuffer(mesh.b); };
+    // A mesh whose triangles change every frame (skid marks).
+    R.dynamic = () => (software ? { data: new Float32Array(0), count: 0 } : { b: gl.createBuffer(), count: 0 });
+    R.setDynamic = (mesh, arr) => {
+      mesh.count = arr.length / 9;
+      if (software) { mesh.data = arr; return; }
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW);
+    };
     R.resize = () => {
       // R.scale is lowered automatically on slow devices to keep the frame rate up.
       const dpr = Math.min(window.devicePixelRatio || 1, software ? 1 : 1.6) * R.scale, w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);

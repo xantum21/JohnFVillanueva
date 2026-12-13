@@ -11,6 +11,10 @@
   ];
   const MENU_SONGS = [0, 1], RACE_SONGS = [2, 3];
 
+  const VOICES = {
+    roar: { f: 105, style: 'growl' }, horns: { f: 82, style: 'growl' }, plates: { f: 95, style: 'growl' }, sail: { f: 128, style: 'growl' },
+    feet: { f: 420, style: 'screech' }, armour: { f: 70, style: 'growl' }, echo: { f: 175, style: 'honk' }, headbutt: { f: 150, style: 'growl' }
+  };
   const A = {
     SONGS, MENU_SONGS, RACE_SONGS, music: new Audio(), musicOn: false, songId: -1, musicVol: 0.65, sfxVol: 0.8, muted: false, ctx: null,
     init() {
@@ -39,7 +43,21 @@
     setSfxVolume(v) { A.sfxVol = v; if (A.master) A.master.gain.setTargetAtTime(A.muted ? 0 : v * 0.3, A.ctx.currentTime, 0.05); },
     setMusicVolume(v) { A.musicVol = v; A.music.volume = A.muted ? 0 : v; },
     setMuted(m) { A.muted = m; A.setSfxVolume(A.sfxVol); A.setMusicVolume(A.musicVol); },
+    // Final lap: the song speeds up (and rises in pitch, Mario Kart style).
+    setTempo(rate) { try { A.music.preservesPitch = false; A.music.mozPreservesPitch = false; A.music.webkitPreservesPitch = false; A.music.playbackRate = rate; } catch (e) { /* older browsers */ } },
+    // Dinosaur voices, synthesised per species: a call when their Primal move fires, a yelp when hit, a cheer on the podium.
+    voice(kind, trait, vol = 1) {
+      if (!A.ctx || A.muted || vol <= 0.02) return;
+      const T = A.tone, H = A.hiss, v = VOICES[trait] || VOICES.roar, f = v.f;
+      if (kind === 'primal') {
+        if (v.style === 'honk') { T(f, 0.55, 'square', 0.22 * vol, 1.02); T(f * 1.5, 0.5, 'triangle', 0.14 * vol, 1.01); }
+        else if (v.style === 'screech') { T(f, 0.4, 'sawtooth', 0.2 * vol, 1.6); H(0.35, f * 4, 0.18 * vol, 6, 'bandpass'); }
+        else { T(f, 0.75, 'sawtooth', 0.28 * vol, 0.55); T(f * 1.48, 0.6, 'square', 0.1 * vol, 0.6); H(0.6, f * 5, 0.22 * vol, 1.5, 'bandpass'); }
+      } else if (kind === 'hit') { T(f * 2.6, 0.18, v.style === 'honk' ? 'square' : 'triangle', 0.24 * vol, 0.55); H(0.12, f * 8, 0.08 * vol, 3, 'bandpass'); }
+      else if (kind === 'cheer') { [0, 0.16, 0.32].forEach((d, i) => T(f * (2 + i * 0.35), 0.14, v.style === 'growl' ? 'sawtooth' : 'triangle', 0.2 * vol, 1.25, d)); }
+    },
     playSong(id) {
+      A.setTempo(1);
       if (id !== A.songId) { A.music.pause(); A.music.src = SONGS[id].src; A.music.loop = true; A.songId = id; A.music.load(); }
       A.music.volume = A.muted ? 0 : A.musicVol;
       if (A.musicOn && !A.muted && A.music.paused) A.music.play().catch(() => {});
@@ -77,7 +95,18 @@
         case 'hit': H(0.35, 900, 0.6, 0.2, 'lowpass'); T(150, 0.3, 'sawtooth', 0.35, 0.5); break;
         case 'block': T(1050, 0.2, 'square', 0.25, 1); T(1400, 0.25, 'triangle', 0.25, 1, 0.04); break;
         case 'bump': T(95, 0.12, 'triangle', 0.4, 0.7); H(0.08, 300, 0.25, 0.5, 'lowpass'); break;
-        case 'wall': T(125, 0.11, 'triangle', 0.35, 0.7); break;
+        case 'wall': { const k = arg || 0.4; T(110, 0.14, 'triangle', 0.25 + k * 0.35, 0.6); H(0.12 + k * 0.1, 500, 0.15 + k * 0.4, 0.4, 'lowpass'); break; }
+        case 'hop': T(220, 0.13, 'square', 0.1, 2.4); T(330, 0.1, 'triangle', 0.22, 1.9); break;
+        case 'crate': H(0.16, 900, 0.32, 0.5, 'lowpass'); T(520, 0.08, 'square', 0.12, 0.7); T(1240, 0.12, 'triangle', 0.22, 1.2, 0.04); break;
+        case 'hopLand': T(120, 0.07, 'triangle', 0.28, 0.6); H(0.06, 900, 0.12, 0.6, 'lowpass'); break;
+        case 'skid': H(0.28, 2600, 0.2, 2, 'bandpass'); T(170, 0.1, 'sawtooth', 0.08, 0.85); break;
+        case 'turbo': { const lv = arg || 1; T(300 + lv * 120, 0.35, 'sawtooth', 0.2, 2.6); T([900, 1150, 1450][lv - 1], 0.16, 'triangle', 0.3, 1.25, 0.02); H(0.4, 700, 0.3, 5, 'lowpass'); break; }
+        case 'fizzle': H(0.25, 3000, 0.25, 0.3); T(200, 0.15, 'square', 0.12, 0.6); break;
+        case 'primal': { const k = arg || 1; T(90, 0.7, 'sawtooth', 0.35 * k, 2.2); T(140, 0.6, 'square', 0.18 * k, 1.8, 0.05); H(0.7, 300, 0.45 * k, 4, 'lowpass'); break; }
+        case 'meteor': for (let i = 0; i < 3; i++) T(1100, 0.1, 'square', 0.18, 0.9, i * 0.16); H(1.2, 4000, 0.15, 0.1, 'bandpass', 0.2); break;
+        case 'boom': { const k = arg || 1; T(55, 0.9, 'sine', 0.7 * k, 0.4); H(0.9, 600, 0.7 * k, 0.15, 'lowpass'); break; }
+        case 'letter': T([660, 780, 880, 1320][(arg || 1) - 1], 0.14, 'sine', 0.35, 1.1); if (arg === 4) [1320, 1660, 1980].forEach((f, i) => T(f, 0.18, 'triangle', 0.3, 1, 0.12 + i * 0.09)); break;
+        case 'rescue': [520, 690, 520, 690].forEach((f, i) => T(f, 0.09, 'triangle', 0.25, 1.05, i * 0.1)); H(0.6, 300, 0.2, 3, 'lowpass'); break;
         case 'jump': H(0.4, 400, 0.3, 4, 'lowpass'); break;
         case 'land': T(80, 0.18, 'sine', 0.55, 0.6); H(0.15, 250, 0.35, 0.5, 'lowpass'); break;
         case 'trick': T(1200, 0.12, 'triangle', 0.3, 1.3); T(1600, 0.12, 'triangle', 0.25, 1.2, 0.08); break;

@@ -15,11 +15,6 @@
     box(m, 0, 0.81, -1.8, 2.45, 0.32, 0.33, '#30363b');
     box(m, 0, 1.05, -1.75, 2.5, 0.14, 0.23, c.accent);
     box(m, 0, 1.42, -1.12, 1.12, 0.95, 0.35, '#2c343a');
-    for (const x of [-1.38, 1.38]) for (const z of [-1.22, 1.2]) {
-      ell(m, x, 0.54, z, 0.53, 0.61, 0.63, '#22282d', 12, 7);
-      ell(m, x * 1.18, 0.54, z, 0.16, 0.35, 0.37, '#d0bda1', 10, 5);
-      ell(m, x * 1.24, 0.54, z, 0.08, 0.18, 0.2, c.kart, 8, 4);
-    }
     for (const x of [-0.8, 0.8]) { box(m, x, 1.12, 1.75, 0.38, 0.24, 0.12, '#fff4bf'); box(m, x, 0.88, -1.94, 0.45, 0.2, 0.11, '#ff7457'); }
     for (let i = 0; i < 12; i++) {
       const a = i * TAU / 12, b = (i + 1) * TAU / 12;
@@ -196,11 +191,19 @@
   };
   const SPECIES_OF = { rex: 'rex', frost: 'trike', spike: 'stego', ember: 'spino', tango: 'raptor', moss: 'ankylo', echo: 'para', pebble: 'pachy' };
 
+  // One wheel at the origin, axle along x, so it can be drawn four times, steered and spun.
+  function wheel(m, c) {
+    ell(m, 0, 0, 0, 0.53, 0.61, 0.63, '#22282d', 12, 7);
+    ell(m, 0.2, 0, 0, 0.16, 0.35, 0.37, '#d0bda1', 10, 5);
+    ell(m, 0.26, 0, 0, 0.08, 0.18, 0.2, c.kart, 8, 4);
+    box(m, 0.22, 0, 0, 0.05, 0.5, 0.08, '#3a3f44');
+  }
+  const WHEELS = [[-1.38, 1.2, true], [1.38, 1.2, true], [-1.38, -1.22, false], [1.38, -1.22, false]];
   function buildRacer(R, racer, paintIndex) {
-    const c = DK.colorsFor(racer, paintIndex), b = new Mesh(), h = new Mesh(), t = new Mesh();
-    chassis(b, c);
+    const c = DK.colorsFor(racer, paintIndex), b = new Mesh(), h = new Mesh(), t = new Mesh(), w = new Mesh();
+    chassis(b, c); wheel(w, c);
     const piv = SPECIES[SPECIES_OF[racer.id]](b, h, t, c);
-    return { body: R.upload(b), head: R.upload(h), tail: R.upload(t), headPivot: piv.head, tailPivot: piv.tail, colors: c };
+    return { body: R.upload(b), head: R.upload(h), tail: R.upload(t), wheel: R.upload(w), wheels: WHEELS, headPivot: piv.head, tailPivot: piv.tail, colors: c };
   }
 
   function buildProps(R) {
@@ -221,6 +224,55 @@
     P.tar = mk(m => { ell(m, 0, 0.08, 0, 1.8, 0.11, 1.5, '#302b42', 12, 4); ell(m, 0.4, 0.16, 0.25, 0.8, 0.12, 0.65, '#674e72', 8, 4); });
     P.shield = mk(m => {
       for (const y of [0.85, 1.45, 2.05]) { const r = 1.95 - Math.abs(y - 1.45) * 0.5; for (let i = 0; i < 20; i++) { const a = i * TAU / 20, b = (i + 0.76) * TAU / 20; beam(m, [Math.cos(a) * r, y, Math.sin(a) * r], [Math.cos(b) * r, y, Math.sin(b) * r], 0.065, 0.065, '#79eaff', 4); } }
+    });
+    P.star = mk(m => { for (let i = 0; i < 5; i++) { const a = i * TAU / 5, b2 = a + TAU / 10; m.tri([0, 0, 0], [Math.cos(a) * 0.32, Math.sin(a) * 0.32, 0], [Math.cos(b2) * 0.13, Math.sin(b2) * 0.13, 0], '#ffe066'); m.tri([0, 0, 0], [Math.cos(b2) * 0.13, Math.sin(b2) * 0.13, 0], [Math.cos(a + TAU / 5) * 0.32, Math.sin(a + TAU / 5) * 0.32, 0], '#ffd23f'); } });
+    // Floating letters for the R-O-A-R challenge (about 2.2 m tall).
+    const gold = '#ffcf61', rim = '#a35a12';
+    P.letter = {
+      R: mk(m => { box(m, -0.55, 0, 0, 0.42, 2.2, 0.42, gold); box(m, 0.05, 0.9, 0, 1.0, 0.4, 0.42, gold); box(m, 0.05, 0.1, 0, 1.0, 0.4, 0.42, gold); box(m, 0.6, 0.5, 0, 0.4, 0.8, 0.42, gold); beam(m, [0, 0.0, 0], [0.75, -1.1, 0], 0.22, 0.22, gold, 6); box(m, 0, 0, -0.24, 1.8, 2.4, 0.06, rim); }),
+      O: mk(m => { for (let i = 0; i < 16; i++) { const a = i * TAU / 16, b2 = (i + 1) * TAU / 16; beam(m, [Math.cos(a) * 0.75, Math.sin(a) * 1.0, 0], [Math.cos(b2) * 0.75, Math.sin(b2) * 1.0, 0], 0.22, 0.22, gold, 6); } ell(m, 0, 0, -0.24, 0.95, 1.2, 0.04, rim, 12, 3); }),
+      A: mk(m => { beam(m, [-0.75, -1.1, 0], [0, 1.1, 0], 0.22, 0.22, gold, 6); beam(m, [0.75, -1.1, 0], [0, 1.1, 0], 0.22, 0.22, gold, 6); box(m, 0, -0.25, 0, 0.9, 0.36, 0.42, gold); box(m, 0, 0, -0.24, 1.8, 2.4, 0.06, rim); })
+    };
+    P.meteor = mk(m => {
+      ell(m, 0, 0, 0, 2.3, 2.1, 2.4, '#3d2b27', 9, 6); ell(m, 0.9, -0.5, 0.8, 1.3, 1.2, 1.3, '#4a3530', 8, 5);
+      for (const [x, y, z] of [[0.8, 0.6, 1.6], [-1.3, 0.2, 1.4], [0.2, -1.4, 1.5], [1.6, 0.4, -0.6]]) ell(m, x, y, z, 0.5, 0.45, 0.4, '#ff8e3c', 6, 4);
+      cone(m, 0, 1.4, 0, 1.6, 0, 3.2, '#ff7a2a', 7); cone(m, 0.5, 1.2, 0.4, 0.9, 0, 4.6, '#ffd36b', 6); cone(m, -0.5, 1.1, -0.3, 0.7, 0, 3.8, '#ffb347', 6);
+    });
+    P.warn = mk(m => { for (let i = 0; i < 24; i++) { const a = i * TAU / 24, b2 = (i + 1) * TAU / 24; beam(m, [Math.cos(a) * 3, 0, Math.sin(a) * 3], [Math.cos(b2) * 3, 0, Math.sin(b2) * 3], 0.14, 0.14, '#ff4b3a', 4); } });
+    P.ptero = mk(m => {
+      ell(m, 0, 0, 0, 0.6, 0.55, 1.6, '#c9784a', 10, 6); ell(m, 0, 0.4, 1.6, 0.4, 0.4, 0.7, '#c9784a', 8, 5);
+      beam(m, [0, 0.45, 2.1], [0, 0.35, 3.3], 0.18, 0.02, '#f0c77a', 6); beam(m, [0, 0.6, 1.5], [0, 1.3, 0.6], 0.14, 0.02, '#a8582f', 6);
+      for (const sd of [-1, 1]) { m.tri([0, 0.2, 0.9], [sd * 5.2, 0.9, -0.4], [0, 0.2, -0.9], '#b5643c'); m.tri([0, 0.2, 0.9], [0, 0.2, -0.9], [sd * 5.2, 0.9, -0.4], '#9c5131'); }
+      for (const sd of [-1, 1]) beam(m, [sd * 0.3, -0.4, 0.2], [sd * 0.5, -1.6, 0.1], 0.08, 0.06, '#6b3b26', 5);
+    });
+    P.burst = mk(m => { for (let i = 0; i < 28; i++) { const a = i * TAU / 28, b2 = (i + 1) * TAU / 28; beam(m, [Math.cos(a), 0, Math.sin(a)], [Math.cos(b2), 0, Math.sin(b2)], 0.06, 0.06, '#ffffff', 4); } });
+    // Hazards: a small walking herd dinosaur (faces +z), a snowball, a tar geyser column and a lava bomb.
+    P.herd = mk(m => {
+      ell(m, 0, 1.3, 0, 0.75, 0.7, 1.35, '#6f9a5a', 10, 6); ell(m, 0, 1.45, 0.2, 0.55, 0.45, 0.9, '#8cb874', 8, 5);
+      beam(m, [0, 1.6, 1.1], [0, 2.3, 1.9], 0.32, 0.22, '#6f9a5a', 6); ell(m, 0, 2.4, 2.15, 0.34, 0.3, 0.5, '#7aa665', 8, 5);
+      for (const sd of [-1, 1]) ell(m, sd * 0.18, 2.5, 2.35, 0.07, 0.07, 0.07, '#1b2226', 5, 3);
+      beam(m, [0, 1.35, -1.2], [0, 1.0, -2.6], 0.3, 0.05, '#6f9a5a', 6);
+      for (const [x, z] of [[-0.45, 0.7], [0.45, 0.7], [-0.45, -0.7], [0.45, -0.7]]) beam(m, [x, 1.0, z], [x, 0, z], 0.2, 0.17, '#557a45', 5);
+      for (let k = 0; k < 4; k++) cone(m, 0, 1.85, 0.6 - k * 0.45, 0.16, 0, 0.45, '#d9b65a', 4);
+    });
+    P.snowball = mk(m => { ell(m, 0, 0, 0, 2.6, 2.6, 2.6, '#f4f9fc', 12, 8); for (const [x, y, z] of [[1.6, 1.2, 1.4], [-1.8, -0.4, 1.3], [0.3, -1.9, -1.4], [-0.8, 1.6, -1.7]]) ell(m, x, y, z, 0.9, 0.7, 0.8, '#dbe9f2', 7, 4); ell(m, 1.2, 0.4, -2.0, 0.4, 0.4, 0.4, '#6d7680', 5, 3); });
+    P.geyser = mk(m => { cone(m, 0, 0, 0, 1.4, 0.55, 7, '#1d1719', 9); for (let k = 0; k < 6; k++) { const a = k * TAU / 6; ell(m, Math.cos(a) * 0.9, 6.6 + (k % 2) * 0.5, Math.sin(a) * 0.9, 0.75, 0.6, 0.75, '#2a2224', 7, 4); } ell(m, 0, 7.2, 0, 1.1, 0.8, 1.1, '#3a3032', 8, 5); });
+    P.bomb = mk(m => { ell(m, 0, 0, 0, 1.3, 1.2, 1.3, '#2b2022', 8, 5); for (const [x, y, z] of [[0.7, 0.5, 0.8], [-0.8, 0.2, 0.7], [0.2, -0.8, -0.8], [-0.4, 0.8, -0.6]]) ell(m, x, y, z, 0.35, 0.3, 0.3, '#ff7a2a', 6, 4); cone(m, 0, 0.8, 0, 0.9, 0, 3.2, '#ff9a3c', 6); });
+    // Adventure: a portal arch per world (gate faces the road, pillars along local z), lock bars, trophies and crates.
+    P.portal = (DK.ADV ? DK.ADV.WORLDS : []).map(w => mk(m => {
+      const shade = (col, f) => '#' + tint(col, f).map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join(''), c = w.color, dark = shade(c, 0.55), light = shade(c, 1.35);
+      for (const z of [-4.8, 4.8]) { box(m, 0, 3.6, z, 1.4, 7.2, 1.4, '#d8b47c'); box(m, 0, 0.6, z, 2, 1.2, 2, '#65524b'); box(m, 0, 7.4, z, 1.8, 0.7, 1.8, c); }
+      box(m, 0, 7.9, 0, 1.6, 1.1, 11.2, dark); box(m, 0, 8.6, 0, 1.2, 0.5, 6, c);
+      box(m, 0.05, 3.6, 0, 0.12, 6.6, 8.2, light); box(m, 0.12, 3.6, 0, 0.08, 4.6, 6, c);
+      for (let k = 0; k < 10; k++) { const a = k / 10 * TAU; box(m, 0.2, 3.6 + Math.sin(a) * 2.6, Math.cos(a) * 3.2, 0.1, 0.5, 0.5, '#fff7d6'); }
+    }));
+    P.bars = mk(m => { for (let k = -3; k <= 3; k++) beam(m, [0.4, 0.2, k * 1.25], [0.4, 7.2, k * 1.25], 0.22, 0.22, '#3a3f44', 6); box(m, 0.4, 3.6, 0, 0.3, 0.5, 9, '#3a3f44'); });
+    P.trophy = mk(m => { box(m, 0, 0.15, 0, 0.9, 0.3, 0.9, '#7a5320'); beam(m, [0, 0.3, 0], [0, 0.9, 0], 0.14, 0.14, '#ffcf61', 6); cone(m, 0, 0.9, 0, 0.18, 0.62, 0.9, '#ffcf61', 10); for (const sd of [-1, 1]) ell(m, sd * 0.68, 1.4, 0, 0.18, 0.3, 0.08, '#ffb347', 6, 4); });
+    P.crate = mk(m => {
+      box(m, 0, 0.85, 0, 1.7, 1.7, 1.7, '#ffb347');
+      for (const [x, z] of [[-0.8, -0.8], [0.8, -0.8], [-0.8, 0.8], [0.8, 0.8]]) box(m, x, 0.85, z, 0.22, 1.76, 0.22, '#a35a12');
+      for (const y of [0.05, 1.65]) { box(m, 0, y, -0.8, 1.76, 0.22, 0.22, '#a35a12'); box(m, 0, y, 0.8, 1.76, 0.22, 0.22, '#a35a12'); box(m, -0.8, y, 0, 0.22, 0.22, 1.76, '#a35a12'); box(m, 0.8, y, 0, 0.22, 0.22, 1.76, '#a35a12'); }
+      box(m, 0, 1.0, 0.87, 0.28, 0.75, 0.04, '#fff3c4'); box(m, 0, 0.45, 0.87, 0.28, 0.22, 0.04, '#fff3c4');
     });
     P.podium = mk(m => {
       box(m, 0, 1.6, 0, 6, 3.2, 6, '#ffcf61'); box(m, -6.4, 1.0, 0, 6, 2.0, 6, '#d8dde0'); box(m, 6.4, 0.6, 0, 6, 1.2, 6, '#d39a63');
