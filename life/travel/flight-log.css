@@ -1,0 +1,52 @@
+body:has(#flightLog[open]){overflow:hidden}
+#flightLog{padding:0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;width:min(1100px,96vw);max-width:none;height:90dvh;max-height:none;overflow:hidden;box-shadow:0 18px 75px #03142160}
+#flightLog[open]{display:flex;flex-direction:column}
+#flightLog::backdrop{background:#0614229c;backdrop-filter:blur(4px)}
+.log-top,.log-bottom{background:var(--paper);padding:19px 26px}
+.log-head,.filters,.log-bottom,.log-bottom>div,.options,.annotation,#filters{display:flex;align-items:center;gap:8px}
+.log-head,.log-bottom{justify-content:space-between}
+.log-top{border-bottom:1px solid var(--line)}
+.log-top p,.log-bottom p{color:#575145;max-width:780px;line-height:1.35}
+.log-top p{margin:6px 0 16px}
+#flightLog button,#flightLog select,#query,#flightLog textarea{border:1px solid #cfc4ae;padding:7px 12px;border-radius:7px;background:var(--card);font-size:.92rem;font-weight:550}
+#flightLog button:hover{border-color:var(--pine);color:var(--pine);background:#eff6ec}
+#flightLog button[aria-pressed=true],#flightLog select.chosen,#flightLog #exportLog{background:var(--pine);color:white;border-color:var(--pine)}
+#flightLog #closeLog{font-size:1.5rem;line-height:1;width:38px;padding:0;height:38px;border-radius:50%}
+#flightLog #query{font-weight:400;min-width:0;flex:1;max-width:275px}
+#reviewProgress{margin-left:auto;color:var(--pine);font:600 .82rem var(--mono)}
+.log-scroll{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
+.log-row,.log-columns{display:grid;grid-template-columns:1fr 1fr minmax(426px,1.9fr);align-items:center;gap:14px;padding:15px 26px;border-bottom:1px solid var(--line)}
+.log-columns,.log-row small{font:500 .68rem/1.5 var(--mono);letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.log-columns{position:sticky;top:0;background:var(--card);padding-block:10px;z-index:1}
+.log-row small{display:block;margin-bottom:3px}
+.log-row.reviewed{background:#f4f7ef}
+.log-row strong,.onward{font-size:1.08rem}
+.departure{display:block;font-size:.84rem;color:var(--muted)}
+.onward{color:#534d42}
+.options{flex-wrap:wrap}
+#flightLog .options>*{padding:6px 10px}
+#flightLog select{max-width:165px}
+.annotation{margin-top:6px;font-size:.82rem}
+.annotation span{margin-right:auto;color:#914329}
+.reviewed .annotation span{color:var(--pine)}
+#flightLog .annotation button{background:none;padding:2px 4px;color:var(--muted);border:none;text-decoration:underline;text-underline-offset:3px;font-size:.82rem}
+#flightLog textarea{width:100%;margin-top:6px;resize:vertical;font-weight:400}
+.log-bottom{border-top:1px solid var(--line);font-size:.94rem}
+#empty{text-align:center;margin:35px auto;color:var(--muted)}
+@media(max-width:860px){
+  #flightLog{height:96dvh}.log-row{grid-template-columns:1fr 1fr;gap:9px;padding:13px 17px}
+  .log-columns{display:none}.actions{grid-column:1/-1}.onward:before{content:"→";float:left;margin-right:13px;line-height:2.5}
+  .filters{flex-wrap:wrap}#filters{width:100%;gap:4px}.log-top,.log-bottom{padding:12px 16px}
+  #flightLog button,#flightLog select,#flightLog #query{font-size:.86rem;padding:6px 8px}
+  #reviewProgress{font-size:.69rem}.log-top p{font-size:.88rem;margin:3px 0 9px}
+  .log-bottom{flex-wrap:wrap;gap:7px;font-size:.82rem}.log-bottom>div{margin-left:auto}
+  .log-row small{font-size:.58rem}.log-row strong,.onward{font-size:.96rem}
+}
+@media(max-width:520px){
+  #flightLog{width:100vw;height:100dvh;border-radius:0}
+  .log-top,.log-bottom,.log-row{padding:10px 12px}
+  #flightLog .options>*{font-size:.8rem;padding:8px 6px}
+  .annotation,.options{gap:4px}.annotation span{font-size:.77rem}
+  #flightLog .annotation button{padding:5px 3px}
+}
+@media(max-height:550px){.log-top p,.log-bottom p{display:none}.log-top,.log-bottom{padding-block:6px}.log-head{float:right;margin-left:10px}#logTitle{display:none}}
