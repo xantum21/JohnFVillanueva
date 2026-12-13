@@ -123,6 +123,10 @@ const COINS = [
    top:"LIBERTY", bottom:"1776 ~ 2026", years:"2026",
    hint:"The SMALLEST coin, ridged edge · dated 1776 ~ 2026",
    fact:"The 2026 Emerging Liberty dime is a one-year design, the first change to the dime in about 80 years. The back shows an eagle carrying arrows and the motto LIBERTY OVER TYRANNY. Small coin, still 10¢."},
+  {id:"nickel_2026", tier:"rare", v:5, name:"2026 Nickel", metal:"silver", mm:21.21, edge:"plain", side:"front", bust:"queue", face:"R",
+   top:"IN GOD WE TRUST", bottom:"1776 ~ 2026 · LIBERTY", who:"Thomas Jefferson", years:"2026",
+   hint:"Smooth edge · Thomas Jefferson · dated 1776 ~ 2026",
+   fact:"The 2026 nickel keeps the same Thomas Jefferson portrait and Monticello back, but for one year it carries the double date 1776 ~ 2026. Still 5¢."},
   {id:"half_2026", tier:"rare", v:50, name:"2026 Enduring Liberty Half Dollar", metal:"silver", mm:30.61, edge:"reeded", side:"front", bust:"liberty", face:"R",
    top:"UNITED STATES OF AMERICA", bottom:"1776 ~ 2026", years:"2026",
    hint:"Big, ridged edge · the Statue of Liberty · 1776 ~ 2026",
@@ -222,6 +226,8 @@ const TELLER = [
   {q:"Which bills have NO watermark and NO security thread?", a:"$1 and $2", w:["$5 and $10","$20 and $50","$50 and $100"], ex:"The $1 and $2 have no watermark or security thread. Current designs from $5 through $100 have both."},
   {q:"Hold a $20 up to the light. The watermark should show…", a:"Andrew Jackson", w:["Benjamin Franklin","The number 5","Nothing"], ex:"On the $10, $20, $50 and $100 the watermark matches the portrait. (The $5 shows 5s.)"},
   {q:"Are pennies still legal tender?", a:"Yes", w:["No, they were recalled","Only before 2000","Only in rolls"], ex:"The U.S. stopped making pennies for circulation in November 2025, but existing pennies are still legal tender."},
+  {q:"A customer pays by CARD. The total is $10.47. They're charged…", a:"$10.47", w:["$10.45","$10.50","$10.40"], ex:"Nickel rounding is only for cash. Card and other electronic payments are charged to the exact cent."},
+  {q:"Under the 2026 Common Cents Act, a store with no pennies may round CASH totals to…", a:"The nearest 5¢", w:["The nearest 10¢","Always up to the next 5¢","The nearest dollar"], ex:"Cash totals may be rounded to the nearest nickel when exact change isn't available: 1, 2, 6, 7 round down; 3, 4, 8, 9 round up."},
   {q:"How many quarters make $1?", a:"4", w:["5","10","25"], ex:"4 × 25¢ = $1."},
   {q:"How many dimes make $1?", a:"10", w:["5","20","4"], ex:"10 × 10¢ = $1."},
   {q:"How many nickels make $1?", a:"20", w:["10","5","25"], ex:"20 × 5¢ = $1."},
@@ -324,7 +330,7 @@ const PHOTO = {
   cent:"penny-front", cent_b:"penny-back", nickel:"nickel-front", nickel_b:"nickel-back", dime:"dime-front", dime_b:"dime-back",
   quarter:"quarter-front", quarter_b:"quarter-back", half:"half-front", half_b:"half-back", dollar:"dollar-front", dollar_b:"dollar-back",
   wheat:"wheat", bison:"bison", q_ca:"q-ca", q_tx:"q-tx", q_ny:"q-ny", q_pr:"q-pr", q_park:"q-park", q_women:"q-women", q_drum:"q-drum",
-  q_2026:"q-2026", q_rev:"q-rev", q_decl:"q-decl", q_const:"q-const", q_gett:"q-gett", dime_2026:"dime-2026", half_2026:"half-2026",
+  q_2026:"q-2026", q_rev:"q-rev", q_decl:"q-decl", q_const:"q-const", q_gett:"q-gett", dime_2026:"dime-2026", half_2026:"half-2026", nickel_2026:"nickel-2026", memorial:"memorial",
   half_bi:"half-bi", sba:"sba", ike:"ike-front", ike_b:"ike-back", pres:"pres", native:"native", innov:"innov"
 };
 const photoCoins = PHOTO;
@@ -582,6 +588,20 @@ function genChange(){
     `${cash(paid)} − ${cash(due)} = ${cash(change)}. Count up from the total due to the cash paid.`,"Subtract the total due from the cash paid.");
 }
 
+/* ---- CASH ROUNDING (Common Cents Act, signed Nov. 20, 2026) ----
+   When exact change isn't available, a cash total may be rounded to the nearest 5¢:
+   totals ending in 1, 2, 6, 7 round down; 3, 4, 8, 9 round up. Cards are never rounded. */
+const roundCash = c => { const r=c%5; return r===0 ? c : r<=2 ? c-r : c+(5-r); };
+function genRound(){
+  let total; do { total = 101 + Math.floor(Math.random()*4898); } while(total%5===0);
+  const right = roundCash(total), last = total%10;
+  const wrong = [...new Set([right+5, right-5, total, Math.ceil(total/10)*10, Math.floor(total/10)*10].filter(v=>v!==right && v>0))];
+  return choiceQ("round:"+total, "No pennies in the drawer. This CASH total rounds to…",
+    `<div class="receipt">Cash total: <b>${cash(total)}</b></div>`, cash(right), sample(wrong,3).map(cash),
+    `Ends in ${last}¢, so it rounds ${right<total?"down":"up"} to the nearest nickel: ${cash(right)}. Under the 2026 Common Cents Act, cash totals ending in 1, 2, 6 or 7 round down and 3, 4, 8 or 9 round up, only when exact change isn't available. Card payments are never rounded.`,
+    "1, 2, 6, 7 round down. 3, 4, 8, 9 round up.");
+}
+
 /* ---- BUILD THE CHANGE: tap real coins and bills into the drawer, then count it back ---- */
 const DENOMS = [1000,500,100,25,10,5,1];
 const DENOM_ART = {1000:()=>billSVG(BILLS.find(b=>b.v===10),{w:96}),500:()=>billSVG(BILLS.find(b=>b.v===5),{w:96}),100:()=>billSVG(BILLS.find(b=>b.v===1),{w:96}),
@@ -627,6 +647,7 @@ function giveChange(){
 const GEN = {
   change:genChange,
   build:genBuild,
+  round:genRound,
   tap:genTap,
   coinBasic:()=>genCoinValue(rand(BASIC)),
   coinRare:()=>genCoinValue(rand(RARE)),
@@ -642,7 +663,7 @@ const GEN = {
 };
 const TOPICS = {
   first:{icon:"¢",name:"FIRST SHIFT",desc:"Learn four everyday coins by name and value using real photos."},
-  counter:{icon:"±",name:"CASH COUNTER",desc:"Count a customer’s cash, then build and count back exact change.",mix:[["build",2],["change",1],["countCash",1]]},
+  counter:{icon:"±",name:"CASH COUNTER",desc:"Count a customer’s cash, then build and count back exact change.",mix:[["build",2],["change",1],["countCash",1],["round",1]]},
   coins:{icon:"🪙",name:"EVERYDAY COINS",desc:"Penny, nickel, dime, quarter, half dollar and dollar coin: size, color and faces.",
     mix:[["tap",3],["coinBasic",3],["coinPortrait",1],["countCoins",2]]},
   bills:{icon:"💵",name:"BILLS",desc:"$1 to $100: portraits, back designs, colors and security features.",
@@ -650,14 +671,14 @@ const TOPICS = {
   rare:{icon:"⭐",name:"RARE & SPECIAL",desc:"State quarters, Bicentennial and 2026 coins, Susan B. Anthony, Eisenhower and golden dollars.",
     mix:[["coinRare",4],["rareFact",2]]},
   teller:{icon:"🏦",name:"TELLER DESK",desc:"Coin rolls, bill straps, UV threads and counting a customer's cash.",
-    mix:[["teller",4],["countCash",2],["change",1],["build",2]]},
+    mix:[["teller",4],["countCash",2],["change",1],["build",2],["round",1]]},
   mix:{icon:"🎲",name:"EVERYTHING MIX",desc:"A little bit of every topic.",
     mix:[["tap",2],["coinBasic",2],["coinRare",2],["billValue",2],["billPortrait",1],["billPick",1],["countCash",1],["teller",2],["rareFact",1],["coinPortrait",1]]}
 };
 function arcadeMix(level){
   const m = [["tap",3],["coinBasic",3]];
   if(level>=1) m.push(["billValue",3],["billPortrait",2],["coinPortrait",1]);
-  if(level>=2) m.push(["change",1],["build",2],["countCoins",2],["billPick",2],["teller",2]);
+  if(level>=2) m.push(["change",1],["build",2],["round",1],["countCoins",2],["billPick",2],["teller",2]);
   if(level>=3) m.push(["coinRare",4],["rareFact",2],["countCash",2],["billFact",1]);
   return m;
 }
@@ -843,7 +864,7 @@ function guideTeller(){
   <div class="gcard"><h3>Security features on current bill designs</h3><table class="tt"><tr><th>Bill</th><th>UV thread</th><th>Color-shift</th><th>Watermark</th></tr>
     ${BILLS.map(b=>`<tr><td>$${b.v}</td><td>${uv[b.v]?`<span class="sw" style="background:${uv[b.v][1]}"></span>${uv[b.v][0]}`:"None"}</td><td>${b.shift?"Yes":"No"}</td><td>${b.v<5?"None":b.v===5?"5s":"Portrait"}</td></tr>`).join("")}</table>
     <p style="margin-top:8px">Only the <b>$100</b> has the blue 3-D ribbon. The <b>$1</b> and <b>$2</b> have no thread, watermark or color-shifting ink, and older series may differ from the designs shown here.</p></div>
-  <div class="gcard"><h3>Quick reminders</h3><p>• Pennies stopped being made for circulation in November 2025, but they are still legal tender.<br>• $2 bills and half dollars are real money, just rare.<br>• A silver coin a bit bigger than a quarter with an 11-sided inner border is a <b>Susan B. Anthony dollar ($1)</b>, not a quarter.<br>• On a Roosevelt dime, look for “ONE DIME”.</p></div>`;
+  <div class="gcard"><h3>Quick reminders</h3><p>• Pennies stopped being made for circulation in November 2025, but they are still legal tender.<br>• No pennies on hand? Under the 2026 Common Cents Act, CASH totals may be rounded to the nearest 5¢ (1, 2, 6, 7 down; 3, 4, 8, 9 up). Card payments are never rounded.<br>• $2 bills and half dollars are real money, just rare.<br>• A silver coin a bit bigger than a quarter with an 11-sided inner border is a <b>Susan B. Anthony dollar ($1)</b>, not a quarter.<br>• On a Roosevelt dime, look for “ONE DIME”.</p></div>`;
 }
 function openGuide(tab="coins"){
   $("#guideTabs").innerHTML = Object.entries(GUIDE_TABS).map(([k,t])=>`<button class="tab${k===tab?" on":""}" data-tab="${k}">${t}</button>`).join("");
