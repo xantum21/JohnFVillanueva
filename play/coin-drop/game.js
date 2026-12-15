@@ -698,12 +698,14 @@ function show(id){
   if(id==="menu"){ $("#bestMenu").textContent = store.get("best",0).toLocaleString(); }
 }
 function startGame(mode, topic="mix", review=null){
-  const deck = review || (topic === "first" ? beginnerDeck() : null);
+  const world = currencies[topic];
+  $("#game").classList.toggle("world-round", !!world);
+  const deck = review || (world ? worldDeck(topic) : topic === "first" ? beginnerDeck() : null);
   S = {mode, topic, n:0, deck, total: deck ? deck.length : mode==="study"?10:Infinity, score:0, lives:3, streak:0, bestStreak:0, correct:0, answered:0, missed:[], recent:[]};
   $("#timer").classList.toggle("hide", mode!=="arcade");
   $("#hudLives").style.visibility = mode==="arcade" ? "visible" : "hidden";
-  $("#hudSub").textContent = mode==="arcade" ? "SCORE" : TOPICS[topic].name;
-  $("#quick-guide").hidden = mode === "arcade";
+  $("#hudSub").textContent = mode==="arcade" ? "SCORE" : world ? topic : TOPICS[topic].name;
+  $("#quick-guide").hidden = mode === "arcade" || !!world;
   $("#quick-guide").open = false;
   show("game"); sfx.start(); playTrack("game", true);
   nextQ();
@@ -713,7 +715,7 @@ function nextQ(){
   if(S.mode==="study" && S.n>=S.total) return endGame();
   if(S.mode==="arcade" && S.lives<=0) return endGame();
   const level = Math.floor(S.n/5);
-  const mix = S.mode==="arcade" ? arcadeMix(level) : TOPICS[S.topic].mix;
+  const mix = S.mode==="arcade" ? arcadeMix(level) : TOPICS[S.topic]?.mix;
   let q, tries = 0;
   if (S.deck) q = {...S.deck[S.n]};
   else do { q = GEN[pickWeighted(mix)](); } while(S.recent.includes(q.key) && ++tries<15);

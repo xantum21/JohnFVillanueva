@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coin Drop: Cash Quiz Arcade | John-Cade</title>
-<meta name="description" content="Learn to recognize every U.S. coin and bill, from dimes to State Quarters to the $2 bill. A John-Cade arcade game.">
+<meta name="description" content="Learn U.S. cash and seven more currencies with coin, banknote and change quizzes. A John-Cade arcade game.">
 <link rel="canonical" href="https://johnfvillanueva.com/play/coin-drop/">
 <link rel="icon" href="/assets/v27/img/c233e7484a.svg">
-<link rel="stylesheet" href="game.css?v=2026-12-13d">
+<link rel="stylesheet" href="game.css?v=2026-12-15a">
 </head>
 <body>
 <div class="rain" id="rain" aria-hidden="true"></div>
@@ -32,11 +32,18 @@
     </div>
     <div class="menu-list">
       <button class="big-btn" data-topic="first"><div class="ic">¢</div><div><b>FIRST SHIFT</b><span>Meet the penny, nickel, dime, and quarter in eight untimed photo questions.</span></div></button>
+      <button class="big-btn" data-go="world"><div class="ic">🌏</div><div><b>WORLD MONEY</b><span>Practice yen, pesos, Australian dollars, euros, rubles, rupees and đồng.</span></div></button>
       <button class="big-btn" data-go="arcade"><div class="ic">🕹️</div><div><b>ARCADE RUN</b><span>3 lives and a timer. It starts with the basics and gets harder. Build combos for big points.</span></div></button>
       <button class="big-btn" data-go="study"><div class="ic">📚</div><div><b>STUDY MODE</b><span>No timer. Pick a topic and get an explanation after every answer.</span></div></button>
       <button class="big-btn" data-go="guide"><div class="ic">🔍</div><div><b>MONEY GUIDE</b><span>Every coin and bill, drawn to scale, plus a teller cheat sheet.</span></div></button>
     </div>
     <p class="best-line">HIGH SCORE <b id="bestMenu">0</b></p>
+  </section>
+
+  <section class="screen" id="world">
+    <div class="top-bar"><button class="back-btn" data-back="menu">◀ Menu</button><div class="mini-logo">WORLD MONEY</div></div>
+    <p>Choose a currency for 10 untimed questions. Practice with simplified illustrations of selected coins and notes.</p>
+    <div class="menu-list" id="worldList"></div>
   </section>
 
   <!-- STUDY PICK -->
@@ -88,5 +95,6 @@
 </div>
 
   <noscript>Turn on JavaScript to play Coin Drop.</noscript>
-<script src="game.js?v=2026-12-13d"></script>
+<script src="world.js?v=2026-12-15a"></script>
+<script src="game.js?v=2026-12-15a"></script>
 </body></html>
