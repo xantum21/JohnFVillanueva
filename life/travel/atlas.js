@@ -6,19 +6,7 @@ function createAtlas(onChange) {
   const vec = p => [Math.cos(p.lat*r)*Math.sin(p.lon*r),Math.sin(p.lat*r),Math.cos(p.lat*r)*Math.cos(p.lon*r)];
   const project = p => [((p.lon + 330) % 360) * 1200/360, (83-p.lat)*4];
   const map = $('#map'), holder = $('#atlas'), reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const runner = $('#flatRunner'), pins = $('#pins');
-  const markers = itinerary.places.map(p => {
-    const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
-    const [x,y] = project(p);
-    dot.setAttribute('cx',x);
-    dot.setAttribute('cy',y);
-    pins.append(dot);
-    return dot;
-  });
-  function path(points) {
-    return points.map(([x,y],i) => (!i || Math.abs(points[i-1][0]-x)>600 ? 'M' : 'L') +
-      x.toFixed(3) + ' ' + y.toFixed(3)).join('');
-  }
+  let drawMap;
   let era, leg, angle, sample, points, flat, globe, view, startView, targetView, direction;
   function mode(useMap) {
     flat = useMap || !globe;
@@ -40,7 +28,7 @@ function createAtlas(onChange) {
   $('#earth').addEventListener('webglcontextlost',fallback);
   $('#mapMode').onclick = () => mode(true);
   $('#globeMode').onclick = () => mode(false);
-  mode(!globe);
+  mode(new URLSearchParams(location.search).get('view') === 'map');
 
   function resize() {
     if (!leg) return;
@@ -59,8 +47,6 @@ function createAtlas(onChange) {
     startView = flat && leg && itinerary.same(leg.to,next.from) ? view : null;
     leg = next;
     era = travelEra(leg.stop.year);
-    runner.dataset.era = era.id;
-    runner.style.setProperty('--coat', '#'+era.coat.toString(16).padStart(6,'0'));
     globe?.dress(era);
     const a = vec(leg.from), b = vec(leg.to);
     angle = leg.stationary ? 0 : Math.acos(Math.max(-1,Math.min(1,a.reduce((n,x,i)=>n+x*b[i],0))));
@@ -76,7 +62,6 @@ function createAtlas(onChange) {
     points = route.map(project);
     const inferred = leg.type==='link' && !leg.reviewed;
     holder.classList.toggle('inferred',inferred);
-    $('#guide').setAttribute('d',angle ? path(points) : '');
     globe?.setRoute(route,inferred);
     resize();
     return angle;
@@ -89,14 +74,8 @@ function createAtlas(onChange) {
       view = startView && zoom<1
         ? startView.map((v,i)=>v+(targetView[i]-v)*zoom*(2-zoom))
         : targetView;
-      if (map.getAttribute('viewBox')!==view.join(' ')) {
-        map.setAttribute('viewBox',view.join(' '));
-        for (const m of markers) m.setAttribute('r',view[2]/190);
-      }
-      const [x,y] = project(here), scale = era.size*Math.min(view[2]/480,view[3]/210);
-      runner.classList.toggle('running',sprint);
-      runner.setAttribute('transform',`translate(${x} ${y}) scale(${direction*scale} ${scale})`);
-      $('#trail').setAttribute('d',angle ? path([...points.slice(0,1+Math.floor(t*96)),[x,y]]) : '');
+      drawMap ??= createPixelMap(map,project);
+      drawMap(view,points,t,here,era,time,sprint,direction);
     } else {
       // Ease the camera ahead at departure and behind at arrival. It comes
       // to rest centered on each stop so adjacent legs meet at exactly t=1.

@@ -35,10 +35,10 @@ button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7
 .atlas{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 42% 40%,#205367,#102a40 53%,#081828 95%);color:#fff}
 #earth,#map{width:100%;height:100%;position:absolute;inset:0}
 #map,.flat #earth{display:none}.flat #map{display:block;background:#133951}
-.land path{fill:#568b78;stroke:#97bba0;stroke-width:.65;vector-effect:non-scaling-stroke;fill-rule:evenodd}
-#pins circle{fill:#ffd3a4;stroke:#25485c;stroke-width:1;vector-effect:non-scaling-stroke}
-#trail,#guide{fill:none;stroke:#ffaf64;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linecap:round}
-#guide{stroke:#ffebcd;stroke-width:2;opacity:.75;stroke-dasharray:2 6}.inferred #trail{stroke-dasharray:5 7}
+
+
+
+
 .atlas:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#07192944,transparent 20%,transparent 70%,#05172495 92%,#041322bd)}
 .map-tools,.overlay,#coordinates{position:absolute;z-index:1}
 .map-tools{top:18px;left:20px;right:20px}
@@ -115,63 +115,5 @@ footer{padding:20px 0;border-top:1px solid var(--line);font-size:.64rem;color:va
 @media(max-width:435px){#logCount,.kicker:before{display:none}.kicker{letter-spacing:0}}
 @media(max-width:385px){.playback{padding-inline:6px;gap:3px}#rate{padding:4px 2px}.controls .icon{width:30px}#play{width:110px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* Original vector runner for the regional map and non-WebGL browsers. */
-.paused .runner.running *{animation-play-state:paused!important}
 
-.runner{filter:drop-shadow(0 1px 1.5px #0006)}
-.runner .r-skin{fill:#c68a5e}.runner .r-skin-d{fill:#a8724c}.runner .r-ear{fill:#ad754f}.runner .r-hair{fill:#17130f}
-.runner .r-top{fill:#c2412a}.runner .r-zip{stroke:#8f2f1d;stroke-width:.9;stroke-linecap:round}
-.runner .r-sleeve,.runner .r-sleeve-d{stroke-width:4.8;stroke-linecap:round;fill:none}.runner .r-sleeve{stroke:#c2412a}.runner .r-sleeve-d{stroke:#93311f}
-.runner .r-pack{fill:#2f5d50}.runner .r-strap{stroke:#1f3f36;stroke-width:1.7;stroke-linecap:round}
-.runner .r-pants,.runner .r-pants-d{stroke-width:5.4;fill:none;stroke-linecap:round;stroke-linejoin:round}.runner .r-pants{stroke:#2c3a52}.runner .r-pants-d{stroke:#1d2738}
-.runner .r-shoe{fill:#fffdf8;stroke:#c2412a;stroke-width:.8}.runner .r-shoe-d{fill:#d6cfc1}
-.runner .r-eye{fill:#15120e}.runner .r-mouth{stroke:#6b3520;stroke-width:1;fill:none;stroke-linecap:round}.runner .r-nose{stroke:#9b6440;stroke-width:.9;fill:none;stroke-linecap:round}.runner .r-blush{fill:#e2876a;opacity:.45}
-.runner .r-glasses rect{fill:#e6f4ff;fill-opacity:.35;stroke:#15120e;stroke-width:1.3}.runner .r-glasses path{stroke:#15120e;stroke-width:1.2;fill:none;stroke-linecap:round}
-.runner .r-shadow{fill:#0b1a24;opacity:.3}.runner .r-speed path{stroke:#fff;stroke-width:1.7;stroke-linecap:round;opacity:0}
-.runner .r-upper{transform:rotate(4deg);transition:transform .3s ease}.runner .r-head{transform:rotate(-2deg);transition:transform .3s ease}
-.runner .r-arm{transition:transform .3s ease}.runner .r-arm-b{transform:rotate(12deg)}.runner .r-arm-f{transform:rotate(-8deg)}
-.runner .r-leg-b{transform:rotate(6deg)}.runner .r-leg-f{transform:rotate(-5deg)}.runner .r-tuft{transition:opacity .3s;opacity:.35}
-.runner.running .r-upper{transform:rotate(32deg)}.runner.running .r-head{transform:rotate(-16deg)}.runner.running .r-tuft{opacity:1}
-.runner.running .r-arm-f{animation:armF .38s ease-in-out infinite alternate}.runner.running .r-arm-b{animation:armB .38s ease-in-out infinite alternate}
-.runner.running .r-leg-f{animation:leg .38s ease-in-out infinite}.runner.running .r-leg-b{animation:leg .38s ease-in-out infinite;animation-delay:-.19s}
-.runner.running .r-bob{animation:bob .19s ease-in-out infinite alternate}.runner.running .r-speed path{animation:speed .42s linear infinite}
-.runner.running .r-speed path:nth-child(2){animation-delay:-.14s}.runner.running .r-speed path:nth-child(3){animation-delay:-.28s}
-.runner.arrived .r-bob{animation:hop .45s ease-out 1}
-@keyframes leg{0%,100%{transform:rotate(40deg)}50%{transform:rotate(-44deg)}}
-@keyframes armF{from{transform:rotate(64deg)}to{transform:rotate(72deg)}}
-@keyframes armB{from{transform:rotate(70deg)}to{transform:rotate(62deg)}}
-@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
-@keyframes speed{0%{opacity:0;transform:translateX(6px)}30%{opacity:.85}100%{opacity:0;transform:translateX(-12px)}}
-@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
-
-/* Age-specific map silhouettes, including the non-WebGL fallback. */
-#flatRunner .r-top{fill:var(--coat)}
-#flatRunner .r-sleeve,#flatRunner .r-sleeve-d{stroke:var(--coat)}
-#flatRunner :is(.mini-board,.mini-helmet,.mini-phones,.mini-tie){display:none}
-#flatRunner[data-era=board] :is(.mini-board,.mini-helmet),
-#flatRunner[data-era=campus] .mini-phones,#flatRunner[data-era=city] .mini-tie{display:inline}
-#flatRunner[data-era=campus] .r-sleeve{stroke:#fff4dc}
-#flatRunner:not([data-era=campus]):not([data-era=city]) :is(.r-pack,.r-strap){display:none}
-#flatRunner[data-era=board] .r-bob{transform:translateY(-3px)}
-#flatRunner[data-era=board].running :is(.r-leg,.r-arm){animation:none}
-#flatRunner[data-era=board].running .r-upper{transform:rotate(13deg)}
-#flatRunner[data-era=board].running .r-leg-f{transform:rotate(19deg)}
-#flatRunner[data-era=board].running .r-leg-b{transform:rotate(-19deg)}
-#flatRunner[data-era=board].running .r-arm-f{transform:rotate(-66deg)}
-#flatRunner[data-era=board].running .r-arm-b{transform:rotate(78deg)}
-#flatRunner[data-era=board].running :is(.mini-board,.r-bob){animation:floatBoard 1s ease-in-out infinite alternate}
-@keyframes floatBoard{from{translate:0 -4px}to{translate:0 -9px}}
-#flatRunner[data-era=flight].running .r-bob{animation:floatBoard .7s ease-in-out infinite alternate;transform:translateY(-10px)}
-#flatRunner[data-era=flight].running .r-upper{transform:rotate(80deg)}
-#flatRunner[data-era=flight].running .r-head{transform:rotate(-75deg)}
-#flatRunner[data-era=flight].running .r-leg{animation:none;transform:rotate(82deg)}
-#flatRunner[data-era=flight].running .r-leg-b{transform:rotate(62deg)}
-#flatRunner[data-era=flight].running .r-arm{animation:none;transform:rotate(-166deg) scaleY(1.62)}
-#flatRunner:is([data-era=city],[data-era=campus]).running .r-arm{animation:pump .46s ease-in-out infinite}
-#flatRunner:is([data-era=city],[data-era=campus]).running .r-upper{transform:rotate(16deg)}
-#flatRunner:is([data-era=city],[data-era=campus]).running .r-leg{animation-duration:.46s}
-#flatRunner:is([data-era=city],[data-era=campus]).running :is(.r-arm-f,.r-leg-b){animation-delay:-.23s}
-#flatRunner[data-era=city].running .r-upper{transform:rotate(8deg)}
-#flatRunner[data-era=city].running :is(.r-leg,.r-arm){animation-duration:.62s}
-#flatRunner[data-era=city].running :is(.r-arm-f,.r-leg-b){animation-delay:-.31s}
-@keyframes pump{0%,100%{transform:rotate(-76deg)}50%{transform:rotate(30deg)}}
+#map{image-rendering:pixelated}
