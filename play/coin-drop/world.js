@@ -23,7 +23,7 @@ function worldPiece(c,{v,note}){
   if(photo) return photo;
   const [digits,unit]=pieceLabel(c,v);
   const type=note?"note":"coin";
-  return `<div class="cash-${type}" role="img" aria-label="${digits} ${unit} ${type}"><b>${digits}</b><span>${unit}</span></div>`;
+  return `<span class="cash-value"><b>${digits}</b><span>${unit}</span><small>${type}</small></span>`;
 }
 
 function unitHint(d,c){
