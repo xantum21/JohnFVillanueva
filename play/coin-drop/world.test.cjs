@@ -14,7 +14,7 @@ const document = {
   }
 };
 const browser = vm.createContext({document, window:{addEventListener:noop}, Audio:class {}});
-for (const name of ["destinations","cash","markets","shop","passport","world","game"]) {
+for (const name of ["destinations","photos","cash","markets","shop","passport","world","game"]) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,name+".js"),"utf8"),browser,{filename:name+".js"});
 }
 const {stops,playable,currencies}=vm.runInContext(`
@@ -35,6 +35,25 @@ assert.equal(browser.searchStops("yen","Europe").length,0);
 assert.equal(browser.searchStops(" US ","All")[0].id,"US");
 assert.throws(()=>browser.worldDeck(stops.find(d=>d.id==="IR"),"quiz"),/Reference-only/);
 
+const catalog=vm.runInContext("cashPhotos",browser);
+const credits=fs.readFileSync(path.join(__dirname,"cash/credits.txt"),"utf8");
+const pictures=new Set();
+for(const [code,assets] of Object.entries(catalog)){
+  const c=currencies[code];
+  for(const [id,asset] of Object.entries(assets)){
+    const v=Number(id.slice(1)),note=id.startsWith("n");
+    assert((note?c.notes:c.coins).includes(v),code+id);
+    assert.equal(browser.photoRecord(c,{v,note}),asset);
+    for(const file of [asset.file,asset.reverse].filter(Boolean)){
+      assert(file.startsWith(code.toLowerCase()+"-"+id+".")||file.startsWith(code.toLowerCase()+"-"+id+"-reverse."));
+      assert(!pictures.has(file),file);
+      pictures.add(file);
+      assert(credits.includes(file));
+    }
+    assert(asset.author && asset.license && asset.source.startsWith("https://"));
+    assert(!asset.pair || !note && ["left","right"].includes(asset.pair));
+  }
+}
 let count=0;
 for (const d of playable) {
   const c=currencies[d.currency];
@@ -42,10 +61,13 @@ for (const d of playable) {
   for(const note of [false,true]) for(const v of (note?c.notes:c.coins)){
     const piece={v,note};
     const photo=browser.cashPhoto(c,piece);
-    const real=d.currency==="USD"||d.currency==="EUR"||(!note&&d.currency==="JPY");
+    const real=["USD","EUR","JPY","RUB","INR","AUD","VND","CZK"].includes(d.currency)
+      || !note&&d.currency==="PHP" || !!catalog[d.currency]?.[(note?"n":"c")+v];
     assert.equal(Boolean(photo),real);
     assert(browser.cashReading(c,piece).includes(browser.money(c,v)));
-    const flip=note?d.currency==="EUR":d.currency==="USD";
+    const flip=browser.canTurn(c,piece);
+    if(flip)assert.notEqual(photo,browser.cashPhoto(c,piece,true));
+    if(!real)assert(browser.worldPiece(c,piece).includes("cash-value"));
     for(const img of (flip?[photo,browser.cashPhoto(c,piece,true)]:[photo])){
       if(real)assert(fs.existsSync(path.join(__dirname,img.match(/src="([^"]+)"/)[1])));
     }
@@ -62,7 +84,7 @@ for (const d of playable) {
     assert(q.options.every(x=>x.includes(c.symbol)));
     assert.doesNotMatch(JSON.stringify(q),/undefined|NaN|Infinity/);
     assert.doesNotMatch(JSON.stringify(q),foreign);
-    if(!c.coins.length) assert(!q.visual.includes("cash-coin"));
+    if(!c.coins.length) assert(!q.visual.includes("real-coin")&&!q.visual.includes(">coin<"));
     count++;
   }
   for(let i=0;i<20;i++) {

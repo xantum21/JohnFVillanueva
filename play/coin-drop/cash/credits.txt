@@ -32,5 +32,981 @@ US dollars
 The gallery and market reuse the US Classic coin and banknote images
 already included in the game's images directory.
 
-Other pieces are original learning tokens. The in-game guides link to
-additional currency references. No endorsements are implied.
+Additional currency images
+
+Images appear at study size. Web previews preserve the full designs and specimen marks. Some files contain two sides, shown individually. Author and license links are also available when inspecting the cash in the game. Currency designs and source photographs belong to the listed rights holders. No endorsement is implied. Links to other galleries do not grant reproduction rights.
+
+all-c1.jpg
+Numista · Public domain
+https://commons.wikimedia.org/wiki/File:G823.jpg
+
+all-c5.jpg
+Numista · Public domain
+https://commons.wikimedia.org/wiki/File:G900.jpg
+
+all-c10.jpg
+Numista · Public domain
+https://commons.wikimedia.org/wiki/File:G818.jpg
+
+all-c20.jpg
+Numista · Public domain
+https://commons.wikimedia.org/wiki/File:G393.jpg
+
+all-c50.jpg
+Ulmo · Public domain
+https://commons.wikimedia.org/wiki/File:50_Leke_2003_Reverse.jpg
+
+all-c100.jpg
+Numista · Public domain
+https://commons.wikimedia.org/wiki/File:G921.jpg
+
+all-n200.jpg
+Subash05102001 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Albania-200lek-voor.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+all-n500.png
+Subash05102001 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:500Lek-768x405.png
+https://creativecommons.org/licenses/by-sa/4.0
+
+all-n1000.png
+Subash05102001 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:1000lek-768x383.png
+https://creativecommons.org/licenses/by-sa/4.0
+
+all-n2000.png
+Subash05102001 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2000lek-768x376.png
+https://creativecommons.org/licenses/by-sa/4.0
+
+all-n5000.jpg
+Bank of Albania · Public domain
+https://commons.wikimedia.org/wiki/File:Albania-5000.jpg
+
+all-n10000.jpg
+www.banknote.ws · CC0
+https://commons.wikimedia.org/wiki/File:ALBW2019-10000o.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+aud-n500.png
+Australian banknote gallery · Reproduction conditions
+https://www.banknotes.rba.gov.au/banknote-features/explore/
+https://www.banknotes.rba.gov.au/legal/reproducing-banknotes/
+https://www.banknotes.rba.gov.au/banknote-features/images/new-five/new-five-banknote-thumb.png
+
+aud-n1000.png
+Australian banknote gallery · Reproduction conditions
+https://www.banknotes.rba.gov.au/banknote-features/explore/
+https://www.banknotes.rba.gov.au/legal/reproducing-banknotes/
+https://www.banknotes.rba.gov.au/banknote-features/images/new-ten/new-ten-banknote-thumb.png
+
+aud-n2000.png
+Australian banknote gallery · Reproduction conditions
+https://www.banknotes.rba.gov.au/banknote-features/explore/
+https://www.banknotes.rba.gov.au/legal/reproducing-banknotes/
+https://www.banknotes.rba.gov.au/banknote-features/images/new-twenty/new-twenty-banknote-thumb.png
+
+aud-n5000.png
+Australian banknote gallery · Reproduction conditions
+https://www.banknotes.rba.gov.au/banknote-features/explore/
+https://www.banknotes.rba.gov.au/legal/reproducing-banknotes/
+https://www.banknotes.rba.gov.au/banknote-features/images/new-fifty/new-fifty-banknote-thumb.png
+
+aud-n10000.png
+Australian banknote gallery · Reproduction conditions
+https://www.banknotes.rba.gov.au/banknote-features/explore/
+https://www.banknotes.rba.gov.au/legal/reproducing-banknotes/
+https://www.banknotes.rba.gov.au/banknote-features/images/new-hundred/new-hundred-banknote-thumb.png
+
+aud-c5.webp
+Royal Australian Mint · Educational use
+https://www.ramint.gov.au/collect/national-coin-collection/circulating-coins
+https://www.ramint.gov.au/sites/default/files/2025-03/Copyright-and-re-use-of-materials-policy.pdf
+https://www.ramint.gov.au/sites/default/files/2025-04/circulating-coins-five-cents-standard-design-stuart-devlin.jpg
+
+aud-c10.webp
+Royal Australian Mint · Educational use
+https://www.ramint.gov.au/collect/national-coin-collection/circulating-coins
+https://www.ramint.gov.au/sites/default/files/2025-03/Copyright-and-re-use-of-materials-policy.pdf
+https://www.ramint.gov.au/sites/default/files/2025-04/circulating-coins-ten-cents-standard-design-stuart-devlin.jpg
+
+aud-c20.webp
+Royal Australian Mint · Educational use
+https://www.ramint.gov.au/collect/national-coin-collection/circulating-coins
+https://www.ramint.gov.au/sites/default/files/2025-03/Copyright-and-re-use-of-materials-policy.pdf
+https://www.ramint.gov.au/sites/default/files/2025-04/circulating-coins-twenty-cents-standard-design-stuart-devlin.jpg
+
+aud-c50.webp
+Royal Australian Mint · Educational use
+https://www.ramint.gov.au/collect/national-coin-collection/circulating-coins
+https://www.ramint.gov.au/sites/default/files/2025-03/Copyright-and-re-use-of-materials-policy.pdf
+https://www.ramint.gov.au/sites/default/files/2025-04/circulating-coins-fifty-cents-standard-design-stuart-devlin.jpg
+
+aud-c100.webp
+Royal Australian Mint · Educational use
+https://www.ramint.gov.au/collect/national-coin-collection/circulating-coins
+https://www.ramint.gov.au/sites/default/files/2025-03/Copyright-and-re-use-of-materials-policy.pdf
+https://www.ramint.gov.au/sites/default/files/2025-04/circulating-coins-one-dollar-standard-design-stuart-devlin-modern_0.jpg
+
+aud-c200.jpg
+Royal Australian Mint · Educational use
+https://www.ramint.gov.au/collect/national-coin-collection/circulating-coins
+https://www.ramint.gov.au/sites/default/files/2025-03/Copyright-and-re-use-of-materials-policy.pdf
+https://www.ramint.gov.au/sites/default/files/2025-04/circulating-coins-two-dollar-standard-design-horst-hahne-modern.jpg
+
+brl-c5.jpg
+Awmcphee · CC0
+https://commons.wikimedia.org/wiki/File:Brazil_R$0.05_2010.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+brl-c10.jpg
+Awmcphee · CC0
+https://commons.wikimedia.org/wiki/File:Brazil_R$0.10_1998.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+brl-c25.jpg
+Awmcphee · CC0
+https://commons.wikimedia.org/wiki/File:Brazil_R$0.25_2013.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+brl-c50.jpg
+Awmcphee · CC0
+https://commons.wikimedia.org/wiki/File:Brazil_R$0.50_2013.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+brl-c100.jpg
+Awmcphee · CC0
+https://commons.wikimedia.org/wiki/File:Brazil_R$01_2013.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+brl-n200.jpg
+Rawlan1998 · Public domain
+https://commons.wikimedia.org/wiki/File:2_Brazil_real_Second_Obverse.jpg
+
+brl-n500.jpg
+Rawlan1998 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:5_Brazil_real_Second_Obverse.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+brl-n1000.jpg
+Rawlan1998 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:10_Brazil_real_Second_Obverse.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+brl-n2000.jpg
+Rawlan1998 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:20_Brazil_real_Second_Obverse.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+brl-n5000.jpg
+Rawlan1998 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:50_Brazil_real_Second_Obverse.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+brl-n10000.jpg
+Rawlan1998 · Public domain
+https://commons.wikimedia.org/wiki/File:100_Brazil_real_Second_Obverse.jpg
+
+brl-n20000.jpg
+Central Bank of Brazil · Public domain
+https://commons.wikimedia.org/wiki/File:200_Brazil_real_Second_Obverse.jpg
+
+cad-n500.jpg and cad-n500-reverse.jpg
+Bank of Canada · Gallery terms
+https://www.flickr.com/photos/bankofcanada/53474548539/
+https://www.flickr.com/photos/bankofcanada/53473343612/
+https://www.bankofcanada.ca/banknotes/using-bank-note-images/bank-notes-multimedia/
+https://live.staticflickr.com/65535/53474548539_5f4a41dcb5_b.jpg
+https://live.staticflickr.com/65535/53473343612_79996bd461_b.jpg
+
+cad-n1000.jpg and cad-n1000-reverse.jpg
+Bank of Canada · Gallery terms
+https://www.flickr.com/photos/bankofcanada/53474258731/
+https://www.flickr.com/photos/bankofcanada/53474603379/
+https://www.bankofcanada.ca/banknotes/using-bank-note-images/bank-notes-multimedia/
+https://live.staticflickr.com/65535/53474258731_730848a7c7_b.jpg
+https://live.staticflickr.com/65535/53474603379_d71d0b03d8_b.jpg
+
+cad-n2000.jpg and cad-n2000-reverse.jpg
+Bank of Canada · Gallery terms
+https://www.flickr.com/photos/bankofcanada/53480799578/
+https://www.flickr.com/photos/bankofcanada/53481066225/
+https://www.bankofcanada.ca/banknotes/using-bank-note-images/bank-notes-multimedia/
+https://live.staticflickr.com/65535/53480799578_6b03c8006e_b.jpg
+https://live.staticflickr.com/65535/53481066225_e0a37b78c5_b.jpg
+
+cad-n5000.jpg and cad-n5000-reverse.jpg
+Bank of Canada · Gallery terms
+https://www.flickr.com/photos/bankofcanada/53480843708/
+https://www.flickr.com/photos/bankofcanada/53481016854/
+https://www.bankofcanada.ca/banknotes/using-bank-note-images/bank-notes-multimedia/
+https://live.staticflickr.com/65535/53480843708_162117e9b0_b.jpg
+https://live.staticflickr.com/65535/53481016854_808b0dc37d_b.jpg
+
+cad-n10000.jpg and cad-n10000-reverse.jpg
+Bank of Canada · Gallery terms
+https://www.flickr.com/photos/bankofcanada/53480921173/
+https://www.flickr.com/photos/bankofcanada/53481193060/
+https://www.bankofcanada.ca/banknotes/using-bank-note-images/bank-notes-multimedia/
+https://live.staticflickr.com/65535/53480921173_d041a0a09d_b.jpg
+https://live.staticflickr.com/65535/53481193060_c709a8084c_b.jpg
+
+chf-c5.png
+Inconnu (Swissmint) · Public domain
+https://commons.wikimedia.org/wiki/File:CH_CHF0.05.png
+
+chf-c10.png
+Inconnu (Swissmint) · Public domain
+https://commons.wikimedia.org/wiki/File:CH_CHF0.1.png
+
+chf-c20.png
+Inconnu (Swissmint) · Public domain
+https://commons.wikimedia.org/wiki/File:CH_CHF0.2.png
+
+chf-c50.png
+Inconnu (Swissmint) · Public domain
+https://commons.wikimedia.org/wiki/File:CH_CHF0.5.png
+
+chf-c100.png
+Inconnu (Swissmint) · Public domain
+https://commons.wikimedia.org/wiki/File:CH_CHF1.png
+
+chf-c200.png
+Inconnu (Swissmint) · Public domain
+https://commons.wikimedia.org/wiki/File:CH_CHF2.png
+
+chf-c500.png
+Inconnu (Swissmint) · Public domain
+https://commons.wikimedia.org/wiki/File:CH_CHF5.png
+
+chf-n1000.jpg
+Swiss National Bank (SNB) · Public domain
+https://commons.wikimedia.org/wiki/File:CHF_10_9_front.jpg
+
+chf-n2000.jpg
+Swiss National Bank (SNB)
+ / Manuela Pfrunder · Public domain
+https://commons.wikimedia.org/wiki/File:CHF_20_9_front.jpg
+
+chf-n5000.jpg
+Swiss National Bank (SNB)
+ / Manuela Pfrunder · Public domain
+https://commons.wikimedia.org/wiki/File:CHF_50_9_front.jpg
+
+chf-n10000.jpg
+Swiss National Bank (SNB) · Public domain
+https://commons.wikimedia.org/wiki/File:CHF_100_9_front.jpg
+
+chf-n20000.jpg
+Swiss National Bank (SNB) · Public domain
+https://commons.wikimedia.org/wiki/File:CHF_200_9_front.jpg
+
+chf-n100000.jpg
+Swiss National Bank (SNB)
+ / Manuela Pfrunder · Public domain
+https://commons.wikimedia.org/wiki/File:CHF_1000_9_front.jpg
+
+czk-c100.png
+ThecentreCZ · Public domain
+https://commons.wikimedia.org/wiki/File:1_CZK.png
+
+czk-c200.png
+ThecentreCZ · Public domain
+https://commons.wikimedia.org/wiki/File:2_CZK.png
+
+czk-c500.png
+ThecentreCZ · Public domain
+https://commons.wikimedia.org/wiki/File:5_CZK.png
+
+czk-c1000.png
+ThecentreCZ · Public domain
+https://commons.wikimedia.org/wiki/File:10_CZK.png
+
+czk-c2000.png
+ThecentreCZ · Public domain
+https://commons.wikimedia.org/wiki/File:20_CZK.png
+
+czk-c5000.png
+ThecentreCZ · Public domain
+https://commons.wikimedia.org/wiki/File:50_CZK.png
+
+czk-n10000.jpg
+Czech National Bank · Specimen terms
+https://www.cnb.cz/en/banknotes-and-coins/banknotes/
+https://www.cnb.cz/export/sites/cnb/en/legislation/.galleries/decrees/decree_274_2011.pdf#page=9
+https://www.cnb.cz/export/sites/cnb/cs/bankovky-a-mince/.galleries/bankovky/galerie_obrazku/100_lic.jpg
+
+czk-n20000.jpg
+Czech National Bank · Specimen terms
+https://www.cnb.cz/en/banknotes-and-coins/banknotes/
+https://www.cnb.cz/export/sites/cnb/en/legislation/.galleries/decrees/decree_274_2011.pdf#page=9
+https://www.cnb.cz/export/sites/cnb/cs/bankovky-a-mince/.galleries/bankovky/galerie_obrazku/200_lic.jpg
+
+czk-n50000.jpg
+Czech National Bank · Specimen terms
+https://www.cnb.cz/en/banknotes-and-coins/banknotes/
+https://www.cnb.cz/export/sites/cnb/en/legislation/.galleries/decrees/decree_274_2011.pdf#page=9
+https://www.cnb.cz/export/sites/cnb/cs/bankovky-a-mince/.galleries/bankovky/galerie_obrazku/500_lic.jpg
+
+czk-n100000.jpg
+Czech National Bank · Specimen terms
+https://www.cnb.cz/en/banknotes-and-coins/banknotes/
+https://www.cnb.cz/export/sites/cnb/en/legislation/.galleries/decrees/decree_274_2011.pdf#page=9
+https://www.cnb.cz/export/sites/cnb/cs/bankovky-a-mince/.galleries/bankovky/galerie_obrazku/1000_lic.jpg
+
+czk-n200000.jpg
+Czech National Bank · Specimen terms
+https://www.cnb.cz/en/banknotes-and-coins/banknotes/
+https://www.cnb.cz/export/sites/cnb/en/legislation/.galleries/decrees/decree_274_2011.pdf#page=9
+https://www.cnb.cz/export/sites/cnb/cs/bankovky-a-mince/.galleries/bankovky/galerie_obrazku/2000_lic.jpg
+
+czk-n500000.jpg
+Czech National Bank · Specimen terms
+https://www.cnb.cz/en/banknotes-and-coins/banknotes/
+https://www.cnb.cz/export/sites/cnb/en/legislation/.galleries/decrees/decree_274_2011.pdf#page=9
+https://www.cnb.cz/export/sites/cnb/cs/bankovky-a-mince/.galleries/bankovky/galerie_obrazku/5000_lic.jpg
+
+egp-c50.jpg
+Aleksasfi · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:50_Egyptian_piastres_reverse.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+
+egp-c100.jpg
+User:Mabuhelwa (photo), The government of Egypt (coin design) · Public domain
+https://commons.wikimedia.org/wiki/File:100_EPT_reverse.JPG
+
+egp-n500.png
+Central Bank Of Egypt البنك المركزي المصري · Public domain
+https://commons.wikimedia.org/wiki/File:5EGP-2012.png
+
+egp-n1000.jpg
+Central Bank of Egypt · Public domain
+https://commons.wikimedia.org/wiki/File:10_EGP_2022_Polymer_-_front.jpg
+
+egp-n2000.jpg
+Central Bank of Egypt · Public domain
+https://commons.wikimedia.org/wiki/File:20_EGP_2022_Polymer_-_front_01.jpg
+
+egp-n5000.jpg
+Szajci · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:EGP_50_Pounds_Dec_2001_(Front).jpg
+https://creativecommons.org/licenses/by-sa/3.0
+
+egp-n10000.jpg
+البنك المركزي المصري · Public domain
+https://commons.wikimedia.org/wiki/File:EGP_100_Pounds_2015_(Front).jpg
+
+egp-n20000.jpg
+Szajci · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:EGP_200_Pounds_Apr_2007_(Front).jpg
+https://creativecommons.org/licenses/by-sa/3.0
+
+gbp-n500.jpg
+Bank of England · Specimen terms
+https://www.bankofengland.co.uk/banknotes/current-banknotes
+https://www.bankofengland.co.uk/banknotes/using-images-of-banknotes
+https://www.bankofengland.co.uk/-/media/boe/images/banknotes/5/5-front-specimen.jpeg
+
+gbp-n1000.jpg
+Bank of England · Specimen terms
+https://www.bankofengland.co.uk/banknotes/current-banknotes
+https://www.bankofengland.co.uk/banknotes/using-images-of-banknotes
+https://www.bankofengland.co.uk/-/media/boe/images/banknotes/10/10-front.jpg
+
+gbp-n2000.jpg
+Bank of England · Specimen terms
+https://www.bankofengland.co.uk/banknotes/current-banknotes
+https://www.bankofengland.co.uk/banknotes/using-images-of-banknotes
+https://www.bankofengland.co.uk/-/media/boe/images/banknotes/20/polymer/polymer-20-specimen-front-(1).jpg?h=273&iar=0&w=520&hash=DB0D72B99030C1A7D75D36D40CD386DD
+
+gbp-n5000.jpg
+Bank of England · Specimen terms
+https://www.bankofengland.co.uk/banknotes/current-banknotes
+https://www.bankofengland.co.uk/banknotes/using-images-of-banknotes
+https://www.bankofengland.co.uk/-/media/boe/images/banknotes/50/polymer/polymer-50-specimen-front.jpg?h=376&iar=0&w=703&hash=98DDCCEC31EEC367516A5A29E34B57ED
+
+huf-c200.png
+Magyar Nemzeti Bank · Hungarian currency
+https://www.mnb.hu/en/banknotes-and-coins/coins
+https://www.mnb.hu/en/banknotes-and-coins
+https://www.mnb.hu/i/200-ft-rv-kicsi.exact125x125.orig
+
+huf-c100.png
+Magyar Nemzeti Bank · Hungarian currency
+https://www.mnb.hu/en/banknotes-and-coins/coins
+https://www.mnb.hu/en/banknotes-and-coins
+https://www.mnb.hu/i/100-ft-rv-1.exact125x124.orig
+
+huf-c50.png
+Magyar Nemzeti Bank · Hungarian currency
+https://www.mnb.hu/en/banknotes-and-coins/coins
+https://www.mnb.hu/en/banknotes-and-coins
+https://www.mnb.hu/i/50-ft-rv-1.exact125x123.orig
+
+huf-c20.png
+Magyar Nemzeti Bank · Hungarian currency
+https://www.mnb.hu/en/banknotes-and-coins/coins
+https://www.mnb.hu/en/banknotes-and-coins
+https://www.mnb.hu/i/20-ft-rv-1.exact125x124.orig
+
+huf-c10.png
+Magyar Nemzeti Bank · Hungarian currency
+https://www.mnb.hu/en/banknotes-and-coins/coins
+https://www.mnb.hu/en/banknotes-and-coins
+https://www.mnb.hu/i/10-ft-rv-1.exact125x123.orig
+
+huf-c5.png
+Magyar Nemzeti Bank · Hungarian currency
+https://www.mnb.hu/en/banknotes-and-coins/coins
+https://www.mnb.hu/en/banknotes-and-coins
+https://www.mnb.hu/i/5-ft-rv-1.exact125x124.orig
+
+huf-n20000.jpg
+Magyar Nemzeti Bank · Hungarian currency
+https://www.mnb.hu/en/banknotes-and-coins/banknotes/current-series
+https://www.mnb.hu/en/banknotes-and-coins
+https://www.mnb.hu/i/hirek-box.exact144x66.orig
+
+huf-n10000.jpg
+Magyar Nemzeti Bank · Hungarian currency
+https://www.mnb.hu/en/banknotes-and-coins/banknotes/current-series
+https://www.mnb.hu/en/banknotes-and-coins
+https://www.mnb.hu/i/u10000-k-2.jpg
+
+huf-n5000.jpg
+Magyar Nemzeti Bank · Hungarian currency
+https://www.mnb.hu/en/banknotes-and-coins/banknotes/current-series
+https://www.mnb.hu/en/banknotes-and-coins
+https://www.mnb.hu/i/u5000-k.orig
+
+huf-n2000.jpg
+Magyar Nemzeti Bank · Hungarian currency
+https://www.mnb.hu/en/banknotes-and-coins/banknotes/current-series
+https://www.mnb.hu/en/banknotes-and-coins
+https://www.mnb.hu/i/u2000-k.orig
+
+huf-n1000.jpg
+Magyar Nemzeti Bank · Hungarian currency
+https://www.mnb.hu/en/banknotes-and-coins/banknotes/current-series
+https://www.mnb.hu/en/banknotes-and-coins
+https://www.mnb.hu/i/1000ft-eo-144-68.orig
+
+huf-n500.jpg
+Magyar Nemzeti Bank · Hungarian currency
+https://www.mnb.hu/en/banknotes-and-coins/banknotes/current-series
+https://www.mnb.hu/en/banknotes-and-coins
+https://www.mnb.hu/i/u500-eo-144-68.jpg
+
+idr-n100000.webp
+Bank Indonesia · 2022 series · specimen
+https://www.bi.go.id/en/rupiah/gambar-uang/Default.aspx
+https://www.bi.go.id/Gambar%20Uang/TE2022/TE-2022-100000-depan.JPG
+
+idr-n50000.webp
+Bank Indonesia · 2022 series · specimen
+https://www.bi.go.id/en/rupiah/gambar-uang/Default.aspx
+https://www.bi.go.id/Gambar%20Uang/TE2022/TE-2022-50000-depan.JPG
+
+idr-n20000.webp
+Bank Indonesia · 2022 series · specimen
+https://www.bi.go.id/en/rupiah/gambar-uang/Default.aspx
+https://www.bi.go.id/Gambar%20Uang/TE2022/TE-2022-20000-depan.JPG
+
+idr-n10000.webp
+Bank Indonesia · 2022 series · specimen
+https://www.bi.go.id/en/rupiah/gambar-uang/Default.aspx
+https://www.bi.go.id/Gambar%20Uang/TE2022/TE-2022-10000-depan.JPG
+
+idr-n5000.webp
+Bank Indonesia · 2022 series · specimen
+https://www.bi.go.id/en/rupiah/gambar-uang/Default.aspx
+https://www.bi.go.id/Gambar%20Uang/TE2022/TE-2022-5000-depan.JPG
+
+idr-n2000.webp
+Bank Indonesia · 2022 series · specimen
+https://www.bi.go.id/en/rupiah/gambar-uang/Default.aspx
+https://www.bi.go.id/Gambar%20Uang/TE2022/TE-2022-2000-depan.JPG
+
+idr-n1000.webp
+Bank Indonesia · 2022 series · specimen
+https://www.bi.go.id/en/rupiah/gambar-uang/Default.aspx
+https://www.bi.go.id/Gambar%20Uang/TE2022/TE-2022-1000-depan.JPG
+
+idr-c100.jpg
+Jauhsekali · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:IDR_100_coin_2016_series_obverse.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+
+idr-c200.jpg
+Jauhsekali · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:IDR_200_coin_2016_series_obverse.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+
+idr-c500.jpg
+Jauhsekali · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:IDR_500_coin_2016_series_obverse.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+
+idr-c1000.jpg
+Jauhsekali · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:IDR_1000_coin_2016_series_obverse.jpg
+https://creativecommons.org/licenses/by-sa/3.0
+
+inr-n1000.jpg
+Reserve Bank of India · GODL-India
+https://commons.wikimedia.org/wiki/File:India_new_10_INR,_MG_series,_2018,_obverse.jpg
+https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf
+
+inr-n2000.jpg
+Reserve Bank of India · GODL-India
+https://commons.wikimedia.org/wiki/File:India_new_20_INR,_MG_series,_2019,_obverse.jpg
+https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf
+
+inr-n5000.jpg
+Reserve Bank of India · GODL-India
+https://commons.wikimedia.org/wiki/File:India_new_50_INR,_MG_series,_2018,_obverse.jpg
+https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf
+
+inr-n10000.jpg
+Reserve Bank of India · GODL-India
+https://commons.wikimedia.org/wiki/File:100_rs_note_obverse.jpg
+https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf
+
+inr-n20000.jpg
+Reserve Bank of India · GODL-India
+https://commons.wikimedia.org/wiki/File:India,_200_INR,_2018,_obverse.jpg
+https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf
+
+inr-n50000.jpg
+Reserve Bank of India · GODL-India
+https://commons.wikimedia.org/wiki/File:India_new_500_INR,_MG_series,_2016,_obverse.jpg
+https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf
+
+inr-c200.png
+Rasalghul1711 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Rupees_2_Grain_Series_coin_reverse_.png
+https://creativecommons.org/licenses/by-sa/4.0
+
+inr-c500.png
+Rasalghul1711 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Rupees_5_Grain_Series_coin_reverse.png
+https://creativecommons.org/licenses/by-sa/4.0
+
+inr-c1000.png
+Rasalghul1711 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Rupees_10_Grain_Series_coin_Obverse.png
+https://creativecommons.org/licenses/by-sa/4.0
+
+inr-c2000.png
+Rasalghul1711 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Rupees_20_Grain_Series_coin.png
+https://creativecommons.org/licenses/by-sa/4.0
+
+inr-c100.png
+Reserve Bank of India · GODL-India
+https://www.rbi.org.in/Scripts/mc_republic.aspx
+https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf
+https://www.rbi.org.in/scripts/images/RupeeSymbol19022019_8.png
+
+inr-c50.png
+Reserve Bank of India · GODL-India
+https://www.rbi.org.in/Scripts/mc_republic.aspx
+https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf
+https://www.rbi.org.in/scripts/images/RupeeSymbol19022019_10.png
+
+jpy-n1000.jpg
+RegoParkRen · CC BY 4.0
+https://commons.wikimedia.org/wiki/File:Series_F_1,000_yen_note_front.jpg
+https://creativecommons.org/licenses/by/4.0
+
+jpy-n2000.jpg
+Eclipse2009 · Public domain
+https://commons.wikimedia.org/wiki/File:Series_D_2K_Yen_Bank_of_Japan_note_-_front.jpg
+
+jpy-n5000.jpg
+RegoParkRen · CC BY 4.0
+https://commons.wikimedia.org/wiki/File:Series_F_5000_yen_front.jpg
+https://creativecommons.org/licenses/by/4.0
+
+jpy-n10000.jpg
+RegoParkRen · CC BY 4.0
+https://commons.wikimedia.org/wiki/File:Series_F_10000_yen_front.jpg
+https://creativecommons.org/licenses/by/4.0
+
+kgs-c50.png
+National Bank of the Kyrgyz Republic · Public domain
+https://commons.wikimedia.org/wiki/File:KG_2008_CuZn_50tyiyn_a.png
+
+kgs-c100.png
+National Bank of the Kyrgyz Republic · Public domain
+https://commons.wikimedia.org/wiki/File:KG_2008_Ni_1som_a.png
+
+kgs-c300.png
+National Bank of the Kyrgyz Republic · Public domain
+https://commons.wikimedia.org/wiki/File:KG_2008_Ni_3som_a.png
+
+kgs-c500.png
+National Bank of the Kyrgyz Republic · Public domain
+https://commons.wikimedia.org/wiki/File:KG_2008_Ni_5som_a.png
+
+kgs-c1000.png
+National Bank of the Kyrgyz Republic · Public domain
+https://commons.wikimedia.org/wiki/File:KG_2009_Ni_10som_a.png
+
+kgs-n2000.jpg
+Кыргыз Республикасынын Улуттук банкы · Public domain
+https://commons.wikimedia.org/wiki/File:Obverse_20_som_2024.jpg
+
+kgs-n5000.jpg
+Кыргыз Республикасынын Улуттук банкы · Public domain
+https://commons.wikimedia.org/wiki/File:Obverse_50_som_2024.jpg
+
+kgs-n10000.jpg
+Кыргыз Республикасынын Улуттук банкы · Public domain
+https://commons.wikimedia.org/wiki/File:Obverse_100_som_2024.jpg
+
+kgs-n20000.jpg
+Кыргыз Республикасынын Улуттук банкы · Public domain
+https://commons.wikimedia.org/wiki/File:Obverse_200_som_2023.jpg
+
+kgs-n50000.jpg
+Кыргыз Республикасынын Улуттук банкы · Public domain
+https://commons.wikimedia.org/wiki/File:Obverse_500_som_2023.jpg
+
+kgs-n100000.jpg
+Кыргыз Республикасынын Улуттук банкы · Public domain
+https://commons.wikimedia.org/wiki/File:Obverse_1000_som_2023.jpg
+
+kgs-n500000.jpg
+Кыргыз Республикасынын Улуттук банкы · Public domain
+https://commons.wikimedia.org/wiki/File:Obverse_5000_som_2024.jpg
+
+krw-c500.jpg
+Bank of Korea · Reproduction guidelines
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400113
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400057
+https://www.bok.or.kr/static/portal/img/cts/old/money_simg24-1.jpg
+
+krw-c100.jpg
+Bank of Korea · Reproduction guidelines
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400113
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400057
+https://www.bok.or.kr/static/portal/img/cts/old/money_simg25-1.jpg
+
+krw-c50.jpg
+Bank of Korea · Reproduction guidelines
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400113
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400057
+https://www.bok.or.kr/static/portal/img/cts/old/money_simg26-1.jpg
+
+krw-c10.jpg
+Bank of Korea · Reproduction guidelines
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400113
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400057
+https://www.bok.or.kr/static/portal/img/cts/old/money_simg27-1.jpg
+
+krw-n50000.webp
+Bank of Korea · Reproduction guidelines
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400112
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400057
+https://www.bok.or.kr/static/eng/img/cts/old/money_five_img06.jpg
+
+krw-n10000.webp
+Bank of Korea · Reproduction guidelines
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400112
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400057
+https://www.bok.or.kr/static/eng/img/cts/old/money_img40.jpg
+
+krw-n5000.webp
+Bank of Korea · Reproduction guidelines
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400112
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400057
+https://www.bok.or.kr/static/eng/img/cts/old/money_img43.jpg
+
+krw-n1000.webp
+Bank of Korea · Reproduction guidelines
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400112
+https://www.bok.or.kr/eng/main/contents.do?menuNo=400057
+https://www.bok.or.kr/static/eng/img/cts/old/money_img46.jpg
+
+kzt-c1.jpg
+Satrun-7991 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:1-TE%C5%83GE.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+kzt-c2.jpg
+Satrun-7991 · CC0
+https://commons.wikimedia.org/wiki/File:2-TE%C5%83GE.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+kzt-c5.jpg
+Satrun-7991 · CC0
+https://commons.wikimedia.org/wiki/File:5-TE%C5%83GE.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+kzt-c10.png
+Satrun-7991 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:10-TE%C5%83GE.png
+https://creativecommons.org/licenses/by-sa/4.0
+
+kzt-c20.jpg
+Satrun-7991 · CC0
+https://commons.wikimedia.org/wiki/File:20-TE%C5%83GE.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+kzt-c50.png
+Satrun-7991 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:50-TE%C5%83GE.png
+https://creativecommons.org/licenses/by-sa/4.0
+
+kzt-c100.jpg
+Satrun-7991 · CC0
+https://commons.wikimedia.org/wiki/File:100-TE%C5%83GE.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+kzt-c200.jpg
+Национальный банк Республики Казахстан · Public domain
+https://commons.wikimedia.org/wiki/File:200_tenge_(avers).jpg
+
+kzt-n500.jpg
+nationalbank.kz · CC0
+https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D1%82%D0%B8%D0%BB%D1%8C_500-%D0%BB%D1%81.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+kzt-n1000.jpg
+nationalbank.kz · CC0
+https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D1%82%D0%B8%D0%BB%D1%8C_1000-%D0%BB%D1%81.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+kzt-n2000.jpg
+nationalbank.kz · CC0
+https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D1%82%D0%B8%D0%BB%D1%8C_2000-%D0%BB%D1%81.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+kzt-n5000.jpg
+nationalbank.kz · CC0
+https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D1%82%D0%B8%D0%BB%D1%8C_5000-%D0%BB%D1%81.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+kzt-n10000.jpg
+nationalbank.kz · CC0
+https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D1%82%D0%B8%D0%BB%D1%8C_10000-%D0%BB%D1%81.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+kzt-n20000.jpg
+nationalbank.kz · CC0
+https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BA%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D1%82%D0%B8%D0%BB%D1%8C_20000-%D0%BB%D1%81.jpg
+https://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+php-c1.jpg
+John Alan Elson · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Philngc1sentobv.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+php-c5.jpg
+John Alan Elson · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Philngc5sentob.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+php-c25.jpg
+John Alan Elson · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Philngc25sentobv.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+php-c100.jpg
+John Alan Elson · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Philngc1pisoobv.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+php-c500.png
+BSP1946 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:5_Peso_Coin_(Nontagon_Shape)_Philippines_Font.png
+https://creativecommons.org/licenses/by-sa/4.0
+
+php-c1000.jpg
+John Alan Elson · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Philngc10pisoobv.jpg
+https://creativecommons.org/licenses/by-sa/4.0
+
+php-c2000.png
+BSP1946 · Public domain
+https://commons.wikimedia.org/wiki/File:Font_20_peso_Coin_Philippines.png
+
+rub-n5000.jpg
+ЦБРФ · Public domain
+https://commons.wikimedia.org/wiki/File:Banknote_50_rubles_2004_front.jpg
+
+rub-n10000.jpg
+Центральный банк Российской Федерации · Public domain
+https://commons.wikimedia.org/wiki/File:100_rubles_obverse_2022.jpg
+
+rub-n20000.jpg
+ЦБ РФ · Public domain
+https://commons.wikimedia.org/wiki/File:200_rubles_2017_obverse.jpg
+
+rub-n50000.jpg
+Центробанк РФ · Public domain
+https://commons.wikimedia.org/wiki/File:Banknote_500_rubles_2010_front.jpg
+
+rub-n100000.jpg
+Центробанк РФ · Public domain
+https://commons.wikimedia.org/wiki/File:Banknote_1000_rubles_2010_front.jpg
+
+rub-n200000.jpg
+ЦБ РФ · Public domain
+https://commons.wikimedia.org/wiki/File:2000_rubles_2017_obverse.jpg
+
+rub-n500000.jpg
+w:ru:Банк России · Public domain
+https://commons.wikimedia.org/wiki/File:5000_rubles_obverse_2023.jpg
+
+rub-c100.gif
+Bank of Russia · Russian currency · public domain
+https://www.cbr.ru/cash_circulation/
+https://www.cbr.ru/StaticHtml/File/95692/97(16)_1R_R.gif
+
+rub-c200.gif
+Bank of Russia · Russian currency · public domain
+https://www.cbr.ru/cash_circulation/
+https://www.cbr.ru/StaticHtml/File/95693/97(16)_2R_R.gif
+
+rub-c500.gif
+Bank of Russia · Russian currency · public domain
+https://www.cbr.ru/cash_circulation/
+https://www.cbr.ru/StaticHtml/File/95695/97(16)_5R_R.gif
+
+rub-c1000.gif
+Bank of Russia · Russian currency · public domain
+https://www.cbr.ru/cash_circulation/
+https://www.cbr.ru/StaticHtml/File/59310/97(16)_10R_R.gif
+
+try-n500.webp
+tcmb · Public domain
+https://commons.wikimedia.org/wiki/File:5-II_T%C3%BCrk_Liras%C4%B1_front.jpg
+
+try-n1000.webp
+Central Bank of the Republic of Turkey · Public domain
+https://commons.wikimedia.org/wiki/File:10_T%C3%BCrk_Liras%C4%B1_front.jpg
+
+try-n2000.webp
+Central Bank of the Republic of Turkey · Public domain
+https://commons.wikimedia.org/wiki/File:20_T%C3%BCrk_Liras%C4%B1_front.jpg
+
+try-n5000.webp
+Central Bank of the Republic of Turkey · Public domain
+https://commons.wikimedia.org/wiki/File:50_T%C3%BCrk_Liras%C4%B1_front.jpg
+
+try-n10000.webp
+Central Bank of the Republic of Turkey · Public domain
+https://commons.wikimedia.org/wiki/File:100_T%C3%BCrk_Liras%C4%B1_front.jpg
+
+try-n20000.webp
+Central Bank of the Republic of Turkey · Public domain
+https://commons.wikimedia.org/wiki/File:200_T%C3%BCrk_Liras%C4%B1_front.jpg
+
+uzs-c50.jpg
+The Central bank of the Republic of Uzbekistan · Public domain
+https://commons.wikimedia.org/wiki/File:50_SUM_2018.jpg
+
+uzs-c100.jpg
+The Central bank of the Republic of Uzbekistan · Public domain
+https://commons.wikimedia.org/wiki/File:100_SUM_2018.jpg
+
+uzs-c200.jpg
+The Central bank of the Republic of Uzbekistan · Public domain
+https://commons.wikimedia.org/wiki/File:200_SUM_2018.jpg
+
+uzs-c500.jpg
+The Central bank of the Republic of Uzbekistan · Public domain
+https://commons.wikimedia.org/wiki/File:500_SUM_2018.jpg
+
+uzs-c1000.jpg
+The Central bank of the Republic of Uzbekistan · Public domain
+https://commons.wikimedia.org/wiki/File:1000_Som_avers.jpg
+
+uzs-n1000.jpg
+The Central bank of the Republic of Uzbekistan · Public domain
+https://commons.wikimedia.org/wiki/File:UZS1000_2001_front.jpg
+
+uzs-n2000.jpg
+Central Bank of the Republic of Uzbekistan · Public domain
+https://commons.wikimedia.org/wiki/File:2000_SUM_AVERS.jpg
+
+uzs-n5000.jpg
+Central Bank of the Republic of Uzbekistan · Public domain
+https://commons.wikimedia.org/wiki/File:5000_SUM_AVERS.jpg
+
+uzs-n10000.jpg
+Central Bank of the Republic of Uzbekistan · Public domain
+https://commons.wikimedia.org/wiki/File:10000_SUM_AVERS.jpg
+
+uzs-n20000.jpg
+Central Bank of the Republic of Uzbekistan · Public domain
+https://commons.wikimedia.org/wiki/File:20000_front.jpg
+
+uzs-n50000.jpg
+Central Bank of the Republic of Uzbekistan · Public domain
+https://commons.wikimedia.org/wiki/File:50_000_sum_new_front.jpg
+
+uzs-n100000.jpg
+Central Bank of the Republic of Uzbekistan · Public domain
+https://commons.wikimedia.org/wiki/File:100_000_sum_new_front.jpg
+
+uzs-n200000.jpg
+Central Bank of the Republic of Uzbekistan · Public domain
+https://commons.wikimedia.org/wiki/File:200_000_sum_new_front.jpg
+
+vnd-n500000.webp
+State Bank of Vietnam · Educational use
+https://sbv.gov.vn/vi/dong-tien-viet-nam
+https://en.vdb.gov.vn/news12306/conditions-and-standards-for-copying-and-photographing-vietnams-currency
+https://sbv.gov.vn/documents/d/sbv_portal/586367-1
+
+vnd-n200000.webp
+State Bank of Vietnam · Educational use
+https://sbv.gov.vn/vi/dong-tien-viet-nam
+https://en.vdb.gov.vn/news12306/conditions-and-standards-for-copying-and-photographing-vietnams-currency
+https://sbv.gov.vn/documents/d/sbv_portal/586367-02
+
+vnd-n100000.webp
+State Bank of Vietnam · Educational use
+https://sbv.gov.vn/vi/dong-tien-viet-nam
+https://en.vdb.gov.vn/news12306/conditions-and-standards-for-copying-and-photographing-vietnams-currency
+https://sbv.gov.vn/documents/d/sbv_portal/586367-04
+
+vnd-n50000.webp
+State Bank of Vietnam · Educational use
+https://sbv.gov.vn/vi/dong-tien-viet-nam
+https://en.vdb.gov.vn/news12306/conditions-and-standards-for-copying-and-photographing-vietnams-currency
+https://sbv.gov.vn/documents/d/sbv_portal/586367-06
+
+vnd-n20000.webp
+State Bank of Vietnam · Educational use
+https://sbv.gov.vn/vi/dong-tien-viet-nam
+https://en.vdb.gov.vn/news12306/conditions-and-standards-for-copying-and-photographing-vietnams-currency
+https://sbv.gov.vn/documents/d/sbv_portal/586367-08
+
+vnd-n10000.webp
+State Bank of Vietnam · Educational use
+https://sbv.gov.vn/vi/dong-tien-viet-nam
+https://en.vdb.gov.vn/news12306/conditions-and-standards-for-copying-and-photographing-vietnams-currency
+https://sbv.gov.vn/documents/d/sbv_portal/586367-10
+
+vnd-n5000.webp
+State Bank of Vietnam · Educational use
+https://sbv.gov.vn/vi/dong-tien-viet-nam
+https://en.vdb.gov.vn/news12306/conditions-and-standards-for-copying-and-photographing-vietnams-currency
+https://sbv.gov.vn/documents/d/sbv_portal/586367-12
+
+vnd-n2000.webp
+State Bank of Vietnam · Educational use
+https://sbv.gov.vn/vi/dong-tien-viet-nam
+https://en.vdb.gov.vn/news12306/conditions-and-standards-for-copying-and-photographing-vietnams-currency
+https://sbv.gov.vn/documents/d/sbv_portal/586367-14
+
+vnd-n1000.webp
+State Bank of Vietnam · Educational use
+https://sbv.gov.vn/vi/dong-tien-viet-nam
+https://en.vdb.gov.vn/news12306/conditions-and-standards-for-copying-and-photographing-vietnams-currency
+https://sbv.gov.vn/documents/d/sbv_portal/586367-16

@@ -73,8 +73,6 @@
 #tripHud{justify-content:center;margin-bottom:12px;font-size:16px}
 #tripHud span{color:var(--cyan);font-weight:bold}
 #tripHud .flag{width:30px}
-.world-round .cash-coin{font-size:14px}
-.world-round .cash-coin span{font-size:12px}
 .world-round .receipt{text-align:center}
 .world-round .choice{overflow-wrap:anywhere}
 @media(max-width:780px){
@@ -101,8 +99,6 @@
   .trip-action strong{font-size:13px}
   .trip-action span{font-size:16px}
   .world-round .cash-row{gap:7px}
-  .world-round .cash-note{width:124px}
-  .world-round .cash-coin{width:78px;height:78px}
-  .world-round .cash-note b,.world-round .cash-coin b{font-size:20px}
+  .world-round .cash-value b{font-size:20px}
   .row-btns .next-btn{font-size:11px}
 }
