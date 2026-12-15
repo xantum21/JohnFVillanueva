@@ -42,7 +42,7 @@ function show(leg) {
   const {stop,from,to,type,reviewed}=leg;
   const link=type==='link', origin=type==='origin';
   const ids=groups[active].ids, index=ids.indexOf(leg.index);
-  $('#chapter').textContent=origin?'Chapter 01':'Chapter '+String(active+1).padStart(2,'0');
+  $('#chapter').textContent=origin?'Origins':travelEra(stop.year).label;
   $('#date').textContent=link ? 'After '+(stop.when || stop.year) : stop.when || 'Origins';
   $('#place').textContent=to.place;
   $('#region').textContent=link ? (reviewed?'Return from ':'Suggested connection from ')+title(from) : stop.region;

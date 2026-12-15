@@ -143,3 +143,35 @@ footer{padding:20px 0;border-top:1px solid var(--line);font-size:.64rem;color:va
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
 @keyframes speed{0%{opacity:0;transform:translateX(6px)}30%{opacity:.85}100%{opacity:0;transform:translateX(-12px)}}
 @keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+
+/* Age-specific map silhouettes, including the non-WebGL fallback. */
+#flatRunner .r-top{fill:var(--coat)}
+#flatRunner .r-sleeve,#flatRunner .r-sleeve-d{stroke:var(--coat)}
+#flatRunner :is(.mini-board,.mini-helmet,.mini-phones,.mini-tie){display:none}
+#flatRunner[data-era=board] :is(.mini-board,.mini-helmet),
+#flatRunner[data-era=campus] .mini-phones,#flatRunner[data-era=city] .mini-tie{display:inline}
+#flatRunner[data-era=campus] .r-sleeve{stroke:#fff4dc}
+#flatRunner:not([data-era=campus]):not([data-era=city]) :is(.r-pack,.r-strap){display:none}
+#flatRunner[data-era=board] .r-bob{transform:translateY(-3px)}
+#flatRunner[data-era=board].running :is(.r-leg,.r-arm){animation:none}
+#flatRunner[data-era=board].running .r-upper{transform:rotate(13deg)}
+#flatRunner[data-era=board].running .r-leg-f{transform:rotate(19deg)}
+#flatRunner[data-era=board].running .r-leg-b{transform:rotate(-19deg)}
+#flatRunner[data-era=board].running .r-arm-f{transform:rotate(-66deg)}
+#flatRunner[data-era=board].running .r-arm-b{transform:rotate(78deg)}
+#flatRunner[data-era=board].running :is(.mini-board,.r-bob){animation:floatBoard 1s ease-in-out infinite alternate}
+@keyframes floatBoard{from{translate:0 -4px}to{translate:0 -9px}}
+#flatRunner[data-era=flight].running .r-bob{animation:floatBoard .7s ease-in-out infinite alternate;transform:translateY(-10px)}
+#flatRunner[data-era=flight].running .r-upper{transform:rotate(80deg)}
+#flatRunner[data-era=flight].running .r-head{transform:rotate(-75deg)}
+#flatRunner[data-era=flight].running .r-leg{animation:none;transform:rotate(82deg)}
+#flatRunner[data-era=flight].running .r-leg-b{transform:rotate(62deg)}
+#flatRunner[data-era=flight].running .r-arm{animation:none;transform:rotate(-166deg) scaleY(1.62)}
+#flatRunner:is([data-era=city],[data-era=campus]).running .r-arm{animation:pump .46s ease-in-out infinite}
+#flatRunner:is([data-era=city],[data-era=campus]).running .r-upper{transform:rotate(16deg)}
+#flatRunner:is([data-era=city],[data-era=campus]).running .r-leg{animation-duration:.46s}
+#flatRunner:is([data-era=city],[data-era=campus]).running :is(.r-arm-f,.r-leg-b){animation-delay:-.23s}
+#flatRunner[data-era=city].running .r-upper{transform:rotate(8deg)}
+#flatRunner[data-era=city].running :is(.r-leg,.r-arm){animation-duration:.62s}
+#flatRunner[data-era=city].running :is(.r-arm-f,.r-leg-b){animation-delay:-.31s}
+@keyframes pump{0%,100%{transform:rotate(-76deg)}50%{transform:rotate(30deg)}}

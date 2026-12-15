@@ -19,7 +19,7 @@ function createAtlas(onChange) {
     return points.map(([x,y],i) => (!i || Math.abs(points[i-1][0]-x)>600 ? 'M' : 'L') +
       x.toFixed(3) + ' ' + y.toFixed(3)).join('');
   }
-  let leg, angle, sample, points, flat, globe, view, startView, targetView, direction;
+  let era, leg, angle, sample, points, flat, globe, view, startView, targetView, direction;
   function mode(useMap) {
     flat = useMap || !globe;
     startView = null;
@@ -58,6 +58,10 @@ function createAtlas(onChange) {
   function setLeg(next) {
     startView = flat && leg && itinerary.same(leg.to,next.from) ? view : null;
     leg = next;
+    era = travelEra(leg.stop.year);
+    runner.dataset.era = era.id;
+    runner.style.setProperty('--coat', '#'+era.coat.toString(16).padStart(6,'0'));
+    globe?.dress(era);
     const a = vec(leg.from), b = vec(leg.to);
     angle = leg.stationary ? 0 : Math.acos(Math.max(-1,Math.min(1,a.reduce((n,x,i)=>n+x*b[i],0))));
     sample = t => {
@@ -89,7 +93,7 @@ function createAtlas(onChange) {
         map.setAttribute('viewBox',view.join(' '));
         for (const m of markers) m.setAttribute('r',view[2]/190);
       }
-      const [x,y] = project(here), scale = Math.min(view[2]/480,view[3]/210);
+      const [x,y] = project(here), scale = era.size*Math.min(view[2]/480,view[3]/210);
       runner.classList.toggle('running',sprint);
       runner.setAttribute('transform',`translate(${x} ${y}) scale(${direction*scale} ${scale})`);
       $('#trail').setAttribute('d',angle ? path([...points.slice(0,1+Math.floor(t*96)),[x,y]]) : '');
@@ -232,11 +236,16 @@ function makeGlobe(T,canvas,vec) {
     if (inferred) tube.setIndex(indices);
     path.add(remaining,complete);
   }
-  const john=createRunner(T);
-  scene.add(john.root);
+  let john;
+  const wardrobe = new Map();
+  function dress(era) {
+    if (!wardrobe.has(era.id)) wardrobe.set(era.id, createRunner(T,era));
+    if (john) scene.remove(john.root);
+    john=wardrobe.get(era.id);
+    john.root.scale.setScalar(.376*era.size);
+    scene.add(john.root);
+  }
   const shadow=sprite(scene,fade([[0,'#061225cf'],[.45,'#081a2c76'],[1,'#08142600']]),.52,.115,1.075);
-  const runnerScale=.376;
-  john.root.scale.setScalar(runnerScale);
   function resize(w,h) {
     if (!w || !h) return;
     const radius=Math.min(h*.424,w*.392);
@@ -264,5 +273,5 @@ function makeGlobe(T,canvas,vec) {
     john.pose(time,pace);
     renderer.render(scene,camera);
   }
-  return {resize,setRoute,draw};
+  return {resize,setRoute,draw,dress};
 }
