@@ -14,7 +14,7 @@ const document = {
   }
 };
 const browser = vm.createContext({document, window:{addEventListener:noop}, Audio:class {}});
-for (const name of ["destinations","passport","world","game"]) {
+for (const name of ["destinations","cash","markets","shop","passport","world","game"]) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,name+".js"),"utf8"),browser,{filename:name+".js"});
 }
 const {stops,playable,currencies}=vm.runInContext(`
@@ -32,6 +32,18 @@ assert.throws(()=>browser.worldDeck(stops.find(d=>d.id==="IR"),"quiz"),/Referenc
 let count=0;
 for (const d of playable) {
   const c=currencies[d.currency];
+  assert(vm.runInContext(`cashSources.${d.currency}.length`,browser)>0);
+  for(const note of [false,true]) for(const v of (note?c.notes:c.coins)){
+    const piece={v,note};
+    const photo=browser.cashPhoto(c,piece);
+    const real=d.currency==="USD"||d.currency==="EUR"||(!note&&d.currency==="JPY");
+    assert.equal(Boolean(photo),real);
+    assert(browser.cashReading(c,piece).includes(browser.money(c,v)));
+    const flip=note?d.currency==="EUR":d.currency==="USD";
+    for(const img of (flip?[photo,browser.cashPhoto(c,piece,true)]:[photo])){
+      if(real)assert(fs.existsSync(path.join(__dirname,img.match(/src="([^"]+)"/)[1])));
+    }
+  }
   const [paid,price]=d.example;
   assert(c.notes.includes(paid) && paid>price && price>0);
   const otherCodes=Object.keys(currencies).filter(k=>k!==d.currency);
@@ -77,4 +89,37 @@ for (const d of playable) {
   assert.equal(browser.level(d),3);
 }
 assert.equal(browser.stamped().length,playable.length);
+
+// Illustrated cash and the remaining quantity both use bold text.
+// Tapping a piece must only change the quantity.
+const face={textContent:"50"}, remaining={};
+const slot={setAttribute:noop, querySelector:s=>s===".slot-label b"?remaining:face};
+document.querySelectorAll=s=>s===".slot"?[slot]:[];
+vm.runInContext(`
+  marketRun=newMarket(destinations.PH,"pay",0);
+  marketRun.stock=[{v:5000,note:true,qty:2}];
+  marketRun.order={selected:[],target:10000};
+  addPiece(marketRun,0);
+  refreshCounter();
+`,browser);
+assert.equal(face.textContent,"50");
+assert.equal(remaining.textContent,"×1");
+assert.equal(slot.disabled,false);
+vm.runInContext("addPiece(marketRun,0); refreshCounter()",browser);
+assert.equal(remaining.textContent,"×0");
+assert.equal(slot.disabled,true);
+
+// New shop results coexist with older stamps, including in the euro area.
+const france=playable.find(d=>d.id==="FR");
+const spain=playable.find(d=>d.id==="ES");
+const run=browser.newMarket(france,"day",2);
+run.receipts=Array.from({length:5},(_,i)=>({star:i<4}));
+browser.saveMarket(run);
+run.receipts[0].star=false;
+browser.saveMarket(run);
+assert.equal(browser.marketStars(france),4);
+assert.equal(browser.marketStars(spain),0);
+assert.equal(browser.level(france),3);
+browser.finishTrip({trip:france,activity:"quiz",mode:"study",correct:9});
+assert.equal(browser.marketStars(france),4);
 console.log("Passed",count,"questions and passport checks for",playable.length,"destinations.");

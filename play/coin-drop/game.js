@@ -907,7 +907,7 @@ document.addEventListener("click", e=>{
     return;
   }
   if(t.id==="startBtn"){ sfx.start(); playTrack("menu", true); openAtlas(true); return; }
-  if(handleTravelButton(t)) return;
+  if(handleMarketButton(t) || handleTravelButton(t)) return;
   if(t.dataset.tog){ settings[t.dataset.tog] = !settings[t.dataset.tog]; store.set("settings",settings); syncToggles();
     if(t.dataset.tog==="music"){ settings.music ? playTrack(current||"menu") : Object.values(tracks).forEach(a=>a.pause()); } sfx.tap(); return; }
   if(t.dataset.go==="arcade"){ startGame("arcade"); return; }

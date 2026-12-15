@@ -19,6 +19,8 @@ function pieceLabel(c,v){
 }
 
 function worldPiece(c,{v,note}){
+  const photo=cashPhoto(c,{v,note});
+  if(photo) return photo;
   const [digits,unit]=pieceLabel(c,v);
   const type=note?"note":"coin";
   return `<div class="cash-${type}" role="img" aria-label="${digits} ${unit} ${type}"><b>${digits}</b><span>${unit}</span></div>`;
@@ -46,7 +48,7 @@ function valueQuestion(d,kind,force){
     const p=force||piece(Math.random()<.5);
     const form=p.note?"note":"coin";
     return question(`What is this ${form} worth?`,[p],p.v,values.filter(v=>v!==p.v),
-      `${pieceLabel(c,p.v).join(" ")} on this ${form} means ${fmt(p.v)}. ${unit}`, unit);
+      `${cashReading(c,p)}. ${unit}`, unit);
   }
   if(kind==="fare"){
     const notes=sample(c.notes,4).sort((a,b)=>a-b);

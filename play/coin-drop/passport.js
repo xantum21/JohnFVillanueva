@@ -129,6 +129,10 @@ function openTrip(id){
     </div>
     ${d.example?`
       <p class="goal">${nextGoal(d)}</p>
+      <button class="trip-action visit-market" data-shop="${id}">
+        ${productIcon(markets[id][0])}<span>Market missions<small>Shop, give change or take a day trip</small></span>
+        <strong>★ ${marketStars(d)}/45 ›</strong>
+      </button>
       ${action("quiz","Cash quiz","10 questions · untimed",p.quiz+"/10")}
       ${action("travel","Travel challenge",d.place+" · 5 tasks",p.travel+"/5")}
       ${action("arcade","Arcade run","Timed · 3 lives","Best "+p.arcade.toLocaleString())}
@@ -136,11 +140,12 @@ function openTrip(id){
       '<p class="goal">Reference only · The rial transition needs verification before scoring.</p>'}
     <div class="field-guide">
       <h2>Cash guide</h2><p>${d.local||c.recognition}</p>
+      ${d.example?`<button class="classic-link" data-gallery="${id}">Inspect coins &amp; notes →</button>`:""}
       <details ${d.example?"":"open"}><summary>${d.example?"Values & travel tips":"Travel tips"}</summary>
       ${c.coins.length?`<p><b>Coins</b> · ${list(c.coins)}</p>`:""}
       ${c.notes.length?`<p><b>Notes</b> · ${list(c.notes)}</p>`:""}
       <p>${c.tip}</p><p>${c.history}</p>
-      ${d.example?'<p class="small-print">Selected values, simplified cash illustrations and sample prices.</p>':""}
+      ${d.example?`<p class="small-print">${cashCaption(d)} Prices are for practice.</p>`:""}
       </details>
     </div>
     ${id==="US"?'<button data-classic class="classic-link">US Classic · Photo quizzes &amp; arcade →</button>':""}`;
@@ -158,8 +163,14 @@ function openPassport(){
     <div class="stats"><div><b>${earned.length}/${playable.length}</b>stamps</div><div><b>${visited}/6</b>regions</div><div><b>${masters}</b>mastered</div></div>
     <div class="goals"><span>★ Explorer · 8/10 quiz or 4/5 travel</span><span>★★ Traveler · both targets</span><span>★★★ Master · both perfect</span></div>
     <div class="stamp-book">${[...earned,...playable.filter(d=>!level(d))].map(d=>`
-      <button data-trip="${d.id}">${stamp(d)}${d.destination}</button>`).join("")}</div>`;
+      <button data-trip="${d.id}">${stamp(d)}${d.destination}
+        ${marketStars(d)?`<small class="market-total">★ ${marketStars(d)}/45 market</small>`:""}</button>`).join("")}</div>`;
   navigate("passport");
+}
+function saveProgress(d,record){
+  passport[d.id]=record;
+  store.set("passport.v1",passport);
+  canSave=store.get("passport.v1",{})?.[d.id]?.rounds===record.rounds;
 }
 function finishTrip(s){
   const d=s.trip, before=level(d);
@@ -168,9 +179,7 @@ function finishTrip(s){
     record.rounds++;
     const key=s.mode==="arcade"?"arcade":s.activity;
     record[key]=Math.max(record[key],key==="arcade"?s.score:s.correct);
-    passport[d.id]=record;
-    store.set("passport.v1",passport);
-    canSave=store.get("passport.v1",{})?.[d.id]?.rounds===record.rounds;
+    saveProgress(d,record);
   }
   const n=level(d);
   $("#tripResult").innerHTML=`
