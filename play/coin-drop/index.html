@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Coin Drop: Cash Quiz Arcade | John-Cade</title>
+<title>Coin Drop | World Money Quiz and Market Missions | John-Cade</title>
 <meta name="description" content="Choose your destination, practice local coins and banknotes, and earn passport stamps with travel challenges. A John-Cade arcade game.">
 <link rel="canonical" href="https://johnfvillanueva.com/play/coin-drop/">
 <link rel="icon" href="/assets/v27/img/c233e7484a.svg">
-<link rel="stylesheet" href="game.css?v=2026-12-15d">
-<link rel="stylesheet" href="passport.css?v=2026-12-15d">
-<link rel="stylesheet" href="shop.css?v=2026-12-15d">
+<link rel="stylesheet" href="game.css?v=2026-12-15e">
+<link rel="stylesheet" href="passport.css?v=2026-12-15e">
+<link rel="stylesheet" href="shop.css?v=2026-12-15e">
 </head>
 <body>
 <div class="rain" id="rain" aria-hidden="true"></div>
@@ -17,11 +17,16 @@
 
   <!-- TITLE -->
   <section class="screen on" id="title">
-    <h1 class="logo">COIN<br>DROP<small>CASH QUIZ ARCADE</small></h1>
+    <h1 class="logo">COIN<br>DROP<small>WORLD MONEY</small></h1>
     <div id="titleCoins" aria-hidden="true"></div>
-    <button class="start-btn" id="startBtn"><span class="blink">PLAY COIN DROP</span></button>
+    <p id="titleStats"></p>
+    <button class="start-btn" id="startBtn">PLAY COIN DROP</button>
     <button class="first-shift" data-classic>US Classic · Photo quizzes &amp; arcade</button>
     <p class="credit"><button class="first-shift" data-topic="first">New to U.S. coins? Start here →</button></p>
+    <div class="toggles">
+      <button class="tog" data-tog="music" aria-label="Toggle music">♪ Music</button>
+      <button class="tog" data-tog="sfx" aria-label="Toggle sound effects">SFX</button>
+    </div>
   </section>
 
   <!-- MENU -->
@@ -100,7 +105,7 @@
   <section class="screen" id="result">
     <div id="tripResult" hidden></div>
     <div class="result-card">
-      <h2 id="resTitle">GAME OVER</h2>
+      <h2 id="resTitle" tabindex="-1">GAME OVER</h2>
       <div class="new-best" id="resBest"></div>
       <div class="big" id="resScore">0</div>
       <div class="stats" id="resStats"></div>
@@ -120,11 +125,11 @@
 </div>
 
   <noscript>Turn on JavaScript to play Coin Drop.</noscript>
-<script src="destinations.js?v=2026-12-15d"></script>
-<script src="cash.js?v=2026-12-15d"></script>
-<script src="markets.js?v=2026-12-15d"></script>
-<script src="shop.js?v=2026-12-15d"></script>
-<script src="passport.js?v=2026-12-15d"></script>
-<script src="world.js?v=2026-12-15d"></script>
-<script src="game.js?v=2026-12-15d"></script>
+<script src="destinations.js?v=2026-12-15e"></script>
+<script src="cash.js?v=2026-12-15e"></script>
+<script src="markets.js?v=2026-12-15e"></script>
+<script src="shop.js?v=2026-12-15e"></script>
+<script src="passport.js?v=2026-12-15e"></script>
+<script src="world.js?v=2026-12-15e"></script>
+<script src="game.js?v=2026-12-15e"></script>
 </body></html>

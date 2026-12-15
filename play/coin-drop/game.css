@@ -34,12 +34,14 @@ h1,h2,h3{margin:0}
 .logo{font-family:var(--pixel);font-size:clamp(34px,11vw,64px);line-height:1.1;color:var(--yellow);
   text-shadow:0 0 0 #000,4px 4px 0 var(--pink),8px 8px 0 #3a0e5c, 0 0 24px rgba(255,216,74,.5)}
 .logo small{display:block;font-size:.32em;color:var(--cyan);text-shadow:3px 3px 0 #3a0e5c;margin-top:14px;letter-spacing:2px}
-.blink{animation:blink 1s steps(2,start) infinite}
-@keyframes blink{to{visibility:hidden}}
+#titleCoins{display:flex;align-items:center;justify-content:center;gap:12px}
+#titleCoins .real-coin{width:clamp(62px,19vw,82px)}
+#titleCoins .yen-photo{width:clamp(54px,16vw,70px)}
+#titleStats{margin:0;color:var(--text);font-size:17px;font-weight:650}
 .start-btn{font-family:var(--pixel);font-size:16px;padding:18px 26px;background:var(--pink);border:none;border-radius:6px;
-  box-shadow:0 6px 0 #8c1f58,0 0 24px rgba(255,79,163,.6);color:#fff}
+  box-shadow:0 6px 0 #8c1f58,0 0 24px rgba(255,79,163,.6);color:#160c2b}
 .start-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #8c1f58}
-.credit{color:var(--muted);font-size:12px;font-family:var(--pixel);line-height:1.8}
+.credit{margin:0}
 .rain{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;transition:opacity .4s}
 .rain.off{opacity:0}
 .rain span{position:absolute;top:-80px;animation:fall linear infinite;opacity:.55}
@@ -50,7 +52,7 @@ h1,h2,h3{margin:0}
 .mini-logo{font-family:var(--pixel);font-size:14px;color:var(--yellow);text-shadow:2px 2px 0 var(--pink)}
 .toggles{display:flex;gap:6px}
 .tog{background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px}
-.tog.off{opacity:.45;text-decoration:line-through}
+.tog.off{color:#beb7dc;text-decoration:line-through}
 .menu-list{display:grid;gap:12px;margin-top:6px}
 .big-btn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;border-radius:12px;
   background:linear-gradient(180deg,var(--panel),var(--bg2));border:2px solid var(--line);box-shadow:0 5px 0 #0a0718}
@@ -157,7 +159,6 @@ svg.coin .artg .dks{stroke:#000;stroke-opacity:.3}
 .exit-arcade{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:650}
 #title{min-height:calc(100svh - 96px)}
 .first-shift{background:transparent;border:1px solid var(--line);border-radius:6px;padding:12px 16px;font:600 .95rem var(--body)}
-.start-btn .blink{animation:none}
 .photo-coin{object-fit:contain;vertical-align:middle;border-radius:50%;max-width:100%;height:auto;filter:drop-shadow(1px 3px 2px #080417)}
 .photo-bill{max-width:100%;height:auto;vertical-align:middle}
 .stage .photo-bill,.gcard .photo-bill{width:min(100%,420px)}

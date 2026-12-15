@@ -52,7 +52,7 @@
 .stamp small{font-size:11px;font-weight:bold;text-transform:uppercase}
 .stamp .flag{width:30px;margin-bottom:4px}
 .stamp .trip-stars{font-size:14px}
-.stamp.level-0{color:#9990cb;opacity:.74;transform:none}
+.stamp.level-0{color:#ada4d8;transform:none}
 .level-2{color:var(--green)}
 .level-3{color:var(--yellow);box-shadow:0 0 20px #fcb91f33}
 .goal{color:var(--yellow);font-size:15px;margin:16px 2px}
@@ -62,7 +62,7 @@
 .trip-action:hover,.resume-trip:hover{border-color:var(--cyan)}
 .field-guide{font-size:15px;color:#d9d5f6}
 .field-guide h2,.field-guide b,.trip-summary strong{color:var(--yellow)}
-.field-guide summary{cursor:pointer;font-weight:600;color:var(--cyan)}
+.field-guide summary{cursor:pointer;font-weight:600;color:var(--cyan);padding:10px 0}
 .goals{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;color:var(--yellow);font-size:14px;margin:18px 0}
 .stamp-book{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px}
 #passport .stats{text-align:center}

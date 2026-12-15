@@ -80,13 +80,17 @@ function openAtlas(reset=false){
   listTrips();
   navigate("world");
 }
-function listTrips(){
+function searchStops(input,area){
   const clean=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/ł/g,"l");
-  const q=clean($("#findTrip").value.trim());
-  const aliases={GB:"UK Britain England Scotland",US:"USA America",TR:"Turkey",MO:"Macau",AE:"UAE Dubai",CZ:"Czech Republic",CN:"RMB",PH:"piso"};
-  const matches=stops.filter(d=>
-    (region==="All"||region===d.region) &&
-    clean([d.destination,d.name,d.currency,d.id,d.place,aliases[d.id]].join(" ")).includes(q));
+  const q=clean(input.trim());
+  const aliases={GB:"UK Britain England Scotland",US:"USA America",TR:"Turkey",MO:"Macau",AE:"UAE Dubai",CZ:"Czech Republic",CN:"RMB",PH:"piso",RU:"roubles"};
+  const names=stops.filter(d=>area==="All"||area===d.region);
+  const codes=names.filter(d=>d.currency===q.toUpperCase()||d.id===q.toUpperCase());
+  if(codes.length) return codes;
+  return names.filter(d=>clean([d.destination,d.name+"s",d.currency,d.id,d.place,aliases[d.id]].join(" ")).includes(q));
+}
+function listTrips(){
+  const matches=searchStops($("#findTrip").value,region);
   $$("#world [data-region]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.region===region)));
   $("#pin").hidden=true;
   $("#regionName").textContent=region==="All"?"All destinations":region;

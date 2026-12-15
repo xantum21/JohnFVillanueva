@@ -27,6 +27,12 @@ assert.equal(stops.length,51);
 assert.equal(playable.length,50);
 assert.equal(Object.keys(currencies).length,41);
 assert.equal(new Set(stops.map(d=>d.flag)).size,stops.length);
+for(const [query,code] of Object.entries({yen:"JPY",PHP:"PHP",AUD:"AUD",euros:"EUR",rubles:"RUB",roubles:"RUB",rupees:"INR",dong:"VND",USD:"USD","Philippine pesos":"PHP"})){
+  const matches=browser.searchStops(query,"All");
+  assert.deepEqual(Array.from(matches,d=>d.id),Array.from(playable.filter(d=>d.currency===code),d=>d.id),query);
+}
+assert.equal(browser.searchStops("yen","Europe").length,0);
+assert.equal(browser.searchStops(" US ","All")[0].id,"US");
 assert.throws(()=>browser.worldDeck(stops.find(d=>d.id==="IR"),"quiz"),/Reference-only/);
 
 let count=0;

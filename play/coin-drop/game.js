@@ -735,6 +735,7 @@ function nextQ(){
   $("#hintBtn").disabled = false;
   $("#feedback").className = "feedback";
   renderHud();
+  window.scrollTo(0,0);
   $("#prompt").focus({preventScroll:true});
   if(S.mode==="arcade") startTimer(q.kind==="build" ? Math.max(18, 30-level) : Math.max(8, 15-level));
   else $("#combo").textContent = `QUESTION ${S.n} OF ${S.total}`;
@@ -788,7 +789,9 @@ function answer(i){
   $("#nextBtn").textContent = (S.mode==="arcade" && S.lives<=0) || (S.mode==="study" && S.n>=S.total) ? "SEE RESULTS ▶" : "NEXT ▶";
   renderHud();
   // Players advance after reading the explanation, including during an arcade run.
-  setTimeout(()=>fb.scrollIntoView({behavior:"smooth",block:"nearest"}), 60);
+  $("#nextBtn").focus({preventScroll:true});
+  const motion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  fb.scrollIntoView({behavior:motion?"instant":"smooth",block:"nearest"});
 }
 function floatText(t){
   const el = document.createElement("div"); el.className="float"; el.textContent=t; document.body.appendChild(el);
@@ -798,8 +801,9 @@ function useHint(){
   const q = S.q; if(q.done || q.hinted) return;
   q.hinted = true; sfx.tap();
   if(q.fifty){ const btns = $$("#choices .choice"); sample(btns.filter((b,k)=>k!==q.answer),2).forEach(b=>{b.disabled=true;b.style.opacity=".25";}); }
-  $("#stage").insertAdjacentHTML("beforeend", `<div class="hint-box">💡 ${q.hint}${S.mode==="arcade"?" <small>(half points)</small>":""}</div>`);
+  $("#stage").insertAdjacentHTML("beforeend", `<div class="hint-box" tabindex="-1">💡 ${q.hint}${S.mode==="arcade"?" <small>(half points)</small>":""}</div>`);
   $("#hintBtn").disabled = true;
+  $(".hint-box").focus();
 }
 function endGame(){
   clearInterval(timerId); clearTimeout(advanceId);
@@ -825,6 +829,7 @@ function endGame(){
     : `<h3>PERFECT RUN!</h3><p style="margin:0">No misses. You recognized every answer in this round.</p>`;
   $("#retryBtn").hidden = !S.missed.length;
   show("result"); playTrack("menu");
+  $("#resTitle").focus({preventScroll:true});
 }
 
 /* =========================================================
@@ -932,7 +937,7 @@ document.addEventListener("keydown", e=>{
   if($("#title").classList.contains("on") && (document.activeElement===document.body || document.activeElement===$("#startBtn")) && (e.key==="Enter"||e.key===" ")){ $("#startBtn").click(); e.preventDefault(); return; }
   if(!$("#game").classList.contains("on") || !S) return;
   if(/^[1-4]$/.test(e.key) && !S.q.done && S.q.kind!=="build"){ const b = $$("#choices .choice")[+e.key-1]; if(b && !b.disabled) answer(+e.key-1); }
-  else if((e.key==="Enter"||e.key===" ") && S.q.done){ e.preventDefault(); nextQ(); }
+  else if((e.key==="Enter"||e.key===" ") && S.q.done && !e.target.closest("button,a,summary")){ e.preventDefault(); nextQ(); }
   else if(e.key==="h" || e.key==="H"){ useHint(); }
   else if(e.key==="Escape"){ $("#quitBtn").click(); }
 });
@@ -949,5 +954,8 @@ window.addEventListener("DOMContentLoaded", ()=>{
     return `<div>${coinSVG(c,2.4)}<b>${c.name}</b><span>${c.v}¢ · $${(c.v/100).toFixed(2)}</span></div>`;
   }).join("");
   setupAtlas(); initMusic(); syncToggles(); coinRain();
-  $("#titleCoins").innerHTML = ["cent","nickel","dime","quarter"].map(id=>coinSVG(byId(id),2.6)).join(" ");
+  $("#titleCoins").innerHTML = [["USD",25],["JPY",5],["EUR",200]]
+    .map(([code,v])=>worldPiece(currencies[code],{v,note:false})).join("");
+  const count=new Set(playable.map(d=>d.currency)).size;
+  $("#titleStats").textContent=`${playable.length} destinations · ${count} currencies`;
 });
