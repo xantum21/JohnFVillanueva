@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Coin Drop: Cash Quiz Arcade | John-Cade</title>
-<meta name="description" content="Learn to recognize every U.S. coin and bill, from dimes to State Quarters to the $2 bill. A John-Cade arcade game.">
+<title>Coin Drop | World Money Quiz and Market Missions | John-Cade</title>
+<meta name="description" content="Choose your destination, practice local coins and banknotes, and earn passport stamps with travel challenges. A John-Cade arcade game.">
 <link rel="canonical" href="https://johnfvillanueva.com/play/coin-drop/">
 <link rel="icon" href="/assets/v27/img/c233e7484a.svg">
-<link rel="stylesheet" href="game.css?v=2026-12-13d">
+<link rel="stylesheet" href="game.css?v=2026-12-15e">
+<link rel="stylesheet" href="passport.css?v=2026-12-15e">
+<link rel="stylesheet" href="shop.css?v=2026-12-15e">
 </head>
 <body>
 <div class="rain" id="rain" aria-hidden="true"></div>
@@ -15,16 +17,22 @@
 
   <!-- TITLE -->
   <section class="screen on" id="title">
-    <h1 class="logo">COIN<br>DROP<small>CASH QUIZ ARCADE</small></h1>
+    <h1 class="logo">COIN<br>DROP<small>WORLD MONEY</small></h1>
     <div id="titleCoins" aria-hidden="true"></div>
-    <button class="start-btn" id="startBtn"><span class="blink">PLAY COIN DROP</span></button>
+    <p id="titleStats"></p>
+    <button class="start-btn" id="startBtn">PLAY COIN DROP</button>
+    <button class="first-shift" data-classic>US Classic · Photo quizzes &amp; arcade</button>
     <p class="credit"><button class="first-shift" data-topic="first">New to U.S. coins? Start here →</button></p>
+    <div class="toggles">
+      <button class="tog" data-tog="music" aria-label="Toggle music">♪ Music</button>
+      <button class="tog" data-tog="sfx" aria-label="Toggle sound effects">SFX</button>
+    </div>
   </section>
 
   <!-- MENU -->
   <section class="screen" id="menu">
     <div class="top-bar">
-      <div class="mini-logo">COIN DROP</div>
+      <div class="mini-logo">US CLASSIC</div>
       <div class="toggles">
         <button class="tog" data-tog="music" aria-label="Toggle music">♪ Music</button>
         <button class="tog" data-tog="sfx" aria-label="Toggle sound effects">🔊 SFX</button>
@@ -32,12 +40,39 @@
     </div>
     <div class="menu-list">
       <button class="big-btn" data-topic="first"><div class="ic">¢</div><div><b>FIRST SHIFT</b><span>Meet the penny, nickel, dime, and quarter in eight untimed photo questions.</span></div></button>
+      <button class="big-btn" data-go="world"><div class="ic">🌏</div><div><b>WORLD MONEY</b><span>Choose a destination, play with local cash and collect passport stamps.</span></div></button>
       <button class="big-btn" data-go="arcade"><div class="ic">🕹️</div><div><b>ARCADE RUN</b><span>3 lives and a timer. It starts with the basics and gets harder. Build combos for big points.</span></div></button>
       <button class="big-btn" data-go="study"><div class="ic">📚</div><div><b>STUDY MODE</b><span>No timer. Pick a topic and get an explanation after every answer.</span></div></button>
       <button class="big-btn" data-go="guide"><div class="ic">🔍</div><div><b>MONEY GUIDE</b><span>Every coin and bill, drawn to scale, plus a teller cheat sheet.</span></div></button>
     </div>
     <p class="best-line">HIGH SCORE <b id="bestMenu">0</b></p>
   </section>
+
+  <section class="screen" id="world" aria-label="World Money">
+    <div class="top-bar">
+      <button class="back-btn" data-back="title">◀ Title</button>
+      <button class="passport-link" data-passport>My passport <b id="stampCount"></b></button>
+    </div>
+    <div class="atlas-layout">
+      <div>
+        <h1 class="atlas-title" tabindex="-1">WORLD MONEY</h1>
+        <p class="atlas-intro">Pick a region on the map or search for your destination.</p>
+        <div class="atlas" id="atlas" role="group" aria-label="Filter by region"></div>
+        <div class="atlas-caption"><span>★ Stamped stops</span><button data-region="All">All destinations</button></div>
+        <div id="resumeTrip"></div>
+        <button class="classic-link" data-classic>US Classic · Photo quizzes &amp; arcade →</button>
+      </div>
+      <div class="trip-picker">
+        <div class="list-title"><h2 id="regionName">All destinations</h2><span id="matches" aria-live="polite"></span></div>
+        <input id="findTrip" type="search" placeholder="Search country or currency" aria-label="Search country or currency" autocomplete="off">
+        <div id="worldList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="trip" aria-label="Destination"></section>
+  <section class="screen" id="market" aria-label="Market and cash guide"></section>
+  <section class="screen" id="passport" aria-label="My passport"></section>
 
   <!-- STUDY PICK -->
   <section class="screen" id="studyPick">
@@ -48,6 +83,7 @@
 
   <!-- GAME -->
   <section class="screen" id="game">
+    <div id="tripHud" hidden></div>
     <div class="hud">
       <button class="back-btn" id="quitBtn" aria-label="Quit to menu">✕</button>
       <div class="score" id="hudScore">0<small id="hudSub">SCORE</small></div>
@@ -67,15 +103,16 @@
 
   <!-- RESULTS -->
   <section class="screen" id="result">
+    <div id="tripResult" hidden></div>
     <div class="result-card">
-      <h2 id="resTitle">GAME OVER</h2>
+      <h2 id="resTitle" tabindex="-1">GAME OVER</h2>
       <div class="new-best" id="resBest"></div>
       <div class="big" id="resScore">0</div>
       <div class="stats" id="resStats"></div>
     </div>
     <div class="missed" id="resMissed"></div>
     <button class="next-btn retry" id="retryBtn" hidden>RETRY MISSED</button>
-    <div class="row-btns"><button class="next-btn" id="againBtn">PLAY AGAIN</button><button class="next-btn" style="background:var(--yellow);box-shadow:0 4px 0 #a88a10" data-back="menu">MENU</button></div>
+    <div class="row-btns"><button class="next-btn" id="againBtn">PLAY AGAIN</button><button class="next-btn" id="resultBack" style="background:var(--yellow);box-shadow:0 4px 0 #a88a10" data-back="menu">MENU</button></div>
   </section>
 
   <!-- GUIDE -->
@@ -88,5 +125,11 @@
 </div>
 
   <noscript>Turn on JavaScript to play Coin Drop.</noscript>
-<script src="game.js?v=2026-12-13d"></script>
+<script src="destinations.js?v=2026-12-15e"></script>
+<script src="cash.js?v=2026-12-15e"></script>
+<script src="markets.js?v=2026-12-15e"></script>
+<script src="shop.js?v=2026-12-15e"></script>
+<script src="passport.js?v=2026-12-15e"></script>
+<script src="world.js?v=2026-12-15e"></script>
+<script src="game.js?v=2026-12-15e"></script>
 </body></html>

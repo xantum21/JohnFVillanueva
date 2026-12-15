@@ -1,0 +1,36 @@
+Coin Drop | Currency image credits
+
+Euro banknotes
+© European Central Bank. The eur-note files are the unaltered front and
+reverse JPEGs from the 72 dpi Europa series specimen collection, with
+Mario Draghi's signature. Each denomination from €5 through €200 is
+displayed in full with its specimen marking.
+https://www.ecb.europa.eu/euro/banknotes/images/html/index.en.html
+
+Euro coins
+Common sides © European Union. Images from the European Central Bank.
+The eur-coin file numbers are values in euro cents.
+https://www.ecb.europa.eu/euro/coins/common/html/index.en.html
+https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=oj%3AJOC_2011_041_R_0004_01
+
+Original filenames under https://www.ecb.europa.eu/euro/coins/common/shared/img/
+1      common_1cent_800.jpg
+2      common_2cent_800.jpg
+5      common_5cent_800.jpg
+10     10common.jpg
+20     newcommon_20cent_800.jpg
+50     newcommon_50cent_800.jpg
+100    newcommon_1euro_800.jpg
+200    newcommon_2euro_800.jpg
+
+Japanese yen
+yen.png is JPY coins.png by Tokyoship, based on a photograph by Misogi.
+Public domain via Wikimedia Commons. The ¥500 coin is an earlier design.
+https://commons.wikimedia.org/wiki/File:JPY_coins.png
+
+US dollars
+The gallery and market reuse the US Classic coin and banknote images
+already included in the game's images directory.
+
+Other pieces are original learning tokens. The in-game guides link to
+additional currency references. No endorsements are implied.

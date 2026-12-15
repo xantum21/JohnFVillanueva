@@ -1,0 +1,128 @@
+/* Market stalls */
+.product{width:58px;max-height:54px;flex:none;filter:drop-shadow(0 4px #10082980)}
+.visit-market{background:linear-gradient(110deg,#432657,#241749);border-color:#b64a90}
+.visit-market .product{width:45px}
+.visit-market span{flex:1}
+.visit-market strong,.market-total{color:var(--yellow)}
+.market-total{display:block;margin-top:4px}
+.shop-country{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:14px}
+.shop-country span,#market a{color:var(--cyan)}
+.shop-country .flag{width:28px}
+#market .back-btn{flex:none;min-height:40px}
+#market .top-bar{margin-bottom:10px}
+.shop-title{font:clamp(14px,3.8vw,19px)/1.55 var(--pixel);color:var(--yellow)}
+.store-front{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:38px 22px 17px;overflow:hidden;
+  background:radial-gradient(ellipse at top right,hsl(var(--hue) 60% 42%),#20184b 76%);
+  border-radius:14px 14px 6px 6px;box-shadow:inset 0 -6px #110d30, inset 0 -9px #76589f}
+.store-front:before{position:absolute;content:"";top:0;left:0;width:100%;height:25px;
+  background:repeating-linear-gradient(90deg,hsl(var(--hue) 80% 65%) 0 30px,#ffe6b6 30px 60px);
+  box-shadow:inset 0 -6px #2e103534,0 4px #140e2a60;
+  clip-path:polygon(0 0,100% 0,100% 85%,0 85%);mask:radial-gradient(circle 15px at 15px 7px,#000 97%,transparent) 0 0/30px 25px,linear-gradient(black 0 0) 0 0/100% 12px no-repeat}
+.store-front:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 32px,#13092124 32px 34px);z-index:-1}
+.store-sign small{display:block;margin-bottom:5px;color:white;font-weight:660;letter-spacing:1.6px;text-transform:uppercase;font-size:11px}
+.store-front .product{width:76px;max-height:58px}
+.store-front h1{text-shadow:2px 2px #701440}
+.shop-levels{display:flex;padding:4px;background:#0f0b2e;border:1px solid var(--line);border-radius:12px}
+.shop-levels button{background:none;border:none;flex:1;padding:10px;border-radius:9px;font-weight:650}
+.shop-levels [aria-pressed=true]{background:var(--cyan);color:#161533}
+#shopRule{margin:10px 3px 18px;color:#d0c9fc;font-size:14px}
+.trip-steps{display:flex;gap:6px;margin:2px 0 10px}
+.trip-steps span{background:var(--panel);border-radius:6px;flex:1;color:var(--muted);text-align:center;font-weight:700;line-height:24px;font-size:13px}
+.trip-steps .past{color:var(--green);background:#103631}
+.trip-steps .here{color:#1e163c;background:var(--yellow)}
+.bill-slip{background:#fff3cf;color:#251940;margin:0 10px 10px;padding:11px 16px 16px;font:600 15px/1.55 ui-monospace,Consolas,monospace;
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+  mask:linear-gradient(black 0 0) top/100% calc(100% - 6px) no-repeat,linear-gradient(135deg,#000 48%,transparent 49%) left bottom/12px 7px repeat-x,linear-gradient(-135deg,#000 48%,transparent 49%) left bottom/12px 7px repeat-x}
+.bill-slip div{display:flex;gap:12px;justify-content:space-between}
+.bill-slip b{white-space:nowrap}
+.bill-slip .paid{border-top:1px dashed #92849b;padding-top:5px;margin-top:5px}
+.counter-head,.stock-head,.payment-actions,.shop-info,.slot-label{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.counter-head strong{color:var(--yellow);font-size:16px}
+.counter .tool{padding:7px 13px;min-height:38px}
+#tray{display:flex;gap:5px;align-items:center;justify-content:center;flex-wrap:wrap;
+  border-radius:12px;background:#100b2b;border:2px dashed #5a4b98;min-height:55px;padding:6px;margin:6px 0;color:#c1b7e6;font-size:14px}
+.tray-item{padding:7px 10px;border-radius:8px;background:#332c6f;border:1px solid #8a7bd1;font-weight:650;color:white}
+.tray-item:hover{border-color:var(--pink)}
+#shopFeedback{text-align:center;color:var(--cyan);font-size:14px;font-weight:650;min-height:23px;overflow-wrap:anywhere}
+#shopFeedback.notice{color:var(--yellow)}
+.stock-head{margin:4px 0;color:#d6d2fb;font-size:14px}
+.stock-head button{padding:8px 6px;background:none;border:0;color:var(--cyan);font-weight:650}
+#market button:disabled{cursor:default;opacity:.48}
+.shop-stock,.cash-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slot,.cash-shelf button{position:relative;background:linear-gradient(145deg,#292057,#19143e);border:2px solid #483c91;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;padding:9px 8px;box-shadow:0 4px 0 #090720}
+.slot:not(:disabled):hover,.cash-shelf button:hover{border-color:var(--cyan)}
+.slot:not(:disabled):active,.cash-shelf button:active{transform:translateY(3px);box-shadow:none}
+.slot-art{display:flex;align-items:center;justify-content:center;height:64px;width:100%;min-width:0}
+.slot-label{width:100%;line-height:1.3;gap:3px;justify-content:center;font-size:14px;font-weight:700;flex-wrap:wrap}
+.slot-label b{color:var(--cyan);padding:2px 5px;border-radius:6px;background:#0c0a2b;font-size:13px}
+.slot-label span{overflow-wrap:anywhere}
+.payment-actions{margin:14px 0 10px}
+#market .next-btn{margin:0;font-size:13px}
+.payment-actions .tool{min-height:45px;white-space:nowrap}
+.shop-info{color:#bfb7de;font-size:12px;margin-top:14px}
+.shop-info span{flex:1}
+.shop-info button{flex:none}
+.sale-ok,.market-results{text-align:center}
+.sale-ok{padding:20px 16px;background:#132938;border:2px solid #258c72;border-radius:12px}
+.sale-ok h2,.sale-ok b{color:var(--green)}
+.sale-stars{color:var(--yellow);font-size:38px;letter-spacing:5px}
+.market-results .bill-slip{text-align:left;padding:18px 16px 22px;margin:15px 0}
+.market-results .bill-slip div{margin:5px 0}
+.market-results .classic-link{margin-top:12px}
+
+/* Real cash appears as whole, unmasked notes and round coin faces. */
+.real-coin,.real-note{display:block;max-width:100%;object-fit:contain;filter:drop-shadow(0 3px 2px #05041c88)}
+.real-coin{position:relative;flex:none;width:88px;aspect-ratio:1;border-radius:50%;overflow:hidden}
+.real-note{width:166px}
+.yen-photo img{position:absolute;height:auto;max-width:none}
+.slot .real-note{width:120px;max-height:64px}
+.slot .real-coin{width:62px}
+.slot .cash-coin,.cash-shelf .cash-coin{width:62px;height:62px;font-size:10px;outline-offset:-5px}
+.slot .cash-note,.cash-shelf .cash-note{width:118px;max-width:100%;height:60px;font-size:12px;outline-offset:-5px}
+.slot .cash-coin b,.slot .cash-note b,.cash-shelf .cash-coin b,.cash-shelf .cash-note b{font-size:16px}
+.slot .cash-coin span,.cash-shelf .cash-coin span{font-size:10px}
+#market h2{font:13px/1.6 var(--pixel);color:var(--green)}
+.cash-shelf{margin:10px 0 20px}
+.cash-shelf button{font-size:14px;gap:10px}
+.cash-shelf .real-coin{width:68px}
+.cash-shelf .real-note{width:132px}
+#cashDetail{background:#1c1744;color:white;border:2px solid #9283d5;border-radius:16px;text-align:center;width:min(94%,500px);padding:18px}
+#cashDetail form{text-align:right;margin-bottom:10px}
+#cashDetail::backdrop{background:#070419cf}
+.inspect-cash{display:flex;justify-content:center;align-items:center;padding:18px 0}
+.inspect-cash .real-coin{width:min(64vw,193px)}
+.inspect-cash .real-note{width:auto;max-width:100%}
+.inspect-cash .cash-note,.inspect-cash .cash-coin{margin:20px;transform:scale(1.3)}
+@media(max-width:480px){
+  #market .top-bar{gap:5px}
+  .shop-country{font-size:12px;gap:5px}
+  .shop-country .flag{width:23px}
+  .store-front{padding:30px 12px 15px;gap:7px}
+  .store-front .product{width:53px}
+  .store-sign small{font-size:10px;letter-spacing:.6px}
+  .bill-slip{margin:0 4px 7px;padding:8px 10px 13px;font-size:13px}
+  .trip-steps{margin-bottom:7px}
+  .trip-steps span{line-height:20px}
+  .counter-head strong{font-size:14px}
+  .counter .tool{font-size:13px;padding:6px 10px}
+  #tray{min-height:49px;margin:5px 0}
+  .slot-art{height:52px}
+  .slot-label,.slot-label b,.cash-shelf button{font-size:12px}
+  .shop-stock,.cash-shelf{gap:6px}
+  .slot,.cash-shelf button{padding:6px 3px}
+  .slot .real-coin,.cash-shelf .real-coin{width:50px}
+  .slot .cash-coin,.cash-shelf .cash-coin{width:52px;height:52px}
+  .slot .cash-note,.cash-shelf .cash-note{height:48px;font-size:10px}
+  .slot .cash-note b,.cash-shelf .cash-note b{font-size:clamp(11px,3.4vw,15px)}
+  .slot .cash-coin b,.cash-shelf .cash-coin b{font-size:13px}
+  .slot .cash-coin span,.cash-shelf .cash-coin span{font-size:9px}
+  .shop-info{flex-wrap:wrap}
+  .shop-info span{flex-basis:100%}
+  .shop-info{justify-content:center}
+  .visit-market .product{width:32px}
+  #market .trip-action{gap:6px}
+  .world-round .real-note{width:122px}
+  .world-round .real-coin{width:74px}
+}

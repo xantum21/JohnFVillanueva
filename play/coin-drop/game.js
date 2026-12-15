@@ -692,18 +692,24 @@ function pickWeighted(mix){
    ========================================================= */
 let S = null, timerId = null, advanceId = null;
 function show(id){
+  $(".app").classList.toggle("wide", id==="world" || id==="passport");
   $$(".screen").forEach(s=>s.classList.toggle("on", s.id===id));
   $("#rain").classList.toggle("off", !(id==="title"||id==="menu"));
   window.scrollTo(0,0);
   if(id==="menu"){ $("#bestMenu").textContent = store.get("best",0).toLocaleString(); }
 }
-function startGame(mode, topic="mix", review=null){
-  const deck = review || (topic === "first" ? beginnerDeck() : null);
-  S = {mode, topic, n:0, deck, total: deck ? deck.length : mode==="study"?10:Infinity, score:0, lives:3, streak:0, bestStreak:0, correct:0, answered:0, missed:[], recent:[]};
+function startGame(mode, topic="mix", review=null, activity="quiz"){
+  const trip = destinations[topic];
+  $("#game").classList.toggle("world-round", !!trip);
+  $("#tripHud").hidden = !trip;
+  $("#quitBtn").setAttribute("aria-label", trip ? "Return to destination" : "Quit to menu");
+  if(trip) $("#tripHud").innerHTML = tripLabel(trip);
+  const deck = review || (trip && mode==="study" ? worldDeck(trip,activity) : topic === "first" ? beginnerDeck() : null);
+  S = {mode, topic, trip, activity, reviewing:!!review, n:0, deck, total: deck ? deck.length : mode==="study"?10:Infinity, score:0, lives:3, streak:0, bestStreak:0, correct:0, answered:0, missed:[], recent:[]};
   $("#timer").classList.toggle("hide", mode!=="arcade");
   $("#hudLives").style.visibility = mode==="arcade" ? "visible" : "hidden";
-  $("#hudSub").textContent = mode==="arcade" ? "SCORE" : TOPICS[topic].name;
-  $("#quick-guide").hidden = mode === "arcade";
+  $("#hudSub").textContent = mode==="arcade" ? "SCORE" : trip ? (review ? "REVIEW" : activity==="travel" ? "TRAVEL" : "QUIZ") : TOPICS[topic].name;
+  $("#quick-guide").hidden = mode === "arcade" || !!trip;
   $("#quick-guide").open = false;
   show("game"); sfx.start(); playTrack("game", true);
   nextQ();
@@ -713,9 +719,10 @@ function nextQ(){
   if(S.mode==="study" && S.n>=S.total) return endGame();
   if(S.mode==="arcade" && S.lives<=0) return endGame();
   const level = Math.floor(S.n/5);
-  const mix = S.mode==="arcade" ? arcadeMix(level) : TOPICS[S.topic].mix;
+  const mix = S.mode==="arcade" ? arcadeMix(level) : TOPICS[S.topic]?.mix;
   let q, tries = 0;
   if (S.deck) q = {...S.deck[S.n]};
+  else if(S.trip) q = arcadeQuestion(S.trip, S.n, S.recent);
   else do { q = GEN[pickWeighted(mix)](); } while(S.recent.includes(q.key) && ++tries<15);
   S.recent.push(q.key); if(S.recent.length>6) S.recent.shift();
   S.q = q; S.n++; q.hinted = false; q.done = false; q.result = "";
@@ -728,6 +735,7 @@ function nextQ(){
   $("#hintBtn").disabled = false;
   $("#feedback").className = "feedback";
   renderHud();
+  window.scrollTo(0,0);
   $("#prompt").focus({preventScroll:true});
   if(S.mode==="arcade") startTimer(q.kind==="build" ? Math.max(18, 30-level) : Math.max(8, 15-level));
   else $("#combo").textContent = `QUESTION ${S.n} OF ${S.total}`;
@@ -781,7 +789,9 @@ function answer(i){
   $("#nextBtn").textContent = (S.mode==="arcade" && S.lives<=0) || (S.mode==="study" && S.n>=S.total) ? "SEE RESULTS ▶" : "NEXT ▶";
   renderHud();
   // Players advance after reading the explanation, including during an arcade run.
-  setTimeout(()=>fb.scrollIntoView({behavior:"smooth",block:"nearest"}), 60);
+  $("#nextBtn").focus({preventScroll:true});
+  const motion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  fb.scrollIntoView({behavior:motion?"instant":"smooth",block:"nearest"});
 }
 function floatText(t){
   const el = document.createElement("div"); el.className="float"; el.textContent=t; document.body.appendChild(el);
@@ -791,20 +801,27 @@ function useHint(){
   const q = S.q; if(q.done || q.hinted) return;
   q.hinted = true; sfx.tap();
   if(q.fifty){ const btns = $$("#choices .choice"); sample(btns.filter((b,k)=>k!==q.answer),2).forEach(b=>{b.disabled=true;b.style.opacity=".25";}); }
-  $("#stage").insertAdjacentHTML("beforeend", `<div class="hint-box">💡 ${q.hint}${S.mode==="arcade"?" <small>(half points)</small>":""}</div>`);
+  $("#stage").insertAdjacentHTML("beforeend", `<div class="hint-box" tabindex="-1">💡 ${q.hint}${S.mode==="arcade"?" <small>(half points)</small>":""}</div>`);
   $("#hintBtn").disabled = true;
+  $(".hint-box").focus();
 }
 function endGame(){
   clearInterval(timerId); clearTimeout(advanceId);
   const arcade = S.mode==="arcade";
   let newBest = false;
-  if(arcade){ const best = store.get("best",0); if(S.score>best){ store.set("best",S.score); newBest = S.score>0; } sfx.over(); }
+  $("#tripResult").hidden = !S.trip;
+  $("#resultBack").textContent = S.trip ? "BACK TO TRIP" : "MENU";
+  if(S.trip){
+    finishTrip(S);
+    if(arcade) sfx.over(); else sfx.start();
+  }
+  else if(arcade){ const best = store.get("best",0); if(S.score>best){ store.set("best",S.score); newBest = S.score>0; } sfx.over(); }
   else sfx.start();
-  $("#resTitle").textContent = arcade ? "GAME OVER" : "STUDY COMPLETE";
+  $("#resTitle").textContent = arcade ? "GAME OVER" : S.trip ? (S.reviewing ? "REVIEW COMPLETE" : "TRIP COMPLETE") : "STUDY COMPLETE";
   $("#resBest").textContent = newBest ? "★ NEW HIGH SCORE ★" : "";
   $("#resScore").textContent = arcade ? S.score.toLocaleString() : `${S.correct} / ${S.answered}`;
   const acc = S.answered ? Math.round(S.correct/S.answered*100) : 0;
-  $("#resStats").innerHTML = arcade
+  $("#resStats").innerHTML = S.trip ? tripStats(S,acc) : arcade
     ? `<div><b>${S.correct}</b>correct</div><div><b>${acc}%</b>accuracy</div><div><b>${S.bestStreak}</b>best streak</div>`
     : `<div><b>${acc}%</b>accuracy</div><div><b>${S.bestStreak}</b>best streak</div><div><b>${store.get("best",0).toLocaleString()}</b>arcade best</div>`;
   $("#resMissed").innerHTML = S.missed.length
@@ -812,6 +829,7 @@ function endGame(){
     : `<h3>PERFECT RUN!</h3><p style="margin:0">No misses. You recognized every answer in this round.</p>`;
   $("#retryBtn").hidden = !S.missed.length;
   show("result"); playTrack("menu");
+  $("#resTitle").focus({preventScroll:true});
 }
 
 /* =========================================================
@@ -893,7 +911,8 @@ document.addEventListener("click", e=>{
     t.setAttribute("aria-label",(back?"Tails":"Heads")+" of "+front.name+". Flip coin.");
     return;
   }
-  if(t.id==="startBtn"){ sfx.start(); playTrack("menu", true); show("menu"); return; }
+  if(t.id==="startBtn"){ sfx.start(); playTrack("menu", true); openAtlas(true); return; }
+  if(handleMarketButton(t) || handleTravelButton(t)) return;
   if(t.dataset.tog){ settings[t.dataset.tog] = !settings[t.dataset.tog]; store.set("settings",settings); syncToggles();
     if(t.dataset.tog==="music"){ settings.music ? playTrack(current||"menu") : Object.values(tracks).forEach(a=>a.pause()); } sfx.tap(); return; }
   if(t.dataset.go==="arcade"){ startGame("arcade"); return; }
@@ -909,16 +928,16 @@ document.addEventListener("click", e=>{
   if(t.id==="giveBtn"){ giveChange(); return; }
   if(t.id==="hintBtn"){ useHint(); return; }
   if(t.id==="nextBtn"){ sfx.tap(); nextQ(); return; }
-  if(t.id==="quitBtn"){ clearInterval(timerId); clearTimeout(advanceId); show("menu"); playTrack("menu"); return; }
-  if(t.id==="retryBtn"){ startGame("study",S.topic,shuffle(S.missed)); return; }
-  if(t.id==="againBtn"){ startGame(S.mode, S.topic); return; }
+  if(t.id==="quitBtn"){ clearInterval(timerId); clearTimeout(advanceId); if(S.trip) openTrip(S.topic); else show("menu"); playTrack("menu"); return; }
+  if(t.id==="retryBtn"){ startGame("study",S.topic,shuffle(S.missed),S.activity); return; }
+  if(t.id==="againBtn"){ startGame(S.activity==="arcade" ? "arcade" : S.mode, S.topic, null, S.activity); return; }
 });
 document.addEventListener("keydown", e=>{
   if(e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   if($("#title").classList.contains("on") && (document.activeElement===document.body || document.activeElement===$("#startBtn")) && (e.key==="Enter"||e.key===" ")){ $("#startBtn").click(); e.preventDefault(); return; }
   if(!$("#game").classList.contains("on") || !S) return;
   if(/^[1-4]$/.test(e.key) && !S.q.done && S.q.kind!=="build"){ const b = $$("#choices .choice")[+e.key-1]; if(b && !b.disabled) answer(+e.key-1); }
-  else if((e.key==="Enter"||e.key===" ") && S.q.done){ e.preventDefault(); nextQ(); }
+  else if((e.key==="Enter"||e.key===" ") && S.q.done && !e.target.closest("button,a,summary")){ e.preventDefault(); nextQ(); }
   else if(e.key==="h" || e.key==="H"){ useHint(); }
   else if(e.key==="Escape"){ $("#quitBtn").click(); }
 });
@@ -934,6 +953,9 @@ window.addEventListener("DOMContentLoaded", ()=>{
     const c=byId(id);
     return `<div>${coinSVG(c,2.4)}<b>${c.name}</b><span>${c.v}¢ · $${(c.v/100).toFixed(2)}</span></div>`;
   }).join("");
-  initMusic(); syncToggles(); coinRain();
-  $("#titleCoins").innerHTML = ["cent","nickel","dime","quarter"].map(id=>coinSVG(byId(id),2.6)).join(" ");
+  setupAtlas(); initMusic(); syncToggles(); coinRain();
+  $("#titleCoins").innerHTML = [["USD",25],["JPY",5],["EUR",200]]
+    .map(([code,v])=>worldPiece(currencies[code],{v,note:false})).join("");
+  const count=new Set(playable.map(d=>d.currency)).size;
+  $("#titleStats").textContent=`${playable.length} destinations · ${count} currencies`;
 });
