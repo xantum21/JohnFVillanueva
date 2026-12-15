@@ -692,20 +692,24 @@ function pickWeighted(mix){
    ========================================================= */
 let S = null, timerId = null, advanceId = null;
 function show(id){
+  $(".app").classList.toggle("wide", id==="world" || id==="passport");
   $$(".screen").forEach(s=>s.classList.toggle("on", s.id===id));
   $("#rain").classList.toggle("off", !(id==="title"||id==="menu"));
   window.scrollTo(0,0);
   if(id==="menu"){ $("#bestMenu").textContent = store.get("best",0).toLocaleString(); }
 }
-function startGame(mode, topic="mix", review=null){
-  const world = currencies[topic];
-  $("#game").classList.toggle("world-round", !!world);
-  const deck = review || (world ? worldDeck(topic) : topic === "first" ? beginnerDeck() : null);
-  S = {mode, topic, n:0, deck, total: deck ? deck.length : mode==="study"?10:Infinity, score:0, lives:3, streak:0, bestStreak:0, correct:0, answered:0, missed:[], recent:[]};
+function startGame(mode, topic="mix", review=null, activity="quiz"){
+  const trip = destinations[topic];
+  $("#game").classList.toggle("world-round", !!trip);
+  $("#tripHud").hidden = !trip;
+  $("#quitBtn").setAttribute("aria-label", trip ? "Return to destination" : "Quit to menu");
+  if(trip) $("#tripHud").innerHTML = tripLabel(trip);
+  const deck = review || (trip && mode==="study" ? worldDeck(trip,activity) : topic === "first" ? beginnerDeck() : null);
+  S = {mode, topic, trip, activity, reviewing:!!review, n:0, deck, total: deck ? deck.length : mode==="study"?10:Infinity, score:0, lives:3, streak:0, bestStreak:0, correct:0, answered:0, missed:[], recent:[]};
   $("#timer").classList.toggle("hide", mode!=="arcade");
   $("#hudLives").style.visibility = mode==="arcade" ? "visible" : "hidden";
-  $("#hudSub").textContent = mode==="arcade" ? "SCORE" : world ? topic : TOPICS[topic].name;
-  $("#quick-guide").hidden = mode === "arcade" || !!world;
+  $("#hudSub").textContent = mode==="arcade" ? "SCORE" : trip ? (review ? "REVIEW" : activity==="travel" ? "TRAVEL" : "QUIZ") : TOPICS[topic].name;
+  $("#quick-guide").hidden = mode === "arcade" || !!trip;
   $("#quick-guide").open = false;
   show("game"); sfx.start(); playTrack("game", true);
   nextQ();
@@ -718,6 +722,7 @@ function nextQ(){
   const mix = S.mode==="arcade" ? arcadeMix(level) : TOPICS[S.topic]?.mix;
   let q, tries = 0;
   if (S.deck) q = {...S.deck[S.n]};
+  else if(S.trip) q = arcadeQuestion(S.trip, S.n, S.recent);
   else do { q = GEN[pickWeighted(mix)](); } while(S.recent.includes(q.key) && ++tries<15);
   S.recent.push(q.key); if(S.recent.length>6) S.recent.shift();
   S.q = q; S.n++; q.hinted = false; q.done = false; q.result = "";
@@ -800,13 +805,19 @@ function endGame(){
   clearInterval(timerId); clearTimeout(advanceId);
   const arcade = S.mode==="arcade";
   let newBest = false;
-  if(arcade){ const best = store.get("best",0); if(S.score>best){ store.set("best",S.score); newBest = S.score>0; } sfx.over(); }
+  $("#tripResult").hidden = !S.trip;
+  $("#resultBack").textContent = S.trip ? "BACK TO TRIP" : "MENU";
+  if(S.trip){
+    finishTrip(S);
+    if(arcade) sfx.over(); else sfx.start();
+  }
+  else if(arcade){ const best = store.get("best",0); if(S.score>best){ store.set("best",S.score); newBest = S.score>0; } sfx.over(); }
   else sfx.start();
-  $("#resTitle").textContent = arcade ? "GAME OVER" : "STUDY COMPLETE";
+  $("#resTitle").textContent = arcade ? "GAME OVER" : S.trip ? (S.reviewing ? "REVIEW COMPLETE" : "TRIP COMPLETE") : "STUDY COMPLETE";
   $("#resBest").textContent = newBest ? "★ NEW HIGH SCORE ★" : "";
   $("#resScore").textContent = arcade ? S.score.toLocaleString() : `${S.correct} / ${S.answered}`;
   const acc = S.answered ? Math.round(S.correct/S.answered*100) : 0;
-  $("#resStats").innerHTML = arcade
+  $("#resStats").innerHTML = S.trip ? tripStats(S,acc) : arcade
     ? `<div><b>${S.correct}</b>correct</div><div><b>${acc}%</b>accuracy</div><div><b>${S.bestStreak}</b>best streak</div>`
     : `<div><b>${acc}%</b>accuracy</div><div><b>${S.bestStreak}</b>best streak</div><div><b>${store.get("best",0).toLocaleString()}</b>arcade best</div>`;
   $("#resMissed").innerHTML = S.missed.length
@@ -895,7 +906,8 @@ document.addEventListener("click", e=>{
     t.setAttribute("aria-label",(back?"Tails":"Heads")+" of "+front.name+". Flip coin.");
     return;
   }
-  if(t.id==="startBtn"){ sfx.start(); playTrack("menu", true); show("menu"); return; }
+  if(t.id==="startBtn"){ sfx.start(); playTrack("menu", true); openAtlas(true); return; }
+  if(handleTravelButton(t)) return;
   if(t.dataset.tog){ settings[t.dataset.tog] = !settings[t.dataset.tog]; store.set("settings",settings); syncToggles();
     if(t.dataset.tog==="music"){ settings.music ? playTrack(current||"menu") : Object.values(tracks).forEach(a=>a.pause()); } sfx.tap(); return; }
   if(t.dataset.go==="arcade"){ startGame("arcade"); return; }
@@ -911,9 +923,9 @@ document.addEventListener("click", e=>{
   if(t.id==="giveBtn"){ giveChange(); return; }
   if(t.id==="hintBtn"){ useHint(); return; }
   if(t.id==="nextBtn"){ sfx.tap(); nextQ(); return; }
-  if(t.id==="quitBtn"){ clearInterval(timerId); clearTimeout(advanceId); show("menu"); playTrack("menu"); return; }
-  if(t.id==="retryBtn"){ startGame("study",S.topic,shuffle(S.missed)); return; }
-  if(t.id==="againBtn"){ startGame(S.mode, S.topic); return; }
+  if(t.id==="quitBtn"){ clearInterval(timerId); clearTimeout(advanceId); if(S.trip) openTrip(S.topic); else show("menu"); playTrack("menu"); return; }
+  if(t.id==="retryBtn"){ startGame("study",S.topic,shuffle(S.missed),S.activity); return; }
+  if(t.id==="againBtn"){ startGame(S.activity==="arcade" ? "arcade" : S.mode, S.topic, null, S.activity); return; }
 });
 document.addEventListener("keydown", e=>{
   if(e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -936,6 +948,6 @@ window.addEventListener("DOMContentLoaded", ()=>{
     const c=byId(id);
     return `<div>${coinSVG(c,2.4)}<b>${c.name}</b><span>${c.v}¢ · $${(c.v/100).toFixed(2)}</span></div>`;
   }).join("");
-  initMusic(); syncToggles(); coinRain();
+  setupAtlas(); initMusic(); syncToggles(); coinRain();
   $("#titleCoins").innerHTML = ["cent","nickel","dime","quarter"].map(id=>coinSVG(byId(id),2.6)).join(" ");
 });

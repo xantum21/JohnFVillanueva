@@ -200,11 +200,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-off
 .build-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
 .build-actions .give{flex:1;margin:0}
 
-.cash-reference{color:var(--muted);font-size:14px;line-height:1.6;margin:9px 16px}
-.cash-reference summary{cursor:pointer;color:var(--cyan)}
-.cash-reference p{margin:4px 0}
 .cash-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
-.cash-sign{font:bold 72px system-ui;color:var(--yellow)}
 .cash-note,.cash-coin{display:grid;align-content:center;text-align:center;font:700 16px system-ui;color:#413009;
   border:4px double;outline:1px solid #fff9;outline-offset:-8px;box-shadow:0 4px #916122}
 .cash-coin{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#fff9bc,#efb53b)}

@@ -1,74 +1,114 @@
-// Integer amounts in the smallest unit used by each quiz.
-const currencies = {
-  JPY: {place:"Japan", name:"Japanese yen", symbol:"¥", coins:[1,5,10,50,100,500], notes:[1000,2000,5000,10000]},
-  PHP: {place:"Philippines", name:"Philippine peso", symbol:"₱", minor:"sentimo", coins:[1,5,25,100,500,1000,2000], notes:[5000,10000,20000,50000,100000]},
-  AUD: {place:"Australia", name:"Australian dollar", symbol:"A$", minor:"cents", coins:[5,10,20,50,100,200], notes:[500,1000,2000,5000,10000]},
-  EUR: {place:"Euro area", name:"Euro", symbol:"€", minor:"cents", coins:[1,2,5,10,20,50,100,200], notes:[500,1000,2000,5000,10000,20000]},
-  RUB: {place:"Russia", name:"Russian ruble", symbol:"₽", minor:"kopeks", coins:[1,5,10,50,100,200,500,1000], notes:[5000,10000,20000,50000,100000,200000,500000]},
-  INR: {place:"India", name:"Indian rupee", symbol:"₹", minor:"paise", coins:[50,100,200,500,1000,2000], notes:[1000,2000,5000,10000,20000,50000]},
-  VND: {place:"Vietnam", name:"Vietnamese đồng", symbol:"₫", coins:[], notes:[1000,2000,5000,10000,20000,50000,100000,200000,500000]}
-};
-
-function worldAmount(c, v){
-  const amount = c.minor ? v/100 : v;
-  const digits = amount.toLocaleString("en-US", {minimumFractionDigits:amount%1 ? 2 : 0});
-  return c === currencies.VND ? digits + c.symbol : c.symbol + digits;
+"use strict";
+// All generators receive ONE destination. Cash is integer-valued through scoring.
+function money(c,v){
+  const digits = (v/c.scale).toLocaleString("en-US",{
+    minimumFractionDigits:v%c.scale ? (c.scale===1000 ? 3 : 2) : 0,
+    maximumFractionDigits:3
+  });
+  if(["₫","kr","kr.","Kč","zł","Ft","soʻm","сом","₽","DH","DT"].includes(c.symbol)) return digits+" "+c.symbol;
+  return c.symbol+(/^[A-Z]+$/.test(c.symbol)?" ":"")+digits;
 }
 
-function worldPiece(c, v, note){
-  const small = c.minor && v < 100;
-  const unit = small ? ({cents:"¢", sentimo:"sentimo", kopeks:"коп.", paise:"paise"})[c.minor] : c.symbol;
-  const digits = (small || !c.minor ? v : v/100).toLocaleString("en-US");
-  return `<div class="cash-${note?"note":"coin"}"><b>${digits}</b><span>${unit}</span></div>`;
+function pieceLabel(c,v){
+  if(v>=c.scale) return [(v/c.scale).toLocaleString("en-US"), c.symbol];
+  if(c===currencies.CNY) return [v/10,"jiao"];
+  if(c===currencies.GBP) return [v,"p"];
+  if(c===currencies.PLN) return [v,v===1?"grosz":v===2?"grosze":"groszy"];
+  const unit=c.units.split(" ")[1];
+  return [v, v===1 && unit.endsWith("s") ? unit.slice(0,-1) : unit];
 }
 
-function worldDeck(code){
-  const c = currencies[code], fmt = v => worldAmount(c,v);
-  const unit = c.minor ? `100 ${c.minor} = ${fmt(100)}.` : `Count in whole ${code} units.`;
-  const deck = [
-    choiceQ(code+"-name", `Which currency is used in ${c.place==="Euro area"?"the euro area":c.place}?`,
-      `<div class="cash-sign">${c.symbol}</div>`, c.name,
-      sample(Object.values(currencies).filter(x=>x!==c),3).map(x=>x.name),
-      `${c.name} uses the code ${code} and the symbol ${c.symbol}. ${unit}`, `The currency code is ${code}.`)
-  ];
-  // Separate pools allow a value to appear as both a coin and a note.
-  const coins = shuffle(c.coins), notes = shuffle(c.notes);
-  if(c.minor) coins.push(coins.splice(coins.findIndex(v=>v<100),1)[0]);
-  const values = [...new Set([...coins,...notes])];
+function worldPiece(c,{v,note}){
+  const [digits,unit]=pieceLabel(c,v);
+  const type=note?"note":"coin";
+  return `<div class="cash-${type}" role="img" aria-label="${digits} ${unit} ${type}"><b>${digits}</b><span>${unit}</span></div>`;
+}
+
+function unitHint(d,c){
+  return c.units.startsWith("whole") ? `Count in ${c.units}.` : `${c.units} = ${money(c,c.scale)} (${d.currency}).`;
+}
+
+function valueQuestion(d,kind,force){
+  const c=currencies[d.currency], fmt=v=>money(c,v);
+  const values=[...new Set([...c.coins,...c.notes])];
+  const unit=unitHint(d,c);
+  const piece=(note=false)=> {
+    note=note||!c.coins.length;
+    return {note,v:rand(note?c.notes:c.coins)};
+  };
+  const visual=parts=>`<div class="cash-row">${parts.map(p=>worldPiece(c,p)).join("")}</div>`;
+  const question=(prompt,parts,result,wrong,why,hint)=>{
+    const key=[d.id,kind,...parts.map(p=>p.v),result].join("-");
+    return choiceQ(key,prompt,visual(parts),fmt(result),sample(wrong,3).map(fmt),why,hint);
+  };
+  const nearby=(result,step)=>[-2,-1,1,2,3,4].map(k=>result+k*step).filter(v=>v>0);
+  if(kind==="read"){
+    const p=force||piece(Math.random()<.5);
+    const form=p.note?"note":"coin";
+    return question(`What is this ${form} worth?`,[p],p.v,values.filter(v=>v!==p.v),
+      `${pieceLabel(c,p.v).join(" ")} on this ${form} means ${fmt(p.v)}. ${unit}`, unit);
+  }
+  if(kind==="fare"){
+    const notes=sample(c.notes,4).sort((a,b)=>a-b);
+    const index=rand([0,1,2,3]), answer=notes[index], lower=notes[index-1]||0;
+    const step=Math.min(...values);
+    const price=answer-Math.floor((answer-lower)/(2*step))*step;
+    return choiceQ(d.id+"-fare-"+price,"Which of these notes is the smallest that covers your fare?",
+      `<div class="receipt">${d.destination} · Transit<br>Ticket · ${fmt(price)}</div>`,
+      fmt(answer),notes.filter(v=>v!==answer).map(fmt),
+      `${fmt(answer)} covers the ticket. You get ${fmt(answer-price)} back.`,
+      "Start with the smallest note and move up until you can pay the full fare.");
+  }
+  if(kind==="change"||kind==="local"){
+    // Build backwards from actual pieces, so exact change always exists.
+    const step=Math.min(...values);
+    const paid=kind==="local"?d.example[0]:rand(c.notes.filter(v=>v>=5*step));
+    const smaller=values.filter(v=>v<paid/2);
+    const change=kind==="local"?paid-d.example[1]:rand(smaller)+rand(smaller);
+    const price=paid-change;
+    // Thirds leave room for at least three alternatives even at half the tender.
+    const gap=Math.max(step, Math.floor(Math.min(price,change)/(3*step))*step);
+    const options=[-4,-3,-2,-1,1,2,3,4].map(k=>change+k*gap).filter(v=>v>0&&v<paid);
+    return question(`${d.place} · Price ${fmt(price)}. How much change do you get?`,
+      [{note:true,v:paid}],change,options,`${fmt(paid)} − ${fmt(price)} = ${fmt(change)}.`,
+      "Count up from the price to the note you handed over.");
+  }
+  const parts=[piece(kind!=="coins"),piece()];
+  if(kind==="count"||kind==="budget") parts.push(piece(true));
+  const total=parts.reduce((sum,p)=>sum+p.v,0);
+  const sum=parts.map(p=>fmt(p.v)).join(" + ")+" = "+fmt(total)+".";
+  if(kind==="extra"){
+    const missing=rand(values);
+    return question(`${d.place} · The total is ${fmt(total+missing)}. How much more do you need?`,
+      parts,missing,values.filter(v=>v!==missing),sum+` ${fmt(total+missing)} − ${fmt(total)} = ${fmt(missing)}.`,
+      "Add your cash, then subtract it from the total.");
+  }
+  const prompt=kind==="budget" ? `You are at the ${d.place}. How much can you spend?` : "How much cash is shown?";
+  return question(prompt,parts,total,nearby(total,Math.min(...parts.map(p=>p.v))),sum,
+    "Start with the largest value, then add the smaller pieces. "+unit);
+}
+
+function worldDeck(d,activity){
+  const c=currencies[d.currency];
+  if(!d.example) throw new Error("Reference-only destination");
+  if(activity==="travel") return ["budget","fare","extra","change","local"].map(k=>valueQuestion(d,k));
+  const coins=shuffle(c.coins), notes=shuffle(c.notes);
+  const minor=coins.findIndex(v=>v<c.scale);
+  if(minor>=0) coins.push(coins.splice(minor,1)[0]);
+  const deck=[];
   for(let i=0;i<4;i++){
-    const note = !coins.length || i%2===1;
-    const v = (note ? notes : coins).pop();
-    deck.push(choiceQ(code+"-read-"+i, `What is this ${note?"note":"coin"} worth?`,
-      worldPiece(c,v,note), fmt(v), distractValues(values,v).map(fmt),
-      `This ${note?"note":"coin"} is worth ${fmt(v)}. ${unit}`, unit));
+    const note=!coins.length || i%2===1;
+    deck.push(valueQuestion(d,"read",{note,v:(note?notes:coins).pop()}));
   }
-  const piece = note => ({note, v:rand(note ? c.notes : c.coins)});
-  for(let i=0;i<5;i++){
-    const pieces = [piece(i>0 || !c.coins.length), piece(!c.coins.length)];
-    if(i>=2) pieces.push(piece(i===4 || !c.coins.length));
-    const total = pieces.reduce((sum,p)=>sum+p.v,0);
-    const change = i>=3;
-    const price = change ? rand(values.filter(v=>v<total)) : 0;
-    const answer = total-price;
-    const step = Math.min(...pieces.map(p=>p.v));
-    const wrong = [...new Set([answer-step,answer+step,answer+2*step,answer+3*step,total])]
-      .filter(v=>v>0 && v!==answer);
-    const sum = pieces.map(p=>fmt(p.v)).join(" + ")+" = "+fmt(total);
-    deck.push(choiceQ(code+"-count-"+i, change ? `You pay with this cash. The price is ${fmt(price)}. How much change?` : "How much is shown?",
-      `<div class="cash-row">${pieces.map(p=>worldPiece(c,p.v,p.note)).join("")}</div>`,
-      fmt(answer), sample(wrong,3).map(fmt), sum + (change ? `. ${fmt(total)} − ${fmt(price)} = ${fmt(answer)}.` : "."),
-      change ? "Add the cash first, then subtract the price." : "Start with the largest value. "+unit));
-  }
-  return deck;
+  return deck.concat(["coins","pair","count","extra","change","change"].map(k=>valueQuestion(d,k)));
 }
 
-function buildWorldMenu(){
-  $("#worldList").innerHTML = Object.entries(currencies).map(([code,c])=>{
-    const list = vs => vs.map(v=>worldAmount(c,v)).join(" · ");
-    return `<div><button class="big-btn" data-world="${code}"><div class="ic">${c.symbol}</div>
-      <div><b>${c.place}</b><span>${c.name} · ${code}</span></div></button>
-      <details class="cash-reference"><summary>Practice values</summary>
-      ${c.coins.length ? `<p>Coins · ${list(c.coins)}</p>` : ""}
-      <p>Notes · ${list(c.notes)}</p></details></div>`;
-  }).join("");
+function arcadeQuestion(d,n,recent){
+  const kinds=n<3 ? ["read"] : n<7 ? ["coins","pair","read"] : ["count","extra","change","pair"];
+  let q;
+  for(let i=0;i<12;i++){
+    q=valueQuestion(d,rand(kinds));
+    if(!recent.includes(q.key)) break;
+  }
+  return q;
 }
