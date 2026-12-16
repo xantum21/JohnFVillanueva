@@ -6,7 +6,7 @@ function createAtlas(onChange) {
   const vec = p => [Math.cos(p.lat*r)*Math.sin(p.lon*r),Math.sin(p.lat*r),Math.cos(p.lat*r)*Math.cos(p.lon*r)];
   const project = p => [((p.lon + 330) % 360) * 1200/360, (83-p.lat)*4];
   const map = $('#map'), holder = $('#atlas'), reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let drawMap;
+  let drawMap, priorEra;
   let era, leg, angle, sample, points, flat, globe, view, startView, targetView, direction;
   function mode(useMap) {
     flat = useMap || !globe;
@@ -14,7 +14,7 @@ function createAtlas(onChange) {
     holder.classList.toggle('flat',flat);
     $('#globeMode').setAttribute('aria-pressed',!flat);
     $('#mapMode').setAttribute('aria-pressed',flat);
-    if (leg) resize();
+    if (leg) {updateLabel();resize();}
   }
   function fallback(error) {
     console.warn('Using the regional map', error);
@@ -35,7 +35,7 @@ function createAtlas(onChange) {
     if (flat) {
       const aspect = holder.clientWidth / holder.clientHeight;
       const [x,y] = project(leg.from), [u,v] = project(leg.to);
-      const w = Math.min(1200, Math.max(7, Math.abs(u-x)*1.6, Math.abs(v-y)*aspect*2.15, angle/r*5.8));
+      const w = Math.min(1200, Math.max(leg.stationary ? 70 : 16, Math.abs(u-x)*1.6, Math.abs(v-y)*aspect*2.15, angle/r*5.8));
       const h = Math.min(580,w/aspect);
       targetView = [Math.max(0,Math.min(1200-w,(x+u-w)/2)), Math.max(0,Math.min(580-h,(y+v-h)/2)), w, h];
     } else {
@@ -43,10 +43,20 @@ function createAtlas(onChange) {
     }
     onChange();
   }
+  function updateLabel() {
+    const style=flat ? mapEra(leg.stop.year) : era;
+    $('#chapter').textContent=leg.type==='origin'?'Origins':style.label;
+    map.dataset.era=mapEra(leg.stop.year).id;
+  }
   function setLeg(next) {
     startView = flat && leg && itinerary.same(leg.to,next.from) ? view : null;
+    const previous=leg && mapEra(leg.stop.year);
+    const incoming=mapEra(next.stop.year);
+    priorEra=previous && mapEras.indexOf(incoming)===mapEras.indexOf(previous)+1 &&
+      next.index===leg.index+1 ? previous : null;
     leg = next;
     era = travelEra(leg.stop.year);
+    updateLabel();
     globe?.dress(era);
     const a = vec(leg.from), b = vec(leg.to);
     angle = leg.stationary ? 0 : Math.acos(Math.max(-1,Math.min(1,a.reduce((n,x,i)=>n+x*b[i],0))));
@@ -66,7 +76,7 @@ function createAtlas(onChange) {
     resize();
     return angle;
   }
-  function draw(t, time, running) {
+  function draw(t, time, running, elapsed=Infinity) {
     const here = sample(t);
     const sprint = running && !reduced.matches;
     if (flat) {
@@ -75,12 +85,12 @@ function createAtlas(onChange) {
         ? startView.map((v,i)=>v+(targetView[i]-v)*zoom*(2-zoom))
         : targetView;
       drawMap ??= createPixelMap(map,project);
-      drawMap(view,points,t,here,era,time,sprint,direction);
+      drawMap(view,points,t,here,mapEra(leg.stop.year),time,sprint,direction,priorEra,reduced.matches ? 1 : elapsed/900);
     } else {
       // Ease the camera ahead at departure and behind at arrival. It comes
       // to rest centered on each stop so adjacent legs meet at exactly t=1.
       const focus = sample(t + Math.sin(t*2*Math.PI)*Math.min(.13,.29/angle));
-      globe.draw(here,focus,t,time,sprint,direction);
+      globe.draw(here,focus,t,time,sprint,direction,priorEra,reduced.matches ? 1 : elapsed/900);
     }
     const coords = Math.abs(here.lat).toFixed(2)+'° '+(here.lat<0?'S':'N')+'\n'+
       Math.abs(here.lon).toFixed(2)+'° '+(here.lon<0?'W':'E');
@@ -215,14 +225,12 @@ function makeGlobe(T,canvas,vec) {
     if (inferred) tube.setIndex(indices);
     path.add(remaining,complete);
   }
-  let john;
+  let john, visible;
   const wardrobe = new Map();
   function dress(era) {
     if (!wardrobe.has(era.id)) wardrobe.set(era.id, createRunner(T,era));
-    if (john) scene.remove(john.root);
     john=wardrobe.get(era.id);
-    john.root.scale.setScalar(.376*era.size);
-    scene.add(john.root);
+
   }
   const shadow=sprite(scene,fade([[0,'#061225cf'],[.45,'#081a2c76'],[1,'#08142600']]),.52,.115,1.075);
   function resize(w,h) {
@@ -234,7 +242,10 @@ function makeGlobe(T,canvas,vec) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,2));
     renderer.setSize(w,h,false);
   }
-  function draw(here,focus,t,time,running,direction) {
+  const flash=sprite(scene,fade([[0,'#ffffff'],[.35,'#fffaffdc'],[1,'#ffffff00']]),1.36,1.36,2.8);
+  const pulse=new T.Mesh(new T.RingGeometry(.96,1,64),new T.MeshBasicMaterial({transparent:true,depthWrite:false}));
+  scene.add(pulse);
+  function draw(here,focus,t,time,running,direction,priorEra,progress) {
     const rad=Math.PI/180;
     globe.rotation.set(focus.lat*rad+.19,-focus.lon*rad,0);
     const position=point(here).applyQuaternion(globe.quaternion);
@@ -245,11 +256,31 @@ function makeGlobe(T,canvas,vec) {
       complete.geometry.setDrawRange(0,Math.round(complete.geometry.index.count*t/36)*36);
     }
     shadow.position.set(position.x,position.y,1.07);
-    john.root.position.set(position.x,position.y+.012,1.23);
+    const changing=priorEra && progress<1;
+    const actor=changing && progress<.45 ? wardrobe.get(priorEra.id) || john : john;
+    if (actor!==visible) {
+      if (visible) scene.remove(visible.root);
+      scene.add(actor.root);
+      visible=actor;
+    }
+    const deploy=changing ? Math.min(1,Math.abs(progress-.45)*2.6) : 1;
+    flash.visible=pulse.visible=!!changing;
+    if (changing) {
+      pulse.position.set(position.x,position.y+.36,2.7);
+      flash.position.copy(pulse.position);
+      pulse.scale.setScalar(.12+.67*progress);
+      pulse.material.color.set(john.era.color);
+      pulse.material.opacity=Math.sin(progress*Math.PI);
+      flash.material.opacity=(1-deploy)**2;
+      flash.material.color.set(john.era.color).lerp(new T.Color(0xffffff),.6);
+    }
+    const scale=.376*actor.era.size;
+    actor.root.position.set(position.x,position.y+.012+scale*.3*(1-deploy),1.9);
+    actor.root.scale.setScalar(scale*(.7+.3*deploy));
     const ease = running ? Math.min(1,Math.sqrt(Math.min(t,1-t))*5) : 0;
     const pace = ease*ease*(3-2*ease);
-    john.root.rotation.y=T.MathUtils.lerp(-1.06, direction===1 ? -.57 : .57-Math.PI, pace);
-    john.pose(time,pace);
+    actor.root.rotation.y=T.MathUtils.lerp(-.77, direction===1 ? -.51 : .51-Math.PI, pace);
+    actor.pose(time,pace,deploy);
     renderer.render(scene,camera);
   }
   return {resize,setRoute,draw,dress};

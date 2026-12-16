@@ -1,29 +1,28 @@
 /* John faces +X. Keep the outer group free for the globe's position and heading. */
-// Ages are the ages reached during each calendar year, not exact trip ages.
-const travelEras = [
-  {end:2001,id:'board',label:'Hoverboard',size:.77,head:1.14,coat:0xf39728},
-  {end:2003,id:'flight',label:'Sky flight',size:.81,head:1.11,coat:0x6241bd},
-  {end:2010,id:'dash',label:'Arms-back sprint',size:.89,head:1.04,coat:0xbe3624},
-  {end:2017,id:'campus',label:'Campus dash',size:.96,head:.96,coat:0x254998},
-  {end:Infinity,id:'city',label:'Commuter stride',size:1,head:.89,coat:0x173b53}
-];
+// Use the same chapter boundaries and titles as the sprite map.
+const globeLooks = {
+  // scale, head proportion, jacket
+  board:[.81,1.14,0xffb718], dragon:[.82,1.12,0x854125],
+  gold:[.89,1.08,0x393398], ninja:[.91,1.04,0x252739],
+  cycle:[.94,1,0x153458], mecha:[.96,.96,0x183063],
+  car:[.98,.92,0x722e79], ship:[1,.89,0x173b53]
+};
 function travelEra(year) {
-  const age = Number(year) - 1994;
-  if (!Number.isFinite(age)) return travelEras[0];
-  const era = travelEras.find(e => age <= e.end - 1994);
-  return era;
+  const era=mapEra(year);
+  const [size,head,coat]=globeLooks[era.id];
+  return {...era,size,head,coat};
 }
 
 function createRunner(THREE,era) {
-  const board=era.id==='board', flight=era.id==='flight', campus=era.id==='campus', city=era.id==='city';
-  const dash=era.id==='dash';
+  const board=era.id==='board', flight=era.id==='gold', city=era.id==='ship';
+  const dash=era.id==='ninja';
   const root = new THREE.Group();
   const { PI, sin, cos, abs, sign, acos, atan2 } = Math;
   const tau = 2 * PI;
-  const ink = 0x171827, hair = 0x211e26, shine = 0x39323a;
+  const ink = 0x171827, hair = flight ? 0xffb600 : 0x211e26, shine = flight ? 0xfff08c : 0x39323a;
   const skin = 0xd7986b, cheek = 0xce7953, cream = 0xfff6df;
   const pine = 0x075354, teal = era.coat, mint = 0x62e1bd;
-  const orange = city ? 0x96342e : 0xff682a, gold = city ? cream : 0xffbe50, canvas = 0xd89947;
+  const orange = city ? 0x96342e : 0xff682a, gold = city ? cream : 0xffbe50;
   const navy = 0x233554, denim = 0x354b6d;
 
   // Combine all the pieces on each joint into one vertex-colored mesh.
@@ -75,15 +74,11 @@ function createRunner(THREE,era) {
 
   const hips = joint(root);
   const jacket = joint(hips);
-  const pack = joint(jacket, -.205, .29);
   const neck = joint(jacket, 0, .555);
   const head = joint(neck);
   const eyes = joint(head);
   head.scale.setScalar(era.head);
-  pack.visible=campus || city;
   if (city) {
-    pack.scale.set(.8,.83,1.32);
-    pack.position.y=.18;
     solid(jacket,cream,[.148,.407,0],[.019,.115,.104],.62);
     solid(jacket,0xb8393b,[.17,.373,0],[.018,.121,.035],.62);
     for(const side of [-1,1]) line(jacket,denim,.028,[[.097,.506,side*.143],[.163,.395,side*.082],[.159,.25,0]]);
@@ -97,20 +92,10 @@ function createRunner(THREE,era) {
       solid(deck,0x203359,[side*.36,-.116,0],[.146,.05,.161]);
       solid(deck,0x64fffd,[side*.36,-.149,0],[.131,.025,.141]);
     }
-    solid(head,0x039eab,[-.025,.309,0],[.463,.224,.46],.78);
-    solid(head,0xffd44c,[-.025,.326,0],[.471,.219,.068]);
-  }
-  if(campus) {
-    line(head,ink,.042,[[0,0,-.44],[0,.32,-.39],[0,.502,0],[0,.32,.39],[0,0,.44]]);
-    for(const side of [-1,1]){
-      solid(head,ink,[0,-.018,side*.436],[.133,.157,.065],.79);
-      solid(head,mint,[0,-.018,side*.49],[.089,.103,.021]);
-      solid(head,navy,[0,-.018,side*.509],[.059,.07,.014]);
-    }
   }
   const scarf=joint(jacket,-.16,.494);
   if(flight || dash){
-    const accent=flight ? mint : gold;
+    const accent=flight ? gold : 0xef142a;
     solid(jacket,accent,[0,.5,0],[.2,.076,.236],.7);
     for(const side of [-1,1]) line(scarf,accent,.048,[[0,0,side*.09],[-.23,.037,side*.135],[-.46,-.024,side*.12],[-.69,side*.08,side*.18]]);
   }
@@ -122,10 +107,6 @@ function createRunner(THREE,era) {
   solid(jacket, gold, [-.024, .537, 0], [.158, .044, .203]);
   line(jacket, pine, .012, [[.132,.056,0],[.158,.24,0],[.15,.401,0],[.126,.46,0]]);
   solid(jacket, gold, [.169, .382, 0], [.019, .041, .016], .54);
-  solid(pack, 0x915026, [0, 0, 0], [.126, .249, .193], .53);
-  solid(pack, canvas, [-.022, .013, 0], [.127, .232, .186], .57);
-  solid(pack, 0xf8ba5e, [-.129, -.055, 0], [.061, .129, .16], .6);
-  solid(pack, orange, [-.19, -.024, 0], [.01, .036, .05], .55);
 
   // Side part, swept forelock, and the short hair around the ears.
   solid(head, skin, [0,0,0], [.36,.394,.39], .84, [], 32);
@@ -148,7 +129,7 @@ function createRunner(THREE,era) {
     solid(head, 0xe58262, [.277,-.095,s*.255], [.011,.027,.048], 1, [0,-s*.55]);
     solid(eyes, 0x281a1e, [.35,.014,s*.146], [.026,.052,.036], .85);
     solid(eyes, cream, [.374,.035,s*.146+.009], [.008,.012,.011]);
-    line(head, hair, .018, [[.072,.148],[.125,.165],[.192,.171],[.24,.144]]
+    line(head, ink, .018, [[.072,.148],[.125,.165],[.192,.171],[.24,.144]]
       .map(([z,y]) => [faceX(y,z),y,s*z]));
 
     // Rounded rectangular frames wrap around the face at the temples.
@@ -175,15 +156,9 @@ function createRunner(THREE,era) {
     const shin = joint(thigh, 0, -length);
     const shoe = joint(shin, 0, -length);
 
-    if(campus) line(jacket, 0x583e32, .033, [[-.203,.464,s*.125],[-.06,.502,s*.15],
-      [.081,.463,s*.144],[.131,.291,s*.14],[.078,.141,s*.168],[-.153,.112,s*.134]]);
-    if(campus) solid(jacket, gold, [.149,.309,s*.14], [.017,.023,.038], .48);
-    solid(pack, 0x915026, [-.017,-.035,s*.185], [.022,.19,.014], .6);
-    solid(pack, 0xffcf78, [-.046,.119,s*.185], [.038,.032,.013], .62);
-
-    solid(arm, campus ? cream : teal, [0,-.102,0], [.094,.193,.091], .81);
+    solid(arm, teal, [0,-.102,0], [.094,.193,.091], .81);
     solid(arm, city ? navy : mint, [0,-.103,0], [.096,.022,.094], .76);
-    solid(forearm, campus ? cream : teal, [0,-.09,0], [.08,.158,.08], .83);
+    solid(forearm, teal, [0,-.09,0], [.08,.158,.08], .83);
     solid(forearm, pine, [0,-.198,0], [.081,.042,.079], .62);
     solid(forearm, gold, [0,-.221,0], [.077,.017,.077], .6);
     solid(forearm, skin, [0,-.29,0], [.066,.093,.057], .82);
@@ -199,8 +174,10 @@ function createRunner(THREE,era) {
     line(shoe, cream, .012, [[-.061,-.047,s*.074],[-.007,-.064,s*.083],[.072,-.034,s*.081]]);
     return { s, arm, forearm, thigh, shin, shoe };
   });
+  const animateMount=buildMount(THREE,era,{root,hips,jacket,neck,head,limbs,deck,joint,solid,line,add});
   const surface = new THREE.MeshPhongMaterial({vertexColors:true, shininess:22, specular:0x161616});
   for (const [bone, buffers] of parts) {
+    if (!buffers.xyz.length) continue;
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(buffers.xyz, 3));
     g.setAttribute('normal', new THREE.Float32BufferAttribute(buffers.normals, 3));
@@ -226,14 +203,14 @@ function createRunner(THREE,era) {
   }
 
   // Blend from a planted stance into the stride and back at each stop.
-  function pose(seconds, pace) {
+  function pose(seconds, pace, deploy=1) {
     const mix = (rest, run) => rest + pace * (run - rest);
-    const phase = (seconds * (campus ? 1.85 : city ? 1.38 : 1.64)) % 1;
+    const phase = (seconds * 1.64) % 1;
     const swing = sin(tau * phase);
     const rise = -cos(2*tau * (phase - .105));
     const breathe = sin(seconds * 2.5);
     const height = mix(.756 + .006*breathe, .674 + .049*rise);
-    const lean=board ? -.24 : flight ? -1.45 : campus ? -.34 : city ? -.16 : -.866;
+    const lean=board ? -.24 : flight ? -1.45 : -.866;
     deck.position.y=.19+pace*(.084+.04*breathe);
     deck.rotation.z=pace*.07*swing;
     hips.position.y = board ? deck.position.y+mix(.71,.605+.032*rise) :
@@ -241,7 +218,6 @@ function createRunner(THREE,era) {
     scarf.rotation.z=mix(1.28,-lean+.12*swing);
     jacket.rotation.z = mix(-.015 + .013*breathe, lean + .03*rise);
     jacket.rotation.y = .082*swing*pace;
-    pack.rotation.z = .044*sin(2*tau*phase)*pace;
     neck.rotation.z = -jacket.rotation.z + mix(.038*breathe, -.113 + .023*rise);
     head.position.set(mix(.023,flight ? .25 : .092), .35*era.head, 0);
     head.rotation.y = mix(.135*sin(seconds*1.34), -.05*swing);
@@ -257,30 +233,25 @@ function createRunner(THREE,era) {
         arm.rotation.x=s*mix(-.09,flight ? .38 : -.85);
         forearm.rotation.z=mix(.25,flight ? .08 : .29);
         if(flight){
-          arm.scale.y=1+pace*.88;
+          arm.scale.y=1+pace*.74;
           thigh.rotation.z=mix(.13,-1.31+s*.18+.075*swing);
           shin.rotation.z=mix(-.26,s===1?-.15:-.51);
           shoe.rotation.z=mix(.13,-.73);
           continue;
         }
-      } else if(!dash) {
-        // Drive the opposite arm as each knee rises.
-        const drive=-s*cos(tau*phase+.49);
-        arm.rotation.z=mix(-.13,-.52+drive*(campus? .95 :.65));
-        forearm.rotation.z=mix(.26,(campus?1.48:1.15)+.14*drive);
-        jacket.rotation.y=.16*swing*pace;
-      }
+      } else if(!dash) continue;
       const cycle = (phase + (s === 1 ? 0 : .5)) % 1;
-      const x = board ? s*.195 : mix(s*.057, step(cycle, 0)*(city? .82 :1));
-      const y = board ? hips.position.y-deck.position.y-.15-x*deck.rotation.z : height - mix(.137, .137+(step(cycle,1)-.137)*(city? .56 :campus?1.1:1));
-      const pitch = board ? deck.rotation.z : pace * step(cycle, 2)*(city? .6 :1);
+      const x = board ? s*.195 : mix(s*.057, step(cycle, 0));
+      const y = board ? hips.position.y-deck.position.y-.15-x*deck.rotation.z : height - mix(.137, .137+(step(cycle,1)-.137));
+      const pitch = board ? deck.rotation.z : pace * step(cycle, 2);
       // Equal length upper and lower legs give a direct two-bone solve.
       const bend = acos(Math.min(1, Math.hypot(x,y)/(2*length)));
       thigh.rotation.z = atan2(x,y) + bend;
       shin.rotation.z = -2*bend;
       shoe.rotation.z = pitch - thigh.rotation.z - shin.rotation.z;
     }
+    animateMount(seconds,pace,deploy);
   }
   pose(0, 0);
-  return { root, pose };
+  return { root, pose, era };
 }

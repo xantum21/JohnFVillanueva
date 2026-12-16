@@ -42,7 +42,6 @@ function show(leg) {
   const {stop,from,to,type,reviewed}=leg;
   const link=type==='link', origin=type==='origin';
   const ids=groups[active].ids, index=ids.indexOf(leg.index);
-  $('#chapter').textContent=origin?'Origins':travelEra(stop.year).label;
   $('#date').textContent=link ? 'After '+(stop.when || stop.year) : stop.when || 'Origins';
   $('#place').textContent=to.place;
   $('#region').textContent=link ? (reviewed?'Return from ':'Suggested connection from ')+title(from) : stop.region;
@@ -110,7 +109,7 @@ function tick(now) {
   if (visible && (dirty || (!paused && !motion.matches && now-lastPaint>=interval-1))) {
     const t=duration?Math.min(1,elapsed/duration):1;
     const eased=t*t*(3-2*t);
-    atlas.draw(eased,clock,moving);
+    atlas.draw(eased,clock,moving,elapsed);
     dirty=false;lastPaint=now;
     if (t===1 && running && $('#status').textContent==='On the run') controls();
   }
