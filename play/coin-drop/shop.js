@@ -65,12 +65,12 @@ function nextOrder(){
   const fmt=v=>money(c,v);
   const details=o.lines.map(([item,cost])=>`<div><span>${item}</span><b>${fmt(cost)}</b></div>`).join("");
   const total=o.lines.length>1 && difficulty===0?`<div><span>Total</span><b>${fmt(o.price)}</b></div>`:"";
-  const paid=cashier?`<div class="paid"><span>Customer paid</span><b>${fmt(o.paid)}</b></div>`:"";
+  const paid=cashier?`<div class="paid"><span>Customer paid</span>${cashPhoto(c,{v:o.paid,note:c.notes.length>0})}<b>${fmt(o.paid)}</b></div>`:"";
   const title=cashier?"Give exact change":"Pay the exact price";
   const goal=difficulty===2?" · Fewest pieces":"";
   const tiles=run.stock.map((p,i)=>`
     <button class="slot" data-slot="${i}" aria-label="${fmt(p.v)} ${p.note?"note":"coin"}">
-      <span class="slot-art">${worldPiece(c,p)}</span>
+      <span class="slot-art">${cashPhoto(c,p)}</span>
       <span class="slot-label"><span>${difficulty===2?(p.note?"Note":"Coin"):fmt(p.v)}</span><b></b></span>
     </button>`).join("");
   $("#market").innerHTML=shopHeader(d,true)+`

@@ -37,7 +37,11 @@
   mask:linear-gradient(black 0 0) top/100% calc(100% - 6px) no-repeat,linear-gradient(135deg,#000 48%,transparent 49%) left bottom/12px 7px repeat-x,linear-gradient(-135deg,#000 48%,transparent 49%) left bottom/12px 7px repeat-x}
 .bill-slip div{display:flex;gap:12px;justify-content:space-between}
 .bill-slip b{white-space:nowrap}
-.bill-slip .paid{border-top:1px dashed #92849b;padding-top:5px;margin-top:5px}
+.bill-slip .paid .real-note{width:clamp(50px,15vw,90px);max-height:54px}
+.bill-slip .paid .real-coin{width:40px}
+.world-round .choice .real-note{width:85%;height:54px;margin:0 auto 6px}
+.world-round .choice .real-coin{width:54px;margin:0 auto 6px}
+.bill-slip .paid{align-items:center;gap:6px;border-top:1px dashed #92849b;padding-top:5px;margin-top:5px}
 .counter-head,.stock-head,.payment-actions,.shop-info,.slot-label{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .counter-head strong{color:var(--yellow);font-size:16px}
 .counter .tool{padding:7px 13px;min-height:38px}
@@ -82,8 +86,6 @@
 .real-note.vertical-note{width:auto;height:130px}
 .slot .real-note{width:120px;max-height:64px}
 .slot .real-coin{width:62px}
-.slot .cash-value,.cash-shelf .cash-value{font-size:12px}
-.slot .cash-value b,.cash-shelf .cash-value b{font-size:18px}
 .design-links{font-size:14px;line-height:1.8;overflow-wrap:anywhere}
 .design-links summary{cursor:pointer;color:var(--cyan);font-weight:650;padding:8px 0}
 .design-links p{margin:0 0 10px}
@@ -91,7 +93,6 @@
 #market h2{font:13px/1.6 var(--pixel);color:var(--green)}
 .cash-shelf{margin:10px 0 20px}
 .cash-shelf button{font-size:14px;gap:10px}
-.cash-shelf .see-design{font-size:12px;color:var(--cyan);line-height:1.25}
 .cash-shelf .real-coin{width:68px}
 .cash-shelf .real-note{width:132px}
 .cash-shelf .vertical-note{height:80px}
@@ -102,7 +103,6 @@
 .inspect-cash .real-coin{width:min(64vw,193px)}
 .inspect-cash .real-note{width:auto;max-width:100%;max-height:40svh}
 .inspect-cash .vertical-note{height:min(300px,40svh)}
-.inspect-cash .cash-value b{font-size:32px}
 @media(max-width:480px){
   #market .top-bar{gap:5px}
   .shop-country{font-size:12px;gap:5px}
@@ -122,7 +122,6 @@
   .slot,.cash-shelf button{padding:6px 3px}
   .slot .real-coin,.cash-shelf .real-coin{width:50px}
   .slot .real-note{max-height:52px}
-  .slot .cash-value b,.cash-shelf .cash-value b{font-size:clamp(13px,3.8vw,17px)}
   .shop-info{flex-wrap:wrap}
   .shop-info span{flex-basis:100%}
   .shop-info{justify-content:center}

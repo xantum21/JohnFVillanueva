@@ -2,13 +2,15 @@
 // Indexed by destination ID, never currency. The classic US score stays separate.
 const regions={"N. America":[24,26],"S. America":[33,72],Europe:[50,13],Africa:[54,59],Asia:[76,32],Oceania:[82,84]};
 const stops=Object.values(destinations);
-const playable=stops.filter(d=>d.example);
+const playable=stops;
+// flags.webp keeps its original row order even when a country leaves the menu.
+const flagRows=51;
 const levelNames=["New","Explorer","Traveler","Master"];
 let passport, region="All", lastStop, canSave=true;
 
 function setupAtlas(){
   passport=store.get("passport.v1",{})||{};
-  lastStop=store.get("lastStop",null);
+  lastStop=destinations[store.get("lastStop",null)]?.id||null;
   $("#findTrip").addEventListener("input",()=>{region="All"; listTrips();});
   $("#findTrip").addEventListener("keydown",e=>{
     if(e.key==="Enter") $("#worldList [data-trip]")?.click();
@@ -27,7 +29,7 @@ function previewStop(e){
 }
 
 function flag(d){
-  return `<i class="flag" aria-hidden="true" style="background-position:0 ${d.flag*100/(stops.length-1)}%"></i>`;
+  return `<i class="flag" aria-hidden="true" style="background-position:0 ${d.flag*100/(flagRows-1)}%"></i>`;
 }
 function tripLabel(d){
   return `${flag(d)} <strong>${d.destination}</strong> <span>${d.currency}</span>`;
@@ -83,7 +85,7 @@ function openAtlas(reset=false){
 function searchStops(input,area){
   const clean=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/ł/g,"l");
   const q=clean(input.trim());
-  const aliases={GB:"UK Britain England Scotland",US:"USA America",TR:"Turkey",MO:"Macau",AE:"UAE Dubai",CZ:"Czech Republic",CN:"RMB",PH:"piso",RU:"roubles"};
+  const aliases={GB:"UK Britain England Scotland",US:"USA America",TR:"Turkey",CZ:"Czech Republic",PH:"piso",RU:"roubles"};
   const names=stops.filter(d=>area==="All"||area===d.region);
   const codes=names.filter(d=>d.currency===q.toUpperCase()||d.id===q.toUpperCase());
   if(codes.length) return codes;
@@ -99,7 +101,7 @@ function listTrips(){
   list.innerHTML=matches.map(d=>`
     <button class="stop-row" data-trip="${d.id}">
       ${flag(d)}<span>${d.destination}<small>${d.currency} · ${d.name}</small></span>
-      ${!d.example?'<small>Guide</small>':level(d)?stars(level(d)):'<b>›</b>'}
+      ${level(d)?stars(level(d)):'<b>›</b>'}
     </button>`).join("") || '<p>No matches. Try the country name or its three-letter code.</p><button class="back-btn" data-region="All">Clear search</button>';
   list.scrollTop=0;
 }
@@ -119,6 +121,7 @@ function nextGoal(d){
   return "For an Explorer stamp, score 8/10 in the quiz or 4/5 in the travel challenge.";
 }
 function openTrip(id){
+  if(!destinations[id]) return openAtlas(true);
   const d=destinations[id], c=currencies[d.currency], p=progress(d);
   setupStop(id);
   const list=vs=>vs.map(v=>money(c,v)).join(" · ");
@@ -129,9 +132,8 @@ function openTrip(id){
   $("#trip").innerHTML=passportNav()+`
     <div class="arrival">
       <div>${flag(d)}<h1 tabindex="-1">${d.destination}</h1><p>${d.currency} · ${d.name}</p></div>
-      ${d.example?stamp(d):""}
+      ${stamp(d)}
     </div>
-    ${d.example?`
       <p class="goal">${nextGoal(d)}</p>
       <button class="trip-action visit-market" data-shop="${id}">
         ${productIcon(markets[id][0])}<span>Market missions<small>Shop, give change or take a day trip</small></span>
@@ -140,16 +142,15 @@ function openTrip(id){
       ${action("quiz","Cash quiz","10 questions · untimed",p.quiz+"/10")}
       ${action("travel","Travel challenge",d.place+" · 5 tasks",p.travel+"/5")}
       ${action("arcade","Arcade run","Timed · 3 lives","Best "+p.arcade.toLocaleString())}
-      <p class="small-print">Best scores · ${p.rounds} completed rounds. ${storageNote()}</p>`:
-      '<p class="goal">Reference only · The rial transition needs verification before scoring.</p>'}
+      <p class="small-print">Best scores · ${p.rounds} completed rounds. ${storageNote()}</p>
     <div class="field-guide">
       <h2>Cash guide</h2><p>${d.local||c.recognition}</p>
-      ${d.example?`<button class="classic-link" data-gallery="${id}">Inspect coins &amp; notes →</button>`:""}
-      <details ${d.example?"":"open"}><summary>${d.example?"Values & travel tips":"Travel tips"}</summary>
+      <button class="classic-link" data-gallery="${id}">Inspect ${cashForms(c)} →</button>
+      <details><summary>Values &amp; travel tips</summary>
       ${c.coins.length?`<p><b>Coins</b> · ${list(c.coins)}</p>`:""}
       ${c.notes.length?`<p><b>Notes</b> · ${list(c.notes)}</p>`:""}
       <p>${c.tip}</p><p>${c.history}</p>
-      ${d.example?`<p class="small-print">${cashCaption(d)} Prices are for practice.</p>`:""}
+      <p class="small-print">${cashCaption(d)} Prices are for practice.</p>
       </details>
     </div>
     ${id==="US"?'<button data-classic class="classic-link">US Classic · Photo quizzes &amp; arcade →</button>':""}`;
