@@ -23,17 +23,19 @@ const {stops,playable,currencies}=vm.runInContext(`
   passport={};
   ({stops,playable,currencies})
 `,browser);
-assert.equal(stops.length,32);
-assert.equal(playable.length,32);
-assert.equal(Object.keys(currencies).length,22);
+assert.equal(stops.length,37);
+assert.equal(playable.length,37);
+assert.equal(Object.keys(currencies).length,27);
 assert.equal(new Set(stops.map(d=>d.flag)).size,stops.length);
-for(const [query,code] of Object.entries({yen:"JPY",PHP:"PHP",AUD:"AUD",euros:"EUR",rubles:"RUB",roubles:"RUB",rupees:"INR",dong:"VND",USD:"USD","Philippine pesos":"PHP"})){
+for(const [query,code] of Object.entries({yen:"JPY",Mexico:"MXN",China:"CNY",RMB:"CNY",baht:"THB",ringgit:"MYR",Taiwan:"TWD",PHP:"PHP",AUD:"AUD",euros:"EUR",rubles:"RUB",roubles:"RUB",rupees:"INR",dong:"VND",USD:"USD","Philippine pesos":"PHP"})){
   const matches=browser.searchStops(query,"All");
   assert.deepEqual(Array.from(matches,d=>d.id),Array.from(playable.filter(d=>d.currency===code),d=>d.id),query);
 }
 assert.equal(browser.searchStops("yen","Europe").length,0);
 assert.equal(browser.searchStops(" US ","All")[0].id,"US");
-assert.equal(browser.searchStops("MXN","All").length,0);
+assert.equal(browser.searchStops("MXN","All")[0].id,"MX");
+assert.equal(browser.searchStops("SGD","All").length,0);
+assert.equal(browser.pieceLabel(currencies.CNY,50).join(" "),"5 jiao");
 assert.throws(()=>browser.worldDeck(undefined,"quiz"),/Unavailable/);
 assert.match(browser.flag(stops.find(d=>d.id==="PH")),/100%/);
 
@@ -49,12 +51,20 @@ for(const image of [...COINS.map(c=>browser.coinImage(c)),...BILLS.flatMap(b=>[
 const catalog=vm.runInContext("cashPhotos",browser);
 const credits=fs.readFileSync(path.join(__dirname,"cash/credits.txt"),"utf8");
 const pictures=new Set();
+const galleries={MXN:"https://www.banxico.org.mx/multimedia/",CNY:"https://www.pbc.gov.cn/rmyh/",TWD:"https://museum.cbc.gov.tw/ExhibitsImg/"};
+const online=new Set();
 for(const [code,assets] of Object.entries(catalog)){
   const c=currencies[code];
   for(const [id,asset] of Object.entries(assets)){
     const v=Number(id.slice(1)),note=id.startsWith("n");
     assert((note?c.notes:c.coins).includes(v),code+id);
     assert.equal(browser.photoRecord(c,{v,note}),asset);
+    if(galleries[code]){
+      assert(asset.url.startsWith(galleries[code]));
+      assert(!asset.file && !asset.reverse && credits.includes(asset.url));
+      assert(!online.has(asset.url));
+      online.add(asset.url);
+    }else assert(asset.file && !asset.url);
     for(const file of [asset.file,asset.reverse].filter(Boolean)){
       assert(file.startsWith(code.toLowerCase()+"-"+id+".")||file.startsWith(code.toLowerCase()+"-"+id+"-reverse."));
       assert(!pictures.has(file),file);
@@ -80,7 +90,8 @@ for (const d of playable) {
     if(flip)assert.notEqual(photo,browser.cashPhoto(c,piece,true));
     for(const img of (flip?[photo,browser.cashPhoto(c,piece,true)]:[photo])){
       const src=img.match(/src="([^"]+)"/)[1];
-      assert(fs.statSync(path.join(__dirname,src)).size>0,src);
+      if(galleries[d.currency])assert.equal(src,browser.photoRecord(c,piece).url);
+      else assert(fs.statSync(path.join(__dirname,src)).size>0,src);
       files.add(src);
     }
   }
@@ -136,8 +147,9 @@ for (const d of playable) {
   assert.equal(browser.level(d),3);
 }
 assert.equal(browser.stamped().length,playable.length);
-assert.equal(pieces.size,229);
-assert.equal(files.size,241);
+assert.equal(pieces.size,279);
+assert.equal(files.size,303);
+assert.equal(online.size,34);
 
 // Tapping a piece must only change the quantity.
 const face={textContent:"₱5"}, remaining={};

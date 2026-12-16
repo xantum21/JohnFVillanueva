@@ -33,6 +33,11 @@ const markets = {
   BG:["bread","Banitsa","Yogurt drink","Sesame roll"],
   AU:["coffee","Flat white","Toastie","Lamington"],
   BR:["drink","Passion fruit juice","Açaí bowl","Coconut water"],
+  MX:["drink","Agua de jamaica","Mango juice","Lime agua fresca"],
+  CN:["bowl","Scallion noodles","Soup dumplings","Iced tea"],
+  TH:["fruit","Sliced mango","Pineapple cup","Dragon fruit"],
+  MY:["bowl","Char kway teow","Prawn noodles","Iced lime tea"],
+  TW:["drink","Bubble tea","Pepper bun","Sweet potato balls"],
   PH:["bread","Pandesal","Ensaymada","Cebu torta"]
 };
 

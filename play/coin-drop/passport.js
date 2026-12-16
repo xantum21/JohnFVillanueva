@@ -85,7 +85,7 @@ function openAtlas(reset=false){
 function searchStops(input,area){
   const clean=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/ł/g,"l");
   const q=clean(input.trim());
-  const aliases={GB:"UK Britain England Scotland",US:"USA America",TR:"Turkey",CZ:"Czech Republic",PH:"piso",RU:"roubles"};
+  const aliases={GB:"UK Britain England Scotland",US:"USA America",TR:"Turkey",CN:"RMB",CZ:"Czech Republic",PH:"piso",RU:"roubles"};
   const names=stops.filter(d=>area==="All"||area===d.region);
   const codes=names.filter(d=>d.currency===q.toUpperCase()||d.id===q.toUpperCase());
   if(codes.length) return codes;
@@ -135,6 +135,7 @@ function openTrip(id){
       ${stamp(d)}
     </div>
       <p class="goal">${nextGoal(d)}</p>
+      <p id="cashStatus" class="small-print" role="status" hidden></p>
       <button class="trip-action visit-market" data-shop="${id}">
         ${productIcon(markets[id][0])}<span>Market missions<small>Shop, give change or take a day trip</small></span>
         <strong>★ ${marketStars(d)}/45 ›</strong>
@@ -155,6 +156,7 @@ function openTrip(id){
     </div>
     ${id==="US"?'<button data-classic class="classic-link">US Classic · Photo quizzes &amp; arcade →</button>':""}`;
   navigate("trip");
+  prepareCash(d);
 }
 function openPassport(){
   const earned=stamped();
@@ -212,6 +214,7 @@ function handleTravelButton(t){
   }
   else if(t.hasAttribute("data-passport")) openPassport();
   else if(a.trip) openTrip(a.trip);
+  else if(a.reloadCash) prepareCash(destinations[a.reloadCash]);
   else if(a.play && destinations[a.stop]?.example){
     startGame(a.play==="arcade"?"arcade":"study",a.stop,null,a.play);
     return true;

@@ -11,6 +11,7 @@ function money(c,v){
 
 function pieceLabel(c,v){
   if(v>=c.scale) return [(v/c.scale).toLocaleString("en-US"), c.symbol];
+  if(c===currencies.CNY) return [v/10,"jiao"];
   const unit=c.units.split(" ")[1];
   return [v, v===1 && unit.endsWith("s") ? unit.slice(0,-1) : unit];
 }

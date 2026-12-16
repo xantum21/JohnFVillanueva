@@ -34,7 +34,7 @@ for(const difficulty of [0,1,2]){
   assert.equal(run.receipts[0].star,difficulty===0);
 }
 assert.throws(()=>newMarket(destinations.IR,"pay",0));
-assert.equal(Object.keys(markets).length,32);
+assert.equal(Object.keys(markets).length,37);
 let checks=0;
 for(const d of Object.values(destinations).filter(d=>d.example)){
   const c=currencies[d.currency];
@@ -85,4 +85,4 @@ for(const d of Object.values(destinations).filter(d=>d.example)){
     }
   }
 }
-console.log(checks,"orders passed for all 32 destinations, 3 missions and 3 difficulties.");
+console.log(checks,"orders passed for all 37 destinations, 3 missions and 3 difficulties.");

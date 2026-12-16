@@ -2,6 +2,66 @@
 // c and n indicate coin or note, followed by the integer amount in local minor units.
 // A paired file displays one face at a time. See cash/credits.txt for sources.
 const cashPhotos={
+  MXN: {
+    c5: {"url":"https://www.banxico.org.mx/multimedia/C_mon_005_resumen.png","license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    c10: {"url":"https://www.banxico.org.mx/multimedia/mon10ctvosD_revPeq.png","license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    c20: {"url":"https://www.banxico.org.mx/multimedia/D_mon_020_resumen.png","license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    c50: {"url":"https://www.banxico.org.mx/multimedia/D_mon_050_resumen.png","license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    c100: {"url":"https://www.banxico.org.mx/multimedia/C_mon_1_resumen.png","license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    c200: {"url":"https://www.banxico.org.mx/multimedia/C_mon_2_resumen.png","license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    c500: {"url":"https://www.banxico.org.mx/multimedia/C_mon_5.png","license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    c1000: {"url":"https://www.banxico.org.mx/multimedia/C_mon_010.png","license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    c2000: {"url":"https://www.banxico.org.mx/multimedia/mon20C1_FIFA-CDMX_revPeq.PNG","license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    n2000: {"url":"https://www.banxico.org.mx/multimedia/20G_anv.png","license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    n5000: {"url":"https://www.banxico.org.mx/multimedia/50G_anv.png","vertical":true,"license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    n10000: {"url":"https://www.banxico.org.mx/multimedia/100G_anv_ngo.png","vertical":true,"license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    n20000: {"url":"https://www.banxico.org.mx/multimedia/200G_anv_web.png","license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    n50000: {"url":"https://www.banxico.org.mx/multimedia/bill500G_Anv.png","license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"},
+    n100000: {"url":"https://www.banxico.org.mx/multimedia/1000G_anv_ngo.png","license":"Online gallery","author":"Banco de México","source":"https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html"}
+  },
+  CNY: {
+    c10: {"url":"https://www.pbc.gov.cn/rmyh/2019rmb/img/money_1jiao.webp","license":"Online gallery","author":"People’s Bank of China","source":"https://www.pbc.gov.cn/rmyh/2019rmb/index.html"},
+    c50: {"url":"https://www.pbc.gov.cn/rmyh/2019rmb/img/money_5jiao.webp","license":"Online gallery","author":"People’s Bank of China","source":"https://www.pbc.gov.cn/rmyh/2019rmb/index.html"},
+    c100: {"url":"https://www.pbc.gov.cn/rmyh/2019rmb/img/money_1yuan.webp","license":"Online gallery","author":"People’s Bank of China","source":"https://www.pbc.gov.cn/rmyh/2019rmb/index.html"},
+    n100: {"url":"https://www.pbc.gov.cn/rmyh/2019rmb/img/money-1.webp","license":"Online gallery","author":"People’s Bank of China","source":"https://www.pbc.gov.cn/rmyh/2019rmb/index.html"},
+    n500: {"url":"https://www.pbc.gov.cn/rmyh/2020rmb/img/note/money-50.webp","license":"Online gallery","author":"People’s Bank of China","source":"https://www.pbc.gov.cn/rmyh/2020rmb/index.html"},
+    n1000: {"url":"https://www.pbc.gov.cn/rmyh/2019rmb/img/money-10.webp","license":"Online gallery","author":"People’s Bank of China","source":"https://www.pbc.gov.cn/rmyh/2019rmb/index.html"},
+    n2000: {"url":"https://www.pbc.gov.cn/rmyh/2019rmb/img/money-20.webp","license":"Online gallery","author":"People’s Bank of China","source":"https://www.pbc.gov.cn/rmyh/2019rmb/index.html"},
+    n5000: {"url":"https://www.pbc.gov.cn/rmyh/2019rmb/img/money-50.webp","license":"Online gallery","author":"People’s Bank of China","source":"https://www.pbc.gov.cn/rmyh/2019rmb/index.html"},
+    n10000: {"url":"https://www.pbc.gov.cn/rmyh/xbrmb/imgs/front-s.jpg","license":"Online gallery","author":"People’s Bank of China","source":"https://www.pbc.gov.cn/rmyh/xbrmb/index_english.html"}
+  },
+  THB: {
+    c25: {"file":"thb-c25.png","reverse":"thb-c25-reverse.png","author":"Royal Thai Mint","source":"https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302","license":"Circulation coin gallery"},
+    c50: {"file":"thb-c50.png","reverse":"thb-c50-reverse.png","author":"Royal Thai Mint","source":"https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302","license":"Circulation coin gallery"},
+    c100: {"file":"thb-c100.png","reverse":"thb-c100-reverse.png","author":"Royal Thai Mint","source":"https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302","license":"Circulation coin gallery"},
+    c200: {"file":"thb-c200.png","reverse":"thb-c200-reverse.png","author":"Royal Thai Mint","source":"https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302","license":"Circulation coin gallery"},
+    c500: {"file":"thb-c500.png","reverse":"thb-c500-reverse.png","author":"Royal Thai Mint","source":"https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302","license":"Circulation coin gallery"},
+    c1000: {"file":"thb-c1000.png","reverse":"thb-c1000-reverse.png","author":"Royal Thai Mint","source":"https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302","license":"Circulation coin gallery"}
+  },
+  MYR: {
+    c5: {"file":"myr-c5.webp","license":"Currency image guidelines","terms":"https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf","pair":"left","author":"Bank Negara Malaysia","source":"https://www.bnm.gov.my/en/our-roles/currency/current-coin-series-2012-present/5-sen/"},
+    c10: {"file":"myr-c10.webp","license":"Currency image guidelines","terms":"https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf","pair":"left","author":"Bank Negara Malaysia","source":"https://www.bnm.gov.my/en/our-roles/currency/current-coin-series-2012-present/10-sen/"},
+    c20: {"file":"myr-c20.webp","license":"Currency image guidelines","terms":"https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf","pair":"left","author":"Bank Negara Malaysia","source":"https://www.bnm.gov.my/en/our-roles/currency/current-coin-series-2012-present/20-sen/"},
+    c50: {"file":"myr-c50.webp","license":"Currency image guidelines","terms":"https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf","pair":"left","author":"Bank Negara Malaysia","source":"https://www.bnm.gov.my/en/our-roles/currency/current-coin-series-2012-present/50-sen/"},
+    n100: {"file":"myr-n100.webp","license":"Currency image guidelines","terms":"https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf","reverse":"myr-n100-reverse.webp","author":"Bank Negara Malaysia","source":"https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm1/"},
+    n500: {"file":"myr-n500.webp","license":"Currency image guidelines","terms":"https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf","reverse":"myr-n500-reverse.webp","author":"Bank Negara Malaysia","source":"https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm5/"},
+    n1000: {"file":"myr-n1000.webp","license":"Currency image guidelines","terms":"https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf","reverse":"myr-n1000-reverse.webp","author":"Bank Negara Malaysia","source":"https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm10/"},
+    n2000: {"file":"myr-n2000.webp","license":"Currency image guidelines","terms":"https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf","reverse":"myr-n2000-reverse.webp","author":"Bank Negara Malaysia","source":"https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm20/"},
+    n5000: {"file":"myr-n5000.webp","license":"Currency image guidelines","terms":"https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf","reverse":"myr-n5000-reverse.webp","author":"Bank Negara Malaysia","source":"https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm50/"},
+    n10000: {"file":"myr-n10000.webp","license":"Currency image guidelines","terms":"https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf","reverse":"myr-n10000-reverse.webp","author":"Bank Negara Malaysia","source":"https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm100/"}
+  },
+  TWD: {
+    c1: {"url":"https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/521030039_2.png","license":"Online gallery","author":"Central Bank of the Republic of China (Taiwan)","source":"https://museum.cbc.gov.tw/web/en-us/circulation/currency"},
+    c5: {"url":"https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/521030040_2.png","license":"Online gallery","author":"Central Bank of the Republic of China (Taiwan)","source":"https://museum.cbc.gov.tw/web/en-us/circulation/currency"},
+    c10: {"url":"https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/521030041_2.png","license":"Online gallery","author":"Central Bank of the Republic of China (Taiwan)","source":"https://museum.cbc.gov.tw/web/en-us/circulation/currency"},
+    c20: {"url":"https://museum.cbc.gov.tw/ExhibitsImg/Search/521030090_2.png","license":"Online gallery","author":"Central Bank of the Republic of China (Taiwan)","source":"https://museum.cbc.gov.tw/web/en-us/circulation/currency/62"},
+    c50: {"url":"https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/521030091_2.png","license":"Online gallery","author":"Central Bank of the Republic of China (Taiwan)","source":"https://museum.cbc.gov.tw/web/en-us/circulation/currency"},
+    n100: {"url":"https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/511010084_1.png","license":"Online gallery","author":"Central Bank of the Republic of China (Taiwan)","source":"https://museum.cbc.gov.tw/web/en-us/circulation/banknote"},
+    n200: {"url":"https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/511010085_1.png","license":"Online gallery","author":"Central Bank of the Republic of China (Taiwan)","source":"https://museum.cbc.gov.tw/web/en-us/circulation/banknote"},
+    n500: {"url":"https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/511010087_1.png","license":"Online gallery","author":"Central Bank of the Republic of China (Taiwan)","source":"https://museum.cbc.gov.tw/web/en-us/circulation/banknote"},
+    n1000: {"url":"https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/511010088_1.png","license":"Online gallery","author":"Central Bank of the Republic of China (Taiwan)","source":"https://museum.cbc.gov.tw/web/en-us/circulation/banknote"},
+    n2000: {"url":"https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/511010086_1.png","license":"Online gallery","author":"Central Bank of the Republic of China (Taiwan)","source":"https://museum.cbc.gov.tw/web/en-us/circulation/banknote"}
+  },
   ALL: {
     c1: {"file":"all-c1.jpg","author":"Numista","source":"https://commons.wikimedia.org/wiki/File:G823.jpg","license":"Public domain"},
     c5: {"file":"all-c5.jpg","author":"Numista","source":"https://commons.wikimedia.org/wiki/File:G900.jpg","license":"Public domain"},

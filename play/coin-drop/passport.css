@@ -59,6 +59,8 @@
 .trip-action{margin:10px 0;box-shadow:0 4px 0 #08041b}
 .trip-action span{font-size:18px}
 .trip-action strong{font-size:15px;white-space:nowrap}
+.trip-action:disabled,#trip [data-gallery]:disabled{opacity:.6;cursor:wait}
+#cashStatus button{margin:5px}
 .trip-action:hover,.resume-trip:hover{border-color:var(--cyan)}
 .field-guide{font-size:15px;color:#d9d5f6}
 .field-guide h2,.field-guide b,.trip-summary strong{color:var(--yellow)}
