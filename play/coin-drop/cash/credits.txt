@@ -1010,3 +1010,333 @@ State Bank of Vietnam · Educational use
 https://sbv.gov.vn/vi/dong-tien-viet-nam
 https://en.vdb.gov.vn/news12306/conditions-and-standards-for-copying-and-photographing-vietnams-currency
 https://sbv.gov.vn/documents/d/sbv_portal/586367-16
+
+Coin Drop | Five restored destinations
+The links for MXN, CNY and TWD display the issuing banks’ own online galleries.
+The bank images are hosted by their issuers. All rights remain with their respective owners.
+
+mxn-c5
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/C_mon_005_resumen.png
+
+mxn-c10
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/mon10ctvosD_revPeq.png
+
+mxn-c20
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/D_mon_020_resumen.png
+
+mxn-c50
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/D_mon_050_resumen.png
+
+mxn-c100
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/C_mon_1_resumen.png
+
+mxn-c200
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/C_mon_2_resumen.png
+
+mxn-c500
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/C_mon_5.png
+
+mxn-c1000
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/C_mon_010.png
+
+mxn-c2000
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/mon20C1_FIFA-CDMX_revPeq.PNG
+
+mxn-n2000
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/20G_anv.png
+
+mxn-n5000
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/50G_anv.png
+
+mxn-n10000
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/100G_anv_ngo.png
+
+mxn-n20000
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/200G_anv_web.png
+
+mxn-n50000
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/bill500G_Anv.png
+
+mxn-n100000
+Banco de México
+https://www.banxico.org.mx/banknotes-and-coins/currently-banknotes-and-coins.html
+https://www.banxico.org.mx/multimedia/1000G_anv_ngo.png
+
+cny-c10
+People’s Bank of China
+https://www.pbc.gov.cn/rmyh/2019rmb/index.html
+https://www.pbc.gov.cn/rmyh/2019rmb/img/money_1jiao.webp
+
+cny-c50
+People’s Bank of China
+https://www.pbc.gov.cn/rmyh/2019rmb/index.html
+https://www.pbc.gov.cn/rmyh/2019rmb/img/money_5jiao.webp
+
+cny-c100
+People’s Bank of China
+https://www.pbc.gov.cn/rmyh/2019rmb/index.html
+https://www.pbc.gov.cn/rmyh/2019rmb/img/money_1yuan.webp
+
+cny-n100
+People’s Bank of China
+https://www.pbc.gov.cn/rmyh/2019rmb/index.html
+https://www.pbc.gov.cn/rmyh/2019rmb/img/money-1.webp
+
+cny-n500
+People’s Bank of China
+https://www.pbc.gov.cn/rmyh/2020rmb/index.html
+https://www.pbc.gov.cn/rmyh/2020rmb/img/note/money-50.webp
+
+cny-n1000
+People’s Bank of China
+https://www.pbc.gov.cn/rmyh/2019rmb/index.html
+https://www.pbc.gov.cn/rmyh/2019rmb/img/money-10.webp
+
+cny-n2000
+People’s Bank of China
+https://www.pbc.gov.cn/rmyh/2019rmb/index.html
+https://www.pbc.gov.cn/rmyh/2019rmb/img/money-20.webp
+
+cny-n5000
+People’s Bank of China
+https://www.pbc.gov.cn/rmyh/2019rmb/index.html
+https://www.pbc.gov.cn/rmyh/2019rmb/img/money-50.webp
+
+cny-n10000
+People’s Bank of China
+https://www.pbc.gov.cn/rmyh/xbrmb/index_english.html
+https://www.pbc.gov.cn/rmyh/xbrmb/imgs/front-s.jpg
+
+thb-c25.png
+Royal Thai Mint · Circulation coins
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/images/temen2560/thailand/thai-25s-1.png
+
+thb-c25-reverse.png
+Royal Thai Mint · Circulation coins
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/images/temen2560/thailand/thai-25s-0.png
+
+thb-c50.png
+Royal Thai Mint · Circulation coins
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/images/temen2560/thailand/thai-50s-1.png
+
+thb-c50-reverse.png
+Royal Thai Mint · Circulation coins
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/images/temen2560/thailand/thai-50s-0.png
+
+thb-c100.png
+Royal Thai Mint · Circulation coins
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/images/temen2560/thailand/thai-1b-1.png
+
+thb-c100-reverse.png
+Royal Thai Mint · Circulation coins
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/images/temen2560/thailand/thai-1b-0.png
+
+thb-c200.png
+Royal Thai Mint · Circulation coins
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/images/temen2560/thailand/thai-2b-1.png
+
+thb-c200-reverse.png
+Royal Thai Mint · Circulation coins
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/images/temen2560/thailand/thai-2b-0.png
+
+thb-c500.png
+Royal Thai Mint · Circulation coins
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/images/temen2560/thailand/thai-5b-1.png
+
+thb-c500-reverse.png
+Royal Thai Mint · Circulation coins
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/images/temen2560/thailand/thai-5b-0.png
+
+thb-c1000.png
+Royal Thai Mint · Circulation coins
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/images/temen2560/thailand/thai-10b-1.png
+
+thb-c1000-reverse.png
+Royal Thai Mint · Circulation coins
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/mobile_detail.php?cid=21&nid=302
+https://www.royalthaimint.net/ewtadmin/ewt/mint_en/images/temen2560/thailand/thai-10b-0.png
+
+myr-c5.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-coin-series-2012-present/5-sen/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/zi3jzv4u/5sen_face_v4.gif?format=webp&quality=80&v=1dd4950968e4360&width=828
+
+myr-c10.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-coin-series-2012-present/10-sen/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/nbqh2x0j/10sen_face_v4.gif?format=webp&quality=80&v=1dd4950984234f0&width=828
+
+myr-c20.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-coin-series-2012-present/20-sen/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/ldphd2nh/20sen_face_v4.gif?format=webp&quality=80&v=1dd495096279250&width=828
+
+myr-c50.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-coin-series-2012-present/50-sen/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/f0sjduk1/50sen_face_v4.gif?format=webp&quality=80&v=1dd4950969aed90&width=828
+
+myr-n100.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm1/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/vskkuvff/rm1-f.png?format=webp&quality=80&v=1dd49506b982f90&width=828
+
+myr-n100-reverse.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm1/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/mwsntni5/rm1-b.png?format=webp&quality=80&v=1dd49506825c520&width=828
+
+myr-n500.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm5/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/kj0gncu1/rm5-f.png?format=webp&quality=80&v=1dd4950691d6b90&width=828
+
+myr-n500-reverse.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm5/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/e1lgmlp3/rm5-b.png?format=webp&quality=80&v=1dd49506a849cb0&width=828
+
+myr-n1000.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm10/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/napffavb/rm10-f.png?format=webp&quality=80&v=1dd495068e06290&width=828
+
+myr-n1000-reverse.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm10/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/q5ubtxwk/rm10-b.png?format=webp&quality=80&v=1dd495069e4da40&width=828
+
+myr-n2000.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm20/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/cf2fllju/rm20-f.png?format=webp&quality=80&v=1dd495068865bb0&width=828
+
+myr-n2000-reverse.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm20/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/ijsl4akc/rm20-b.png?format=webp&quality=80&v=1dd49506b14f5d0&width=828
+
+myr-n5000.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm50/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/fygd2q31/rm50-f.png?format=webp&quality=80&v=1dd49506bb2bc70&width=828
+
+myr-n5000-reverse.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm50/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/hx1d2t41/rm50-b.png?format=webp&quality=80&v=1dd49506bbbe430&width=828
+
+myr-n10000.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm100/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/chhps1w3/rm100-f.png?format=webp&quality=80&v=1dd49506b7194c0&width=828
+
+myr-n10000-reverse.webp
+Bank Negara Malaysia
+https://www.bnm.gov.my/en/our-roles/currency/current-banknote-series-2012-present/rm100/
+https://www.bnm.gov.my/media/y3xler52/en_reproduction_guide.pdf
+https://www.bnm.gov.my/media/5mvhfaqq/rm100-b.png?format=webp&quality=80&v=1dd495068e48140&width=828
+
+twd-c1
+Central Bank of the Republic of China (Taiwan)
+https://museum.cbc.gov.tw/web/en-us/circulation/currency
+https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/521030039_2.png
+
+twd-c5
+Central Bank of the Republic of China (Taiwan)
+https://museum.cbc.gov.tw/web/en-us/circulation/currency
+https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/521030040_2.png
+
+twd-c10
+Central Bank of the Republic of China (Taiwan)
+https://museum.cbc.gov.tw/web/en-us/circulation/currency
+https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/521030041_2.png
+
+twd-c20
+Central Bank of the Republic of China (Taiwan)
+https://museum.cbc.gov.tw/web/en-us/circulation/currency/62
+https://museum.cbc.gov.tw/ExhibitsImg/Search/521030090_2.png
+
+twd-c50
+Central Bank of the Republic of China (Taiwan)
+https://museum.cbc.gov.tw/web/en-us/circulation/currency
+https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/521030091_2.png
+
+twd-n100
+Central Bank of the Republic of China (Taiwan)
+https://museum.cbc.gov.tw/web/en-us/circulation/banknote
+https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/511010084_1.png
+
+twd-n200
+Central Bank of the Republic of China (Taiwan)
+https://museum.cbc.gov.tw/web/en-us/circulation/banknote
+https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/511010085_1.png
+
+twd-n500
+Central Bank of the Republic of China (Taiwan)
+https://museum.cbc.gov.tw/web/en-us/circulation/banknote
+https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/511010087_1.png
+
+twd-n1000
+Central Bank of the Republic of China (Taiwan)
+https://museum.cbc.gov.tw/web/en-us/circulation/banknote
+https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/511010088_1.png
+
+twd-n2000
+Central Bank of the Republic of China (Taiwan)
+https://museum.cbc.gov.tw/web/en-us/circulation/banknote
+https://museum.cbc.gov.tw/ExhibitsImg/Thumbnail/511010086_1.png
