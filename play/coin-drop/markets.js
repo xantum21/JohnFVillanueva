@@ -7,49 +7,31 @@ const markets = {
   US:["coffee","Drip coffee","Blueberry muffin","Maple latte"],
   TR:["ticket","Ferry ticket","Simit","Return fare"],
   IT:["book","Morning paper","Street map","Postcard set"],
-  MX:["drink","Agua de jamaica","Mango juice","Lime agua fresca"],
   GB:["coffee","Tea and scone","Flat white","Lemon cake"],
   DE:["bread","Salted pretzel","Cheese pretzel","Bread roll"],
   JP:["rice","Salmon onigiri","Green tea","Melon pan"],
-  CN:["bowl","Scallion noodles","Soup dumplings","Iced tea"],
   GR:["bread","Spinach pie","Sesame ring","Honey pastry"],
-  TH:["fruit","Sliced mango","Pineapple cup","Dragon fruit"],
   AT:["coffee","Viennese coffee","Apple strudel","Chocolate cake"],
-  AE:["fruit","Dates","Pistachios","Fresh mint"],
-  SA:["bread","Sesame bread","Date cookies","Cheese pastry"],
   PT:["bread","Custard tart","Almond cake","Coffee"],
-  MY:["bowl","Char kway teow","Prawn noodles","Iced lime tea"],
-  HK:["drink","Milk tea","Egg waffle","Pineapple bun"],
   NL:["flower","Tulip bunch","Daffodils","Flower bulbs"],
   IN:["gift","Block-print scarf","Painted bowl","Bangle set"],
   CA:["bread","Grilled cheese","Soup","Butter tart"],
-  PL:["coffee","Coffee","Cheesecake","Poppy seed roll"],
-  DK:["bread","Cinnamon swirl","Rye loaf","Cardamom bun"],
   VN:["bowl","Phở","Bánh mì","Iced coffee"],
-  MA:["drink","Orange juice","Mint lemonade","Date smoothie"],
   HR:["ice","Lemon sorbet","Pistachio scoop","Berry cone"],
   KR:["bowl","Tteokbokki","Gimbap","Fish cake soup"],
   RU:["bread","Echpochmak","Chak-chak","Tea"],
-  MO:["bread","Egg tart","Almond cookies","Pork chop bun"],
   EG:["fruit","Guavas","Mangoes","Pomegranates"],
   CZ:["book","Pocket guide","Notebook","Art postcard"],
   ID:["bowl","Nasi goreng","Satay","Coconut water"],
   HU:["bread","Lángos","Chimney cake","Poppy seed pastry"],
-  SG:["bowl","Chicken rice","Laksa","Kaya toast"],
   CH:["bread","Swiss roll","Bürli bread","Chocolate pastry"],
   AL:["coffee","Espresso","Trileçe","Mountain tea"],
   KZ:["bread","Baursak","Flatbread","Apple pie"],
-  TN:["coffee","Mint tea","Makroudh","Coffee"],
   UZ:["bread","Samarkand bread","Samsa","Dried apricots"],
   BE:["bread","Sugar waffle","Chocolate waffle","Berry waffle"],
   KG:["drink","Cold ayran","Boorsok","Fruit juice"],
-  ZA:["bread","Gatsby sandwich","Samosa","Rooibos tea"],
-  SE:["coffee","Coffee","Cinnamon bun","Oat biscuit"],
   BG:["bread","Banitsa","Yogurt drink","Sesame roll"],
-  DO:["fruit","Plantains","Papaya","Pineapple"],
   AU:["coffee","Flat white","Toastie","Lamington"],
-  TW:["drink","Bubble tea","Pepper bun","Sweet potato balls"],
-  CO:["coffee","Tinto","Arepa","Cheese bread"],
   BR:["drink","Passion fruit juice","Açaí bowl","Coconut water"],
   PH:["bread","Pandesal","Ensaymada","Cebu torta"]
 };
@@ -99,10 +81,10 @@ function marketStock(d,mode){
   const distinct=items.filter((p,i)=>items.findIndex(o=>o.v===p.v)===i).sort((a,b)=>a.v-b.v);
   const pos=distinct.findIndex(p=>p.v===ceiling);
   const end=Math.min(distinct.length,Math.max(6,pos+1+rand(mode==="till"?[-1,0]:[0,1])));
-  const stock=distinct.slice(end-6,end).map(p=>({...p,qty:mode==="day"?5:rand([2,3,4])}));
+  const stock=distinct.slice(Math.max(0,end-6),end).map(p=>({...p,qty:mode==="day"?5:rand([2,3,4])}));
   if(mode==="till"){
     // Prefer small change but always allow an exact payout in the drawer.
-    const top=c.notes[c.notes.length-1];
+    const top=tenderValues(c).at(-1);
     return stock.filter(p=>p.v<top);
   }
   return stock;
@@ -127,7 +109,7 @@ function marketOrder(run){
   // Leave enough value for one piece at every later stop, even if
   // the player pays with a different combination than the one drawn.
   const available=day ? pieces.slice(0,pieces.length-(4-step)) : pieces;
-  const maxNote=c.notes[c.notes.length-1];
+  const tenders=tenderValues(c), maximum=tenders.at(-1);
   const count=2+difficulty+(step===4?1:0);
   // Prefer prices in the same range as the destination's sample purchase.
   // Keep a solvable fallback for a nearly empty day-trip wallet.
@@ -136,11 +118,11 @@ function marketOrder(run){
   for(let attempt=0;attempt<24;attempt++){
     let sum=0;
     for(const i of sample(available,count)){
-      if(!cashier || sum+stock[i].v<maxNote) sum+=stock[i].v;
+      if(!cashier || sum+stock[i].v<maximum) sum+=stock[i].v;
     }
     if(!sum) continue;
     const path=shopSolution(stock,sum,count);
-    const tender=cashier ? c.notes.find(v=>v-sum>=low) || c.notes.find(v=>v>sum) : null;
+    const tender=cashier ? tenders.find(v=>v-sum>=low) || tenders.find(v=>v>sum) : null;
     const cost=cashier ? tender-sum : sum;
     const distance=Math.max(1,low/cost,cost/high);
     const score=path.length-3*Math.log2(distance);

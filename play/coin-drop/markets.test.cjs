@@ -3,7 +3,7 @@ const fs=require("node:fs"), path=require("node:path"), vm=require("node:vm");
 const assert=require("node:assert/strict");
 const noop=()=>{};
 const ctx=vm.createContext({document:{addEventListener:noop},window:{addEventListener:noop},Audio:class {}});
-for(const file of ["destinations","world","markets","game"]){
+for(const file of ["destinations","photos","cash","world","markets","game"]){
   vm.runInContext(fs.readFileSync(path.join(__dirname,file+".js"),"utf8"),ctx);
 }
 const {destinations,currencies,shopModes,markets}=vm.runInContext(`
@@ -34,7 +34,7 @@ for(const difficulty of [0,1,2]){
   assert.equal(run.receipts[0].star,difficulty===0);
 }
 assert.throws(()=>newMarket(destinations.IR,"pay",0));
-assert.equal(Object.keys(markets).length,50);
+assert.equal(Object.keys(markets).length,32);
 let checks=0;
 for(const d of Object.values(destinations).filter(d=>d.example)){
   const c=currencies[d.currency];
@@ -45,13 +45,18 @@ for(const d of Object.values(destinations).filter(d=>d.example)){
       marketOrder(run);
       const {stock,order:o}=run;
       if(mode==="day" && balance!==null)assert.equal(walletTotal(stock),balance);
+      assert(stock.length>=3 && stock.length<=6);
       for(const p of stock){
+        assert.match(ctx.cashPhoto(c,p),/<img /);
         assert((p.note?c.notes:c.coins).includes(p.v));
         assert(p.qty>=0);
       }
       assert(o.price>0 && o.target>0);
       assert.equal(o.lines.reduce((s,l)=>s+l[1],0),o.price);
-      if(mode==="till")assert(c.notes.includes(o.paid));
+      if(mode==="till"){
+        assert((c.notes.length?c.notes:c.coins).includes(o.paid));
+        assert.match(ctx.cashPhoto(c,{v:o.paid,note:c.notes.length>0}),/<img /);
+      }
       assert.equal(o.target,mode==="till"?o.paid-o.price:o.price);
       const before=walletTotal(stock);
       assert.equal(checkOrder(run),"short");
@@ -80,4 +85,4 @@ for(const d of Object.values(destinations).filter(d=>d.example)){
     }
   }
 }
-console.log(checks,"orders passed for all 50 destinations, 3 missions and 3 difficulties.");
+console.log(checks,"orders passed for all 32 destinations, 3 missions and 3 difficulties.");

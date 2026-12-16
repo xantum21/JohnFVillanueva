@@ -11,19 +11,13 @@ function money(c,v){
 
 function pieceLabel(c,v){
   if(v>=c.scale) return [(v/c.scale).toLocaleString("en-US"), c.symbol];
-  if(c===currencies.CNY) return [v/10,"jiao"];
-  if(c===currencies.GBP) return [v,"p"];
-  if(c===currencies.PLN) return [v,v===1?"grosz":v===2?"grosze":"groszy"];
   const unit=c.units.split(" ")[1];
   return [v, v===1 && unit.endsWith("s") ? unit.slice(0,-1) : unit];
 }
 
-function worldPiece(c,{v,note}){
-  const photo=cashPhoto(c,{v,note});
-  if(photo) return photo;
-  const [digits,unit]=pieceLabel(c,v);
-  const type=note?"note":"coin";
-  return `<span class="cash-value"><b>${digits}</b><span>${unit}</span><small>${type}</small></span>`;
+// Use a coin for fares and payments when only coins are available.
+function tenderValues(c){
+  return c.notes.length ? c.notes : c.coins;
 }
 
 function unitHint(d,c){
@@ -34,11 +28,12 @@ function valueQuestion(d,kind,force){
   const c=currencies[d.currency], fmt=v=>money(c,v);
   const values=[...new Set([...c.coins,...c.notes])];
   const unit=unitHint(d,c);
+  const tender=tenderValues(c), tenderNote=c.notes.length>0;
   const piece=(note=false)=> {
-    note=note||!c.coins.length;
+    note=tenderNote && (note||!c.coins.length);
     return {note,v:rand(note?c.notes:c.coins)};
   };
-  const visual=parts=>`<div class="cash-row">${parts.map(p=>worldPiece(c,p)).join("")}</div>`;
+  const visual=parts=>`<div class="cash-row">${parts.map(p=>cashPhoto(c,p)).join("")}</div>`;
   const question=(prompt,parts,result,wrong,why,hint)=>{
     const key=[d.id,kind,...parts.map(p=>p.v),result].join("-");
     return choiceQ(key,prompt,visual(parts),fmt(result),sample(wrong,3).map(fmt),why,hint);
@@ -51,20 +46,24 @@ function valueQuestion(d,kind,force){
       `${cashReading(c,p)}. ${unit}`, unit);
   }
   if(kind==="fare"){
-    const notes=sample(c.notes,4).sort((a,b)=>a-b);
-    const index=rand([0,1,2,3]), answer=notes[index], lower=notes[index-1]||0;
+    const offers=sample(tender,4).sort((a,b)=>a-b);
+    const index=rand([0,1,2,3]), answer=offers[index], lower=offers[index-1]||0;
     const step=Math.min(...values);
     const price=answer-Math.floor((answer-lower)/(2*step))*step;
-    return choiceQ(d.id+"-fare-"+price,"Which of these notes is the smallest that covers your fare?",
+    const form=tenderNote?"note":"coin";
+    const q=choiceQ(d.id+"-fare-"+price,`Which of these ${form}s is the smallest that covers your fare?`,
       `<div class="receipt">${d.destination} · Transit<br>Ticket · ${fmt(price)}</div>`,
-      fmt(answer),notes.filter(v=>v!==answer).map(fmt),
+      fmt(answer),offers.filter(v=>v!==answer).map(fmt),
       `${fmt(answer)} covers the ticket. You get ${fmt(answer-price)} back.`,
-      "Start with the smallest note and move up until you can pay the full fare.");
+      `Start with the smallest ${form} and move up until you can pay the full fare.`);
+    const photos=new Map(offers.map(v=>[fmt(v),cashPhoto(c,{v,note:tenderNote})]));
+    q.optionPhotos=q.options.map(label=>photos.get(label));
+    return q;
   }
   if(kind==="change"||kind==="local"){
     // Build backwards from actual pieces, so exact change always exists.
     const step=Math.min(...values);
-    const paid=kind==="local"?d.example[0]:rand(c.notes.filter(v=>v>=5*step));
+    const paid=kind==="local"?d.example[0]:rand(tender.filter(v=>v>=5*step));
     const smaller=values.filter(v=>v<paid/2);
     const change=kind==="local"?paid-d.example[1]:rand(smaller)+rand(smaller);
     const price=paid-change;
@@ -72,8 +71,8 @@ function valueQuestion(d,kind,force){
     const gap=Math.max(step, Math.floor(Math.min(price,change)/(3*step))*step);
     const options=[-4,-3,-2,-1,1,2,3,4].map(k=>change+k*gap).filter(v=>v>0&&v<paid);
     return question(`${d.place} · Price ${fmt(price)}. How much change do you get?`,
-      [{note:true,v:paid}],change,options,`${fmt(paid)} − ${fmt(price)} = ${fmt(change)}.`,
-      "Count up from the price to the note you handed over.");
+      [{note:tenderNote,v:paid}],change,options,`${fmt(paid)} − ${fmt(price)} = ${fmt(change)}.`,
+      "Count up from the price to the amount paid.");
   }
   const parts=[piece(kind!=="coins"),piece()];
   if(kind==="count"||kind==="budget") parts.push(piece(true));
@@ -91,15 +90,15 @@ function valueQuestion(d,kind,force){
 }
 
 function worldDeck(d,activity){
+  if(!d?.example) throw new Error("Unavailable destination");
   const c=currencies[d.currency];
-  if(!d.example) throw new Error("Reference-only destination");
   if(activity==="travel") return ["budget","fare","extra","change","local"].map(k=>valueQuestion(d,k));
   const coins=shuffle(c.coins), notes=shuffle(c.notes);
   const minor=coins.findIndex(v=>v<c.scale);
   if(minor>=0) coins.push(coins.splice(minor,1)[0]);
   const deck=[];
   for(let i=0;i<4;i++){
-    const note=!coins.length || i%2===1;
+    const note=!coins.length || (notes.length>0 && i%2===1);
     deck.push(valueQuestion(d,"read",{note,v:(note?notes:coins).pop()}));
   }
   return deck.concat(["coins","pair","count","extra","change","change"].map(k=>valueQuestion(d,k)));
