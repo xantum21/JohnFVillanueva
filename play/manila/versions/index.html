@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose your version · The Siege of Manila 1574</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#fff1cf;--gold:#ffca78;--mint:#92dbd1;--muted:#a4b9c1}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 30% 15%,#173c47 0,transparent 53%),linear-gradient(120deg,#081926,#0d1a2a 64%,#17192a);color:var(--paper);font:16px/1.4 system-ui,sans-serif;border-top:3px solid #dba666}
+main{max-width:1120px;width:92%;margin:auto;padding:clamp(18px,4vh,54px) 0 24px}
+header,footer{text-align:center}
+.brand{display:flex;align-items:center;gap:16px;justify-content:center;text-transform:uppercase;letter-spacing:.22em;font:600 14px Georgia,serif;letter-spacing:.19em;color:var(--gold)}
+.brand:before,.brand:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#b99560)}
+.brand:after{transform:scaleX(-1)}
+h1,h2{font-family:Georgia,serif;font-weight:normal}
+h1{font-size:clamp(32px,4vw,52px);line-height:1.1;margin:14px 0 26px;letter-spacing:-.028em}
+#releases{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,28px)}
+a{--tone:var(--mint);min-width:0;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:linear-gradient(140deg,#173443,#0b1c2a);border:1px solid #608e93;padding:clamp(12px,1.5vw,20px);box-shadow:0 12px 24px #020b1538,inset 0 0 0 4px #0c202d;transition:transform .18s ease}
+a:first-child{--tone:var(--gold);border-color:#c49a60}
+a:hover,a:focus-visible{transform:translateY(-3px);outline:2px solid var(--tone);outline-offset:3px}
+img{width:100%;aspect-ratio:16/9;display:block;border:1px solid #46606a;object-fit:contain;background:#060f1c}
+.tag{display:flex;justify-content:space-between;align-items:center;color:var(--tone);font:600 12px/1.3 ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px;gap:10px}
+.tag b{color:var(--paper);letter-spacing:.05em}
+h2{margin:16px 0 6px;line-height:1.2;font-size:clamp(26px,2.4vw,32px)}
+p{margin:0 0 18px;color:#c9d8dd;font-size:15px}
+.play{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;font-weight:650;border:1px solid var(--tone);color:var(--tone)}
+a:first-child .play{background:linear-gradient(110deg,#ffe3a3,#eab15b);color:#291d0f;box-shadow:inset 0 0 0 2px #b88646}
+.play span{font-size:21px;line-height:1}
+footer{margin:22px auto 0;color:var(--muted);font-size:14px}
+footer strong{color:var(--paper);font-weight:600}
+@media(max-width:700px){main{max-width:530px}#releases{grid-template-columns:1fr}.brand{font-size:12px;letter-spacing:.1em}h1{margin:12px 0 18px}}
+@media(max-height:720px) and (min-width:701px){main{max-width:940px;padding:16px 0}h1{font-size:34px;margin:8px 0 16px}a{padding:14px}h2{margin-top:10px;font-size:25px}p{font-size:14px;margin-bottom:12px}footer{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){a{transition:none}a:hover,a:focus-visible{transform:none}}
+</style>
+<link rel="canonical" href="https://johnfvillanueva.com/play/manila/versions/">
+<meta name="description" content="Choose the 0.9.5N public playtest or return to Classic 0.7.1. Each version saves separately.">
+</head>
+<body>
+<main>
+<header><div class="brand">The Siege of Manila · 1574</div><h1>Choose your version</h1></header>
+<nav id="releases" aria-label="Game versions">
+<a href="0.9.5N/index.html">
+<div class="tag"><b>Default</b> Public playtest</div>
+<img src="0.9.5N.jpg" width="1280" height="720" style="height:auto" alt="Illustrated title screen with the defenders overlooking Manila Bay">
+<h2>Combat Timing</h2>
+<p>Five defenders, 25 weapons and six bosses. Try the Taho Vendor, train for a duel or unlock the Arcade Theater.</p>
+<div class="play">Play 0.9.5N <span aria-hidden="true">→</span></div>
+</a>
+<a href="0.7.1/index.html">
+<div class="tag"><b>Archive</b> Public alpha</div>
+<img src="0.7.1.jpg" width="1280" height="720" style="height:auto" alt="The original Alpha 0.7.1 title and pixel lettering">
+<h2>Classic Manila</h2>
+<p>Four defenders, one weapon each and two bosses. Revisit the original upgrade cards and the split currency system.</p>
+<div class="play">Play 0.7.1 <span aria-hidden="true">→</span></div>
+</a>
+</nav>
+<footer>The playtest can copy your Classic progress on first launch. Each version then saves separately. Choose <strong>Versions</strong> on either title screen to return here.</footer>
+</main>
+<script>
+const choices=Array.from(document.querySelectorAll('#releases a'));
+function select(index){choices[index].focus()}
+addEventListener('keydown',event=>{
+  if(['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(event.key)){
+    event.preventDefault();select(['ArrowLeft','ArrowUp'].includes(event.key)?0:1)
+  }else if(event.key==='Enter'&&document.activeElement===document.body&&!event.repeat)choices[0].click()
+});
+let held=true;
+function checkPad(){
+ const pad=Array.from(navigator.getGamepads?.()||[]).find(g=>g?.mapping==='standard');
+ if(pad){
+  const prev=pad.buttons[14]?.pressed||pad.buttons[12]?.pressed||pad.axes[0]<-.6||pad.axes[1]<-.6;
+  const next=pad.buttons[15]?.pressed||pad.buttons[13]?.pressed||pad.axes[0]>.6||pad.axes[1]>.6;
+  const accept=pad.buttons[0]?.pressed;
+  if(!held&&document.hasFocus()){
+    if(prev||next)select(prev?0:1);
+    else if(accept)(choices.includes(document.activeElement)?document.activeElement:choices[0]).click()
+  }
+  held=prev||next||accept;
+ }
+ requestAnimationFrame(checkPad)
+}
+if(navigator.getGamepads)requestAnimationFrame(checkPad)
+</script>
+</body>
+</html>
