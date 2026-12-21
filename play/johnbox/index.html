@@ -11,9 +11,9 @@
 <meta property="og:image" content="https://johnfvillanueva.com/play/johnbox/chasing-tomorrow.jpg">
 <link rel="icon" href="/assets/v27/img/c233e7484a.svg">
 <link rel="stylesheet" href="/assets/v27/site.css">
-<link rel="stylesheet" href="./music.css">
+<link rel="stylesheet" href="./music.css?v=2">
 <script defer src="/assets/v27/site.js"></script>
-<script defer src="./music.js"></script>
+<script defer src="./music.js?v=2"></script>
 </head>
 <body>
 <div id="preview-pages"><div class="preview-page" id="johnbox">
@@ -100,6 +100,22 @@
   </section>
 
   <div class="wrap jb-grid">
+    <section id="johnbox--player" aria-labelledby="johnbox--now" hidden>
+      <div class="jb-now">
+        <img width="44" height="44" alt="">
+        <div role="status">
+          <p id="jb-number"></p>
+          <h2 id="johnbox--now" tabindex="-1"></h2>
+        </div>
+      </div>
+      <div class="jb-transport">
+        <button id="johnbox--prev" type="button" aria-label="Select previous track"><svg aria-hidden="true" class="jb-icon"><use href="#ic-prev"/></svg></button>
+        <button id="johnbox--next" type="button" aria-label="Select next track"><svg aria-hidden="true" class="jb-icon"><use href="#ic-next"/></svg></button>
+        <a id="jb-fallback" target="_blank" rel="noopener noreferrer">Open in Suno <svg aria-hidden="true" class="jb-icon"><use href="#ic-external"/></svg></a>
+      </div>
+      <button id="jb-close" type="button" aria-label="Close player and stop audio"><svg aria-hidden="true" class="jb-icon"><use href="#ic-close"/></svg></button>
+      <div id="jb-embed"></div>
+    </section>
     <section class="jb-tracks" aria-labelledby="jb-list-title">
       <div class="jb-heading">
         <h2 id="jb-list-title"><svg aria-hidden="true" class="jb-icon"><use href="#ic-list"/></svg>Tracklist</h2>
@@ -109,23 +125,6 @@
       <ol id="jb-list" role="list"></ol>
     </section>
     <aside aria-label="Listening room">
-      <section id="johnbox--player" aria-labelledby="johnbox--now" hidden>
-        <div class="jb-now">
-          <img width="54" height="54" alt="">
-          <div role="status">
-            <p id="jb-number"></p>
-            <h2 id="johnbox--now" tabindex="-1"></h2>
-          </div>
-          <button id="jb-close" type="button" aria-label="Close player and stop audio"><svg aria-hidden="true" class="jb-icon"><use href="#ic-close"/></svg></button>
-        </div>
-        <div id="jb-embed"></div>
-        <div class="jb-transport">
-          <button id="johnbox--prev" type="button" aria-label="Select previous track"><svg aria-hidden="true" class="jb-icon"><use href="#ic-prev"/></svg></button>
-          <button id="johnbox--next" type="button" aria-label="Select next track"><svg aria-hidden="true" class="jb-icon"><use href="#ic-next"/></svg></button>
-          <a id="jb-fallback" target="_blank" rel="noopener noreferrer">Open in Suno <svg aria-hidden="true" class="jb-icon"><use href="#ic-external"/></svg></a>
-        </div>
-        <p id="jb-help">Press play in the player above. If it won’t load, use Open in Suno.</p>
-      </section>
       <section class="jb-shelf" aria-labelledby="jb-shelf-title">
         <div class="jb-heading">
           <h2 id="jb-shelf-title"><svg aria-hidden="true" class="jb-icon"><use href="#ic-shelf"/></svg>Record shelf</h2>

@@ -70,7 +70,7 @@
     status.querySelector('p').textContent = 'The record shelf couldn’t load. Try refreshing, or listen directly on Suno.';
   };
   try {
-    const response = await fetch('./catalog.json');
+    const response = await fetch('./catalog.json?v=2');
     if (!response.ok) throw new Error('Catalog unavailable');
     catalog = await response.json();
     releases = catalog.releases.filter(a => a.title && /^[a-z0-9-]+$/.test(a.slug) && a.tracks?.length);
@@ -97,7 +97,7 @@
     const reader = create('div', 'jb-lyrics', 'Loading lyrics…');
     openDialog('Lyrics', track.title, reader);
     try {
-      songbook ??= fetch('./lyrics.json').then(response => {
+      songbook ??= fetch('./lyrics.json?v=2').then(response => {
         if (!response.ok) throw new Error('Lyrics unavailable');
         return response.json();
       });
@@ -244,7 +244,7 @@
       frame.loading = 'lazy';
       frame.allow = 'encrypted-media; fullscreen';
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.height = '240';
+      frame.height = '176';
       frame.src = 'https://suno.com/embed/' + track.suno;
       frameHost.append(frame);
     }

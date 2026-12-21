@@ -99,7 +99,7 @@
 #jb-message { position: absolute; top: 100%; left: 0; font-size: .9rem; padding-top: .35rem; }
 
 /* Track index and shelf */
-.jb-grid { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(20rem,1fr); gap: clamp(2rem,5.8vw,5.5rem); padding-block: 2.6rem 4rem; align-items: start; }
+.jb-grid { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(20rem,1fr); gap: 2rem clamp(2rem,5.8vw,5.5rem); padding-block: 2.6rem 4rem; align-items: start; }
 .jb-grid aside { min-width: 0; display: grid; gap: 2rem; }
 .jb-heading { justify-content: space-between; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.1rem; }
 .jb-heading h2, .jb-behind h2, .jb-extra h2 { font-size: clamp(1.6rem, 2.35vw, 2rem); letter-spacing: -.025em; gap: .75rem; }
@@ -149,19 +149,26 @@
 .jb-behind h2 { font-size: 1.55rem; }
 .jb-behind p, .jb-extra p, #jb-story p { margin-top: .88rem; color: var(--ink-2); line-height: 1.55; }
 
-/* Keep the iframe mounted while browsing other sections. */
-#johnbox--player { border: 1px solid var(--line-strong); background: var(--card); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
-.jb-now { gap: .7rem; margin-bottom: .95rem; }
-.jb-now img { border-radius: 4px; }
+/* Span the shelf and tracklist without moving a playing iframe in the DOM. */
+#johnbox--player {
+  grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,1fr) auto auto;
+  align-items: center; gap: .75rem; padding: .875rem;
+  border: 1px solid var(--line-strong); background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.jb-now { gap: .7rem; overflow-wrap: anywhere; }
+.jb-now img { flex: none; border-radius: 4px; }
 #jb-number { letter-spacing: .04em; font-size: .68rem; color: var(--ink-2); }
-#johnbox--now { font-size: 1.3rem; margin-top: .2rem; }
+#johnbox--now { font-size: 1.25rem; margin-top: .15rem; }
 #jb-close, #jb-dialog button, .jb-transport button { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; }
-#jb-close, #jb-fallback { margin-left: auto; }
 #johnbox--main :is(#jb-close, #jb-dialog button, .jb-transport button):enabled:hover { background: var(--paper-2); }
-#jb-embed iframe { display: block; width: 100%; border: 0; border-radius: 8px; background: #1b1820; }
-.jb-transport { margin: .55rem 0 .2rem; }
-#jb-fallback { gap: .2rem; color: var(--red); font-size: 1rem; }
-#jb-help { font-size: .93rem; line-height: 1.35; color: var(--ink-2); }
+#jb-fallback { gap: .2rem; margin-left: 1rem; color: var(--red); font-size: 1rem; min-height: 2.75rem; }
+#jb-embed { grid-column: 1 / -1; container-type: inline-size; border-radius: 8px; background: #1b1820; }
+#jb-embed iframe { display: block; width: 100%; margin-inline: auto; border: 0; border-radius: inherit; }
+/* Suno adds artwork at 320px, leaving almost no seek bar until about 504px.
+   Keep its artwork-free layout in that range. */
+@container (width < 504px) {
+  #jb-embed iframe { max-width: 318px; }
+}
 #jb-dialog { color: var(--ink); background: var(--card); border: 0; border-radius: var(--radius); width: min(90vw, 36rem); max-height: 85dvh; padding: clamp(1.4rem, 4vw, 2.5rem); }
 #jb-dialog::backdrop { background: #090716aa; }
 #jb-dialog form { float: right; margin: -.6rem -.65rem 0 0; }
@@ -181,11 +188,9 @@
 .jb-study a:hover { color: white; }
 .jb-bars { position: absolute; top: 0; right: 5%; width: 22%; height: 1rem; background: repeating-linear-gradient(115deg,transparent 0 5%,#ff9b7e 5% 8%); }
 
-@media (min-width: 56rem) and (min-height: 41rem) {
-  .jb-grid aside { display: block; align-self: stretch; }
-  .jb-grid aside > section + section { margin-top: 2rem; }
-  .jb-grid aside:has(#johnbox--player:not([hidden])) { align-self: start; position: sticky; top: calc(var(--header-h) + 1rem); }
-  #johnbox--player[hidden] + .jb-shelf { margin-top: 0; }
+@media (min-width: 56rem) and (min-height: 45rem) {
+  #johnbox--player { position: sticky; top: calc(var(--header-h) + .5rem); z-index: 2; }
+  .jb-grid:has(#johnbox--player:not([hidden])) :is(.jb-tracks, aside) :is(button, a, li) { scroll-margin-top: 18rem; }
 }
 @media (max-width: 55.99rem) {
   .jb-bar h1 span { display: none; }
@@ -196,7 +201,6 @@
   #johnbox--main .jb-actions button { padding-inline: .95rem; font-size: .97rem; }
   .jb-grid { grid-template-columns: minmax(0,1fr); gap: 2.6rem; }
   .jb-grid aside { display: contents; }
-  #johnbox--player { grid-row: 1; }
   .jb-shelf { order: -1; }
   .jb-grid:has(#johnbox--player:not([hidden])) .jb-shelf { order: 1; }
   .jb-behind { order: 2; }
@@ -237,7 +241,11 @@
   .jb-index, .jb-time { font-size: .79rem; }
   .jb-notes { padding-inline: 2.5rem 1rem; }
   .jb-duo { grid-template-columns: minmax(0,1fr); gap: 1.6rem; }
-  #johnbox--player { padding: .7rem; }
+  #johnbox--player { grid-template-columns: minmax(0,1fr) auto; padding: .6rem; gap: .35rem; }
+  #jb-close { grid-area: 1 / 2; }
+  .jb-transport { grid-column: 1 / -1; }
+  #jb-fallback { margin-left: auto; }
+  #johnbox--now { font-size: 1.1rem; }
 }
 @media (max-width: 22rem) {
   .jb-bar a { font-size: .88rem; }

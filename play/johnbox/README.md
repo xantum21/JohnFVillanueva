@@ -21,6 +21,7 @@ The supplied cover art is stored locally at Suno’s 360-pixel size. The Chasing
 
 - Try `#chasing-tomorrow`, `#chasing-tomorrow/7`, `#ekkyo` and `#ekkyo/4`. The last opens the Seventh Window player. Append `/notes` to a numbered track link to read production notes without replacing the current song. Direct album links load no iframe. Public song links load one paused Suno embed.
 - Open player or select a song, then press play inside the iframe. Check pause, seeking and the direct Suno link while signed out. Confirm the previous and next buttons select a track, stop at the ends and skip unlisted recordings. They do not start playback.
+- Check the seek bar on phones and desktops. The player spans both columns. Below 504 CSS pixels of available space, the iframe stays below Suno’s 320-pixel artwork breakpoint to keep the timeline usable.
 - Switching a shelf entry, reading lyrics or opening notes preserves the current embed. The player identifies its own release independently of the shelf. Selecting a new public song removes the previous iframe first. Closing the player removes it entirely.
 - No supported parent-page playback API was verified. The app does not infer playback, control volume or seeking, or automatically advance. A cross-origin iframe can report a load even when the service fails. The direct link remains available.
 - Test keyboard focus, Escape in dialogs, Japanese titles, reduced motion, light and dark themes, a phone viewport and blocked media. Check the Games and Study Hall links from Projects & Play.
