@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects &amp; Play — John-cade, Study Hall and JohnBox | John F. Villanueva</title>
-<meta name="description" content="John-cade browser games and Study Hall practice by John F. Villanueva: Coin Drop, The Siege of Manila: 1574, Dino-Kart Racer 2, and language, math, and science practice.">
+<meta name="description" content="Play John-cade browser games, practice in Study Hall and explore John F. Villanueva’s original music in JohnBox.">
 <link rel="canonical" href="https://johnfvillanueva.com/play/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="John F. Villanueva | Banking &amp; Finance | Technology &amp; Games | Languages &amp; Culture">
@@ -26,6 +26,15 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon-v3.png">
 <link rel="stylesheet" href="/assets/v27/site.css">
 <script defer src="/assets/v27/site.js"></script>
+<style>
+.music-door { grid-column: 1/-1; background: linear-gradient(112deg,#18172a 40%,#63344a); color: #fff6e6; grid-template-columns: 1fr auto; align-items: center; align-content: center; }
+.music-door .kicker, .music-door h2 em { color: #ffcb85; }
+.music-door h2 { margin: .5rem 0; font-size: var(--step-2); }
+.music-door h2 em { font-size: .8em; }
+.music-door img { display: inline-block; border-radius: .25rem; vertical-align: middle; transform: rotate(-6deg); box-shadow: 0 6px 15px #09091780; }
+.music-door img + img { transform: rotate(6deg); margin-left: -1.5rem; }
+@media(max-width: 42rem) { .music-door { grid-template-columns: 1fr; gap: 1rem; } .music-door img { width: 5rem; } }
+</style>
 </head>
 <body>
 <div id="preview-pages">
@@ -39,7 +48,7 @@
 <div class="menu-sheet" id="play--site-menu">
 <div class="nav-links" id="play--primary-links">
 <a href="/work.html" data-desc="Banking, education, and credentials">Work</a>
-<a href="/play/" aria-current="page" data-desc="John-cade games and Study Hall lessons">Projects &amp; Play</a>
+<a href="/play/" aria-current="page" data-desc="John-cade, Study Hall and JohnBox">Projects &amp; Play</a>
 <a href="/life.html" data-desc="Photos, Japanese, gaming, family">Life</a>
 <a href="/timeline.html" data-desc="Jobs, classes, and projects by year">Timeline</a>
 <a class="nav-cta" href="/contact.html" data-desc="Send a note or connect on LinkedIn">Contact</a>
@@ -47,6 +56,7 @@
 <div class="menu-extras">
 <p class="kicker">Here to play?</p>
 <div class="quick-play">
+<a href="/play/johnbox/">JohnBox <span>Music ↗</span></a>
 <a href="/play/coin-drop/">Coin Drop <span>Play ↗</span></a>
 <a href="/play/manila/">The Siege of Manila: 1574 <span>Play ↗</span></a>
 <a href="/play/dino-kart-racer-2/">Dino-Kart Racer 2 <span>Race ↗</span></a>
@@ -86,6 +96,17 @@
 <span class="kicker">22 study exercises</span>
 <span class="hall-mark">Study <u>Hall</u>.</span>
 <p>Practice languages, math, and science.</p>
+</a>
+<a class="portal-door music-door" href="/play/johnbox/" id="play--johnbox">
+<div>
+  <span class="kicker">Original music</span>
+  <h2>JohnBox <em>— The Music Room</em></h2>
+  <p>Listen to <em>Chasing Tomorrow</em> and read the stories behind <span lang="ja">越境</span> — EKKYO.</p>
+</div>
+<div aria-hidden="true">
+  <img width="120" height="120" loading="lazy" src="/play/johnbox/chasing-tomorrow.jpg" alt="">
+  <img width="120" height="120" loading="lazy" src="/play/johnbox/ekkyo.jpg" alt="">
+</div>
 </a>
 </div>
 </div>
@@ -197,14 +218,6 @@
 <figure style="margin:0"><div class="snap"><img src="/assets/v27/img/c6f7a3c5a5.webp" width="960" height="348" loading="lazy" alt="Screenshot of Tagalog Practice 1: a multiple-choice question asking what a Tagalog phrase means in English"></div><figcaption class="small" style="margin-top:0.5rem">Tagalog Practice 1, “Introductions.” Prompts are in Tagalog and explanations are in English.</figcaption></figure>
 <figure style="margin:0"><div class="snap"><img src="/assets/v27/img/c1de78345f.webp" width="960" height="409" loading="lazy" alt="Screenshot of a pharmacology practice question with adaptive mode, a timer, and four answer choices"></div><figcaption class="small" style="margin-top:0.5rem">Pharmacology Practice I. Adaptive mode brings back the topics you miss.</figcaption></figure>
 </div>
-</div>
-</section>
-
-<!-- ============ JOHNBOX ============ -->
-<section class="section section--tint" id="play--johnbox" aria-labelledby="play--johnbox-title">
-<div class="wrap split">
-<div><p class="kicker">Original music</p><h2 id="play--johnbox-title">JohnBox.</h2><p class="lead">The Music Room</p></div>
-<div class="prose"><p>Explore my original AI-assisted music projects, from the euphoric electronic pop of <em>Chasing Tomorrow</em> to the cross-cultural alternative hip-hop of <em>越境 — EKKYO</em>.</p><p><a class="btn btn--solid" href="/play/johnbox/">Visit JohnBox <span aria-hidden="true">→</span></a></p></div>
 </div>
 </section>
 
