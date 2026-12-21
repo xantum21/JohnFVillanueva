@@ -70,7 +70,7 @@
     status.querySelector('p').textContent = 'The record shelf couldn’t load. Try refreshing, or listen directly on Suno.';
   };
   try {
-    const response = await fetch('./catalog.json');
+    const response = await fetch('./catalog.json?v=2');
     if (!response.ok) throw new Error('Catalog unavailable');
     catalog = await response.json();
     releases = catalog.releases.filter(a => a.title && /^[a-z0-9-]+$/.test(a.slug) && a.tracks?.length);
@@ -97,7 +97,7 @@
     const reader = create('div', 'jb-lyrics', 'Loading lyrics…');
     openDialog('Lyrics', track.title, reader);
     try {
-      songbook ??= fetch('./lyrics.json').then(response => {
+      songbook ??= fetch('./lyrics.json?v=2').then(response => {
         if (!response.ok) throw new Error('Lyrics unavailable');
         return response.json();
       });
@@ -244,7 +244,7 @@
       frame.loading = 'lazy';
       frame.allow = 'encrypted-media; fullscreen';
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.height = '240';
+      frame.height = '176';
       frame.src = 'https://suno.com/embed/' + track.suno;
       frameHost.append(frame);
     }
@@ -374,7 +374,7 @@
 
   function navigate(initial = false) {
     markNavigation();
-    const [slug, number] = location.hash.slice(1).split('/');
+    const [slug, number, view] = location.hash.slice(1).split('/');
     const release = releases.find(a => a.slug === slug);
     if (!album || (release && album !== release)) showAlbum(release || featured);
     if (!release) {
@@ -383,12 +383,12 @@
     }
     const i = Number(number) - 1;
     if (Number.isInteger(i) && album.tracks[i]) {
-      if (available(album, album.tracks[i])) {
+      if (view !== 'notes' && available(album, album.tracks[i])) {
         select(album, i);
       } else {
         const row = list.children[i];
         showNotes(row, true);
-        row.querySelector('button').focus({ preventScroll: true });
+        row.querySelector('[aria-expanded]').focus({ preventScroll: true });
         row.scrollIntoView({ block: 'center' });
       }
     } else if (!initial) {
