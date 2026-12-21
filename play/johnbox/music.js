@@ -374,7 +374,7 @@
 
   function navigate(initial = false) {
     markNavigation();
-    const [slug, number] = location.hash.slice(1).split('/');
+    const [slug, number, view] = location.hash.slice(1).split('/');
     const release = releases.find(a => a.slug === slug);
     if (!album || (release && album !== release)) showAlbum(release || featured);
     if (!release) {
@@ -383,12 +383,12 @@
     }
     const i = Number(number) - 1;
     if (Number.isInteger(i) && album.tracks[i]) {
-      if (available(album, album.tracks[i])) {
+      if (view !== 'notes' && available(album, album.tracks[i])) {
         select(album, i);
       } else {
         const row = list.children[i];
         showNotes(row, true);
-        row.querySelector('button').focus({ preventScroll: true });
+        row.querySelector('[aria-expanded]').focus({ preventScroll: true });
         row.scrollIntoView({ block: 'center' });
       }
     } else if (!initial) {

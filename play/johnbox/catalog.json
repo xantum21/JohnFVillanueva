@@ -141,7 +141,7 @@
       "section": "albums",
       "cover": "ekkyo.jpg",
       "theme": "crimson",
-      "public": false,
+      "public": true,
       "genres": [
         "Transcultural hip-hop",
         "Experimental electronic",
@@ -159,54 +159,75 @@
         {
           "title": "改札の向こう — Beyond the Gate",
           "seconds": 177.36,
-          "note": "Set clipped Japanese rap against short, muted shamisen phrases. Give the electric piano and low bass the longer notes so the consonants stay clear."
+          "suno": "51f740d4-38cf-468a-9bff-f8c012491909",
+          "note": "Set clipped Japanese rap against short, muted shamisen phrases. Give the electric piano and low bass the longer notes so the consonants stay clear.",
+          "lyrics": true
         },
         {
           "title": "まだ見ぬ道 — Miles to Go",
           "seconds": 209.16,
-          "note": "Take Japanese rap on a road trip through American bluegrass and melodic house. The challenge was to keep the acoustic picking nimble above a steady dance beat."
+          "suno": "f3c53dff-63c4-4fa3-9e26-d69453419deb",
+          "note": "Take Japanese rap on a road trip through American bluegrass and melodic house. The challenge was to keep the acoustic picking nimble above a steady dance beat.",
+          "lyrics": true
         },
         {
           "title": "道化師 — The Jester",
           "seconds": 193.52,
-          "note": "Pass a three-note vocal idea through the horn section. The electro-swing brief pairs a playful jazz arrangement with the precise phrasing of Japanese hip-hop."
+          "suno": "6560c142-5785-4d4d-8197-2b179e420c0a",
+          "note": "Pass a three-note vocal idea through the horn section. The electro-swing brief pairs a playful jazz arrangement with the precise phrasing of Japanese hip-hop.",
+          "lyrics": true
         },
         {
           "title": "七つ目の窓 — Seventh Window",
           "seconds": 176.4,
-          "note": "Count seven eighth notes in groups of two, two and three, then straighten the chorus into four beats. The brief gives the marimba the count and asks the baritone sax to echo only the last two syllables."
+          "suno": "30336a8c-7be1-4e9f-aece-97595f768d8b",
+          "note": "Count seven eighth notes in groups of two, two and three, then straighten the chorus into four beats. The brief gives the marimba the count and asks the baritone sax to echo only the last two syllables.",
+          "lyrics": true
         },
         {
           "title": "さよならの先 — Beyond Goodbye",
           "seconds": 224.8,
-          "note": "Write a Japanese rap duet with the sway of a chamber waltz. Keep both voices close to the microphone and let the piano carry the three-beat motion."
+          "suno": "836e1ffd-3140-45ee-b290-e543fc5b0385",
+          "note": "Write a Japanese rap duet with the sway of a chamber waltz. Keep both voices close to the microphone and let the piano carry the three-beat motion.",
+          "lyrics": true
         },
         {
           "title": "消えない火 — Unextinguished Flame",
           "seconds": 272.92,
-          "note": "Set a tightly rhymed, low-register rap against a long, soaring vocal answer. Let the two voices take different approaches to the same emotion."
+          "suno": "4d908d8a-983e-43d6-b6c7-7c0386ae0857",
+          "note": "Set a tightly rhymed, low-register rap against a long, soaring vocal answer. Let the two voices take different approaches to the same emotion.",
+          "lyrics": true
         },
         {
           "title": "砂時計 — Hourglass",
           "seconds": 212,
-          "note": "Use flamenco guitar to shape the attack of a Japanese hip-hop verse. I wanted the singer and guitarist to trade rhythmic accents across the beat."
+          "suno": "4240523a-99e1-49c1-a840-154868b142f0",
+          "note": "Use flamenco guitar to shape the attack of a Japanese hip-hop verse. I wanted the singer and guitarist to trade rhythmic accents across the beat.",
+          "lyrics": true
         },
         {
           "title": "留守電 — After the Tone",
           "seconds": 186.4,
-          "note": "Make each prepared-piano tap feel like a second ticking past. The dub-techno arrangement leaves room for the spoken words to linger in the delay."
+          "suno": "cafb7096-f463-419a-b036-8684efbc64c7",
+          "note": "Make each prepared-piano tap feel like a second ticking past. The dub-techno arrangement leaves room for the spoken words to linger in the delay.",
+          "lyrics": true
         },
         {
           "title": "余白 — Room in the Margin",
           "seconds": 181.6,
-          "note": "Leave a beat of breathing room around the vocal. The brief pairs a quiet chamber-soul waltz with soft, closely voiced chords."
+          "suno": "cbacb8fb-afa5-41eb-8d78-b21ab657cd96",
+          "note": "Leave a beat of breathing room around the vocal. The brief pairs a quiet chamber-soul waltz with soft, closely voiced chords.",
+          "lyrics": true
         },
         {
           "title": "帰り道は二つ — Two Ways Back",
           "seconds": 213.6,
-          "note": "Move between Japanese rap and a sustained English pop chorus. The plan was to tie them together with Filipino rondalla, piano house and rolling electronic breakbeats."
+          "suno": "b89f764e-1cce-4f67-8b6b-d00cc6a525cc",
+          "note": "Move between Japanese rap and a sustained English pop chorus. The plan was to tie them together with Filipino rondalla, piano house and rolling electronic breakbeats.",
+          "lyrics": true
         }
-      ]
+      ],
+      "sunoAlbum": "ba536bff-4cc2-46e2-b521-eae85437e033"
     }
   ],
   "soundtracks": [
