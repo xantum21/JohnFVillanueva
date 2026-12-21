@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Siege of Manila · 1574 — Combat Timing · 0.9.5N</title>
 <style>
-@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:block;src:url(assets/fonts/heading.woff2) format('woff2')}
-@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:block;src:url(assets/fonts/body.woff2) format('woff2')}
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:block;src:url(../2.0/assets/fonts/heading.woff2) format('woff2')}
+@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:block;src:url(../2.0/assets/fonts/body.woff2) format('woff2')}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;background:#07050c;overflow:hidden;color:#f4e9c8;font-family:'VT323',ui-monospace,Menlo,Consolas,monospace;font-size:22px;line-height:1.1;user-select:none;-webkit-user-select:none}
@@ -452,7 +452,7 @@ body[data-mobile=true][data-input=touch] #hud #musiccue{display:none}
   body[data-mobile=true] :is(#heroes,#maps,#modes,.cards) > *{width:min(100%,380px)}
   body[data-mobile=true] #heroes.four .hero{width:min(100%,380px)}
 }
-@font-face{font-family:Manila;src:url(assets/fonts/manila.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Manila;src:url(../2.0/assets/fonts/manila.ttf) format("truetype");font-weight:700;font-display:swap}
 #stage{background:#07131c}
 .screen{background:linear-gradient(130deg,#07121ef0,#081822ce 65%,#26151ae3)}
 .screen h2{color:#ffdc90;text-shadow:0 2px 4px #100d10}
@@ -622,18 +622,18 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  */
-:root{--scene-bay:url("assets/views/bay.webp");
---scene-pier:url("assets/views/pier.webp");
---scene-bazaar:url("assets/views/bazaar.webp");
---scene-grove:url("assets/views/grove.webp");
---scene-square:url("assets/views/square.webp");
---scene-fort:url("assets/views/fort.webp");
---scene-church:url("assets/views/church.webp");
---scene-moon:url("assets/views/moon.webp");
---scene-watches:url("assets/views/watches.webp");
---scene-stalls:url("assets/views/stalls.webp");
---scene-bells:url("assets/views/bells.webp");
---scene-gate:url("assets/views/gate.webp");
+:root{--scene-bay:url("../2.0/assets/views/bay.webp");
+--scene-pier:url("../2.0/assets/views/pier.webp");
+--scene-bazaar:url("../2.0/assets/views/bazaar.webp");
+--scene-grove:url("../2.0/assets/views/grove.webp");
+--scene-square:url("../2.0/assets/views/square.webp");
+--scene-fort:url("../2.0/assets/views/fort.webp");
+--scene-church:url("../2.0/assets/views/church.webp");
+--scene-moon:url("../2.0/assets/views/moon.webp");
+--scene-watches:url("../2.0/assets/views/watches.webp");
+--scene-stalls:url("../2.0/assets/views/stalls.webp");
+--scene-bells:url("../2.0/assets/views/bells.webp");
+--scene-gate:url("../2.0/assets/views/gate.webp");
 }
 /* 2.5D Edition. Cropped views of the same islands, streets and fortifications
    used in the live scene. No requests or image decoding in the combat loop. */
@@ -1679,7 +1679,7 @@ body[data-mobile=true] #stage #soundroom .row .btn{padding:5px 9px;font-size:18p
   </div>
 
   <div id="menu" class="screen" role="region" tabindex="0" aria-label="Main menu">
-    <div id="frontart" hidden><img id="coverview" src="assets/views/cover.png" alt="" fetchpriority="high"><canvas width="960" height="540" id="glints" aria-hidden="true"></canvas></div>
+    <div id="frontart" hidden><img id="coverview" src="../2.0/assets/views/cover.png" alt="" fetchpriority="high"><canvas width="960" height="540" id="glints" aria-hidden="true"></canvas></div>
     <div id="menufunds"></div>
     <div class="cover">
       <div class="crest"><i></i><svg width="50" height="50" viewBox="-24 -24 48 48" fill="none" stroke="currentColor" aria-hidden="true">
@@ -4752,13 +4752,13 @@ const Insignia=(()=>{
 // Decode once per audio context. The live synth covers an early or failed load.
 const Beasts=(()=>{
   const bank={
-    eclipse:['assets/beasts/bakunawa.mp3',.46,1],
-    sarimanok:['assets/beasts/sarimanok.mp3',.46,.96],
-    mana:['assets/beasts/manananggal.mp3',.44,.93],
-    'carabao.route':['assets/beasts/carabao.mp3',.72,1],
-    'spirit.bull':['assets/beasts/bull.mp3',.24,.89],
-    tikbalang:['assets/beasts/tikbalang.mp3',.48,.97],
-    thunder:['assets/beasts/thunder.mp3',1.05,1]
+    eclipse:['../2.0/assets/beasts/bakunawa.mp3',.46,1],
+    sarimanok:['../2.0/assets/beasts/sarimanok.mp3',.46,.96],
+    mana:['../2.0/assets/beasts/manananggal.mp3',.44,.93],
+    'carabao.route':['../2.0/assets/beasts/carabao.mp3',.72,1],
+    'spirit.bull':['../2.0/assets/beasts/bull.mp3',.24,.89],
+    tikbalang:['../2.0/assets/beasts/tikbalang.mp3',.48,.97],
+    thunder:['../2.0/assets/beasts/thunder.mp3',1.05,1]
   };
   const caches=new WeakMap();
   function warm(ctx){
@@ -5109,13 +5109,13 @@ function sfx(n) { AudioSys.play(n); }
    Each track retains its first-play intro. The edited tail blends
    back into loopStart; Web Audio loops that region without a gap.
    ============================================================ */
-const MUSIC_DATA = {"mateo_1":{"name":"Mateo · Obsidian March","loopStart":4.11,"url":"assets/music/mateo_1.mp3"},"mateo_2":{"name":"Mateo · Warrior’s Oath","loopStart":17.07,"url":"assets/music/mateo_2.mp3"},"diego_1":{"name":"Diego · Arquebus Fire","loopStart":19.37,"url":"assets/music/diego_1.mp3"},"diego_2":{"name":"Diego · Last Stand","loopStart":20.78,"url":"assets/music/diego_2.mp3"},"datu_1":{"name":"Datu · Stone on a Cord","loopStart":22.882,"url":"assets/music/datu_1.mp3"},"datu_2":{"name":"Datu · Southern Kin","loopStart":10.893292,"url":"assets/music/datu_2.mp3"},"shop":{"name":"Market · Between Waves","loopStart":6.65,"url":"assets/music/shop.mp3"},"danger_1":{"name":"Critical · First Alarm","loopStart":3.5,"url":"assets/music/danger_1.mp3"},"danger_2":{"name":"Critical · Last Breath","loopStart":14.98,"url":"assets/music/danger_2.mp3"},"boss_captain_1":{"name":"Pirate Captain · Duel I","loopStart":10.866,"url":"assets/music/boss_captain_1.mp3"},"boss_captain_2":{"name":"Pirate Captain · Duel II","loopStart":15.133,"url":"assets/music/boss_captain_2.mp3"},"boss_captain_3":{"name":"Pirate Captain · Duel III","loopStart":15.303,"url":"assets/music/boss_captain_3.mp3"},"boss_captain_4":{"name":"Pirate Captain · Duel IV","loopStart":11.378,"url":"assets/music/boss_captain_4.mp3"},"menu_character_1":{"name":"Defenders · Character Select I","loopStart":11.89,"url":"assets/music/menu_character_1.mp3"},"menu_character_2":{"name":"Defenders · Character Select II","loopStart":13.767,"url":"assets/music/menu_character_2.mp3"},"boss_commander_1":{"name":"Fleet Commander · Siege I","loopStart":14.791,"url":"assets/music/boss_commander_1.mp3"},"boss_commander_2":{"name":"Fleet Commander · Siege II","loopStart":6.77,"url":"assets/music/boss_commander_2.mp3"},"game_over":{"name":"The Fallen Defenders","loopStart":19.399,"url":"assets/music/game_over.mp3"},"danger_3":{"name":"Critical · Fight to Survive","loopStart":18.034,"url":"assets/music/danger_3.mp3"},"danger_4":{"name":"Critical · Edge of Defeat","loopStart":18.034,"url":"assets/music/danger_4.mp3"},"menu_main_1":{"name":"Manila 1574 · Main Menu I","loopStart":13.767,"url":"assets/music/menu_main_1.mp3"},"menu_main_2":{"name":"Manila 1574 · Main Menu II","loopStart":11.207,"url":"assets/music/menu_main_2.mp3"},"shop_2":{"name":"Merchant · Harbor Market","loopStart":15.815,"url":"assets/music/shop_2.mp3"},"shop_3":{"name":"Merchant · Harbor Market II","loopStart":11.378,"url":"assets/music/shop_3.mp3"},"mateo_3":{"name":"Mateo · Obsidian Fury","loopStart":15.986,"url":"assets/music/mateo_3.mp3"},"mateo_4":{"name":"Mateo · The Last Jaguar","loopStart":15.986,"url":"assets/music/mateo_4.mp3"},"datu_3":{"name":"Datu · The Winged Half","loopStart":22.970708,"url":"assets/music/datu_3.mp3"},"datu_4":{"name":"Datu · Tide Against the Fleet","loopStart":24.670708,"url":"assets/music/datu_4.mp3"},"diego_3":{"name":"Diego · Powder and Steel","loopStart":15.645,"url":"assets/music/diego_3.mp3"},"diego_4":{"name":"Diego · The Last Volley","loopStart":16.157,"url":"assets/music/diego_4.mp3"},"steve_1_1":{"name":"Steve · Onboarding I","loopStart":13.924,"url":"assets/music/steve_1_1.mp3"},"steve_1_2":{"name":"Steve · Onboarding II","loopStart":42.678667,"url":"assets/music/steve_1_2.mp3"},"steve_2_1":{"name":"Steve · Reply All I","loopStart":39.08,"url":"assets/music/steve_2_1.mp3"},"steve_2_2":{"name":"Steve · Reply All II","loopStart":35.536,"url":"assets/music/steve_2_2.mp3"},"steve_3_1":{"name":"Steve · Burnout I","loopStart":16.88,"url":"assets/music/steve_3_1.mp3"},"steve_3_2":{"name":"Steve · Burnout II","loopStart":26.606667,"url":"assets/music/steve_3_2.mp3"},"steve_4_1":{"name":"Steve · Clocking Out I","loopStart":60.342667,"url":"assets/music/steve_4_1.mp3"},"steve_4_2":{"name":"Steve · Clocking Out II","loopStart":70.530667,"url":"assets/music/steve_4_2.mp3"},"taho_1":{"name":"Taho Vendor · Morning Regulars","loopStart":0,"url":"assets/music/taho_1.wav"},"taho_2":{"name":"Taho Vendor · The Last Crossing","loopStart":0,"url":"assets/music/taho_2.wav"}};
+const MUSIC_DATA = {"mateo_1":{"name":"Mateo · Obsidian March","loopStart":4.11,"url":"../2.0/assets/music/mateo_1.mp3"},"mateo_2":{"name":"Mateo · Warrior’s Oath","loopStart":17.07,"url":"../2.0/assets/music/mateo_2.mp3"},"diego_1":{"name":"Diego · Arquebus Fire","loopStart":19.37,"url":"../2.0/assets/music/diego_1.mp3"},"diego_2":{"name":"Diego · Last Stand","loopStart":20.78,"url":"../2.0/assets/music/diego_2.mp3"},"datu_1":{"name":"Datu · Stone on a Cord","loopStart":22.882,"url":"../2.0/assets/music/datu_1.mp3"},"datu_2":{"name":"Datu · Southern Kin","loopStart":10.893292,"url":"../2.0/assets/music/datu_2.mp3"},"shop":{"name":"Market · Between Waves","loopStart":6.65,"url":"../2.0/assets/music/shop.mp3"},"danger_1":{"name":"Critical · First Alarm","loopStart":3.5,"url":"../2.0/assets/music/danger_1.mp3"},"danger_2":{"name":"Critical · Last Breath","loopStart":14.98,"url":"../2.0/assets/music/danger_2.mp3"},"boss_captain_1":{"name":"Pirate Captain · Duel I","loopStart":10.866,"url":"../2.0/assets/music/boss_captain_1.mp3"},"boss_captain_2":{"name":"Pirate Captain · Duel II","loopStart":15.133,"url":"../2.0/assets/music/boss_captain_2.mp3"},"boss_captain_3":{"name":"Pirate Captain · Duel III","loopStart":15.303,"url":"../2.0/assets/music/boss_captain_3.mp3"},"boss_captain_4":{"name":"Pirate Captain · Duel IV","loopStart":11.378,"url":"../2.0/assets/music/boss_captain_4.mp3"},"menu_character_1":{"name":"Defenders · Character Select I","loopStart":11.89,"url":"../2.0/assets/music/menu_character_1.mp3"},"menu_character_2":{"name":"Defenders · Character Select II","loopStart":13.767,"url":"../2.0/assets/music/menu_character_2.mp3"},"boss_commander_1":{"name":"Fleet Commander · Siege I","loopStart":14.791,"url":"../2.0/assets/music/boss_commander_1.mp3"},"boss_commander_2":{"name":"Fleet Commander · Siege II","loopStart":6.77,"url":"../2.0/assets/music/boss_commander_2.mp3"},"game_over":{"name":"The Fallen Defenders","loopStart":19.399,"url":"../2.0/assets/music/game_over.mp3"},"danger_3":{"name":"Critical · Fight to Survive","loopStart":18.034,"url":"../2.0/assets/music/danger_3.mp3"},"danger_4":{"name":"Critical · Edge of Defeat","loopStart":18.034,"url":"../2.0/assets/music/danger_4.mp3"},"menu_main_1":{"name":"Manila 1574 · Main Menu I","loopStart":13.767,"url":"../2.0/assets/music/menu_main_1.mp3"},"menu_main_2":{"name":"Manila 1574 · Main Menu II","loopStart":11.207,"url":"../2.0/assets/music/menu_main_2.mp3"},"shop_2":{"name":"Merchant · Harbor Market","loopStart":15.815,"url":"../2.0/assets/music/shop_2.mp3"},"shop_3":{"name":"Merchant · Harbor Market II","loopStart":11.378,"url":"../2.0/assets/music/shop_3.mp3"},"mateo_3":{"name":"Mateo · Obsidian Fury","loopStart":15.986,"url":"../2.0/assets/music/mateo_3.mp3"},"mateo_4":{"name":"Mateo · The Last Jaguar","loopStart":15.986,"url":"../2.0/assets/music/mateo_4.mp3"},"datu_3":{"name":"Datu · The Winged Half","loopStart":22.970708,"url":"../2.0/assets/music/datu_3.mp3"},"datu_4":{"name":"Datu · Tide Against the Fleet","loopStart":24.670708,"url":"../2.0/assets/music/datu_4.mp3"},"diego_3":{"name":"Diego · Powder and Steel","loopStart":15.645,"url":"../2.0/assets/music/diego_3.mp3"},"diego_4":{"name":"Diego · The Last Volley","loopStart":16.157,"url":"../2.0/assets/music/diego_4.mp3"},"steve_1_1":{"name":"Steve · Onboarding I","loopStart":13.924,"url":"../2.0/assets/music/steve_1_1.mp3"},"steve_1_2":{"name":"Steve · Onboarding II","loopStart":42.678667,"url":"../2.0/assets/music/steve_1_2.mp3"},"steve_2_1":{"name":"Steve · Reply All I","loopStart":39.08,"url":"../2.0/assets/music/steve_2_1.mp3"},"steve_2_2":{"name":"Steve · Reply All II","loopStart":35.536,"url":"../2.0/assets/music/steve_2_2.mp3"},"steve_3_1":{"name":"Steve · Burnout I","loopStart":16.88,"url":"../2.0/assets/music/steve_3_1.mp3"},"steve_3_2":{"name":"Steve · Burnout II","loopStart":26.606667,"url":"../2.0/assets/music/steve_3_2.mp3"},"steve_4_1":{"name":"Steve · Clocking Out I","loopStart":60.342667,"url":"../2.0/assets/music/steve_4_1.mp3"},"steve_4_2":{"name":"Steve · Clocking Out II","loopStart":70.530667,"url":"../2.0/assets/music/steve_4_2.mp3"},"taho_1":{"name":"Taho Vendor · Morning Regulars","loopStart":0,"url":"../2.0/assets/music/taho_1.wav"},"taho_2":{"name":"Taho Vendor · The Last Crossing","loopStart":0,"url":"../2.0/assets/music/taho_2.wav"}};
 // Keep the four Theater themes independent of the collectible Music Room catalog.
 const PLAYBACK_TRACKS = {...MUSIC_DATA,
-  theater1:{name:'Ending 1',url:'assets/theater/theme1.mp3',loopStart:0},
-  theater2:{name:'Ending 2',url:'assets/theater/theme2.mp3',loopStart:0},
-  theater3:{name:'Ending 3',url:'assets/theater/theme3.mp3',loopStart:0},
-  theater4:{name:'Ending 4',url:'assets/theater/theme4.mp3',loopStart:0}
+  theater1:{name:'Ending 1',url:'../2.0/assets/theater/theme1.mp3',loopStart:0},
+  theater2:{name:'Ending 2',url:'../2.0/assets/theater/theme2.mp3',loopStart:0},
+  theater3:{name:'Ending 3',url:'../2.0/assets/theater/theme3.mp3',loopStart:0},
+  theater4:{name:'Ending 4',url:'../2.0/assets/theater/theme4.mp3',loopStart:0}
 };
 
 const MusicSys = {
@@ -5378,83 +5378,83 @@ const MusicSys = {
 
 // Hero, event, take, duration in seconds, English subtitle(s), spoken text.
 const SIEGE_DIALOGUE=[
-  ["datu","low","assets/voices/datu-low.mp3",1.6,"I can still fight!","Kaya ko pa!"],
-  ["mateo","low","assets/voices/mateo-low.mp3",1.92,"I can hold on!","¡Todavía aguanto!"],
-  ["steve","low","assets/voices/steve-low.mp3",2.88,"I need a sick day.","I need a sick day."],
-  ["diego","low","assets/voices/diego-low-v2.mp3",1.52,"I need a doctor!","¡Necesito un médico!"],
-  ["datu","weapon","assets/voices/datu-weapon.mp3",1.12,"I’ll take it!","Akin na!"],
-  ["diego","weapon","assets/voices/diego-weapon.mp3",1.36,"Good choice.","Buena elección."],
-  ["mateo","weapon","assets/voices/mateo-weapon.mp3",2.08,"Now that I can use!","¡Eso sí me sirve!"],
-  ["steve","weapon","assets/voices/steve-weapon.mp3",1.36,"Keep the receipt.","Keep the receipt."],
-  ["taho","weapon","assets/voices/taho-weapon.mp3",1.36,"Do I get change?","May sukli pa?"],
-  ["datu","recovery","assets/voices/datu-recovery.mp3",1.44,"Ready again!","Handa na ulit!"],
-  ["diego","recovery","assets/voices/diego-recovery.mp3",1.52,"I can breathe again.","Ya respiro."],
-  ["mateo","recovery","assets/voices/mateo-recovery.mp3",1.76,"Back on my feet!","¡Otra vez de pie!"],
-  ["steve","recovery","assets/voices/steve-recovery.mp3",2,"Back on the clock.","Back on the clock."],
-  ["taho","recovery","assets/voices/taho-recovery.mp3",1.52,"All better!","Ayos na!"],
-  ["datu","boss.captain","assets/voices/datu-boss-captain.mp3",1.6,"You lose, Captain!","Talo ka, Kapitan!"],
-  ["diego","boss.captain","assets/voices/diego-boss-captain.mp3",1.52,"The duel is over.","Se acabó el duelo."],
-  ["mateo","boss.captain","assets/voices/mateo-boss-captain.mp3",1.84,"A fine duel, Captain!","¡Buen duelo, capitán!"],
-  ["steve","boss.captain","assets/voices/steve-boss-captain.mp3",2.32,"Captain? Demoted.","Captain? Demoted."],
-  ["taho","boss.captain","assets/voices/taho-boss-captain.mp3",1.52,"Get in line, Captain!","Sa pila, Kapitan!"],
-  ["datu","boss.commander","assets/voices/datu-boss-commander.wav",1.724,"Manila is ours!","Amin ang Maynila!"],
-  ["diego","boss.commander","assets/voices/diego-boss-commander.mp3",1.68,"The square is ours!","¡La plaza es nuestra!"],
-  ["mateo","boss.commander","assets/voices/mateo-boss-commander.mp3",1.68,"This is as far as you go!","¡Hasta aquí llegaste!"],
-  ["steve","boss.commander","assets/voices/steve-boss-commander.mp3",2,"Meeting adjourned.","Meeting adjourned."],
-  ["taho","boss.commander","assets/voices/taho-boss-commander.mp3",2.24,"It’s all on me!","Sagot ko ang lahat!"],
-  ["datu","boss.admiral","assets/voices/datu-boss-admiral.mp3",1.92,"Sail home, Admiral!","Uwi na, Almirante!"],
-  ["diego","boss.admiral","assets/voices/diego-boss-admiral.mp3",2.24,"No fleet left, Admiral.","Ya no hay flota, almirante."],
-  ["mateo","boss.admiral","assets/voices/mateo-boss-admiral.mp3",1.52,"Back to the sea!","¡Vuelve al mar!"],
-  ["steve","boss.admiral","assets/voices/steve-boss-admiral.mp3",2.48,"Ship sunk. Ticket closed.","Ship sunk. Ticket closed."],
-  ["taho","boss.admiral","assets/voices/taho-boss-admiral.mp3",2.08,"That ride costs extra!","May bayad ang sakay!"],
-  ["datu","boss.engine","assets/voices/datu-boss-engine.mp3",1.6,"Just timber now!","Kahoy na lang!"],
-  ["diego","boss.engine","assets/voices/diego-boss-engine.mp3",1.68,"That’s the end of that racket.","Se acabó el ruido."],
-  ["mateo","boss.engine","assets/voices/mateo-boss-engine.mp3",2.24,"Nothing but firewood!","¡Pura leña!"],
-  ["steve","boss.engine","assets/voices/steve-boss-engine.mp3",1.52,"Try a reboot.","Try a reboot."],
-  ["taho","boss.engine","assets/voices/taho-boss-engine.mp3",1.6,"Could still make a cart!","Puwede pang kariton!"],
-  ["datu","boss.iron","assets/voices/datu-boss-iron.mp3",1.76,"Right through the iron!","Butas ang bakal!"],
-  ["diego","boss.iron","assets/voices/diego-boss-iron.mp3",2.08,"Even iron gives way.","Hasta el hierro cede."],
-  ["mateo","boss.iron","assets/voices/mateo-boss-iron.mp3",2.16,"And that was iron!","¡Y eso que era de hierro!"],
-  ["steve","boss.iron","assets/voices/steve-boss-iron.mp3",2.48,"Armor? Warranty expired.","Armor? Warranty expired."],
-  ["taho","boss.iron","assets/voices/taho-boss-iron.mp3",1.92,"A new frying pan!","Bagong kawali!"],
-  ["datu","boss.crimson","assets/voices/datu-boss-crimson.mp3",1.68,"I was faster!","Mas mabilis ako!"],
-  ["diego","boss.crimson","assets/voices/diego-boss-crimson.mp3",1.68,"Patience wins.","La paciencia gana."],
-  ["mateo","boss.crimson","assets/voices/mateo-boss-crimson.mp3",1.76,"You never saw that hit coming!","¡No viste mi golpe!"],
-  ["steve","boss.crimson","assets/voices/steve-boss-crimson.mp3",3.28,[[0,"I saw that in episode…"],[1.72,"Never mind."]],"I saw that in episode… never mind."],
-  ["taho","boss.crimson","assets/voices/taho-boss-crimson.mp3",2.32,"Slow down! It’s hot!","Dahan-dahan! Mainit!"],
-  ["datu","ending.dawn","assets/voices/datu-ending-dawn.mp3",1.6,"How much for the rice?","Magkano ang bigas?"],
-  ["diego","ending.dawn","assets/voices/diego-ending-dawn.mp3",2,"Another night on watch.","Otra noche de guardia."],
-  ["mateo","ending.dawn","assets/voices/mateo-ending-dawn.mp3",1.68,"One more night left.","Queda una noche más."],
-  ["steve","ending.dawn","assets/voices/steve-ending-dawn.mp3",2.72,[[0,"Overtime approved."],[1.7,"By me."]],"Overtime approved. By me."],
-  ["taho","ending.dawn","assets/voices/taho-ending-dawn.mp3",1.52,"Thanks, my old friend.","Salamat, suki."],
-  ["datu","ending.whole","assets/voices/datu-ending-whole.mp3",1.68,"Raise the sail!","Itaas ang layag!"],
-  ["diego","ending.whole","assets/voices/diego-ending-whole.mp3",1.52,"I’m happy here.","Aquí estoy bien."],
-  ["mateo","ending.whole","assets/voices/mateo-ending-whole.mp3",2.16,"Go home? Maybe.","¿Volver? Tal vez."],
-  ["steve","ending.whole","assets/voices/steve-ending-whole.mp3",2.24,[[0,"Employee of the month?"],[1.28,"Me."]],"Employee of the month? Me."],
-  ["datu","ending.sign","assets/voices/datu-ending-sign.mp3",2.48,"Salt. Just to be safe.","Asin. Para sigurado."],
-  ["diego","ending.sign","assets/voices/diego-ending-sign.mp3",2.08,"Twenty more by nightfall.","Veinte más antes del anochecer."],
-  ["mateo","ending.sign","assets/voices/mateo-ending-sign.mp3",1.84,"The sun’s coming up.","Ya sale el sol."],
-  ["steve","ending.sign","assets/voices/steve-ending-sign.mp3",3.04,"Finally. Off the clock.","Finally. Off the clock."],
-  ["datu","clear","assets/voices/datu-clear-extra.mp3",1.84,"We won!","Panalo tayo!"],
-  ["diego","clear","assets/voices/diego-clear-extra.mp3",1.92,"The square still stands.","La plaza sigue en pie."],
-  ["mateo","clear","assets/voices/mateo-clear-extra.mp3",1.12,"Who’s next?","¿Quién sigue?"],
-  ["steve","clear","assets/voices/steve-clear-extra.mp3",1.52,"Another meeting?","Another meeting?"],
-  ["taho","clear","assets/voices/taho-clear-extra.mp3",1.6,"Who’s next in line?","Sino ang susunod?"],
-  ["datu","defeat","assets/voices/datu-defeat.mp3",2.72,"We’ll try again tomorrow.","Bukas… ulit."],
-  ["diego","defeat","assets/voices/diego-defeat.mp3",1.36,"Forgive me.","Perdón…"],
-  ["mateo","defeat","assets/voices/mateo-defeat.mp3",1.84,"I can’t go on.","No puedo seguir."],
-  ["steve","defeat","assets/voices/steve-defeat.mp3",3.2,[[0,"Unpaid leave."],[1.75,"Forever."]],"Unpaid leave. Forever."],
-  ["taho","defeat","assets/voices/taho-defeat.mp3",1.68,"All sold out…","Ubos na…"],
-  ["datu","evolve","assets/voices/datu-evolve.mp3",1.68,"Stronger now!","Mas malakas na!"],
-  ["diego","evolve","assets/voices/diego-evolve.mp3",1.68,"Much better.","Mucho mejor."],
-  ["mateo","evolve","assets/voices/mateo-evolve.mp3",1.44,"Now we’re talking!","¡Ahora sí!"],
-  ["steve","evolve","assets/voices/steve-evolve.mp3",1.92,"Training arc complete!","Training arc complete!"],
-  ["taho","evolve","assets/voices/taho-evolve.mp3",1.84,"Even sweeter!","Mas matamis!"],
-  ["datu","ability","assets/voices/datu-ability.mp3",1.04,"A trap!","Bitag!"],
-  ["diego","ability","assets/voices/diego-ability.mp3",0.88,"Smoke!","¡Humo!"],
-  ["mateo","ability","assets/voices/mateo-ability.mp3",1.28,"Give it everything!","¡Con todo!"],
-  ["steve","clear","assets/voices/steve-clear-v2.mp3",2.88,"Paid break. Finally.","Paid break. Finally."],
-  ["taho","clear","assets/voices/taho-clear-v2.wav",0.7,"Another cup?","Isa pa?"]
+  ["datu","low","../2.0/assets/voices/datu-low.mp3",1.6,"I can still fight!","Kaya ko pa!"],
+  ["mateo","low","../2.0/assets/voices/mateo-low.mp3",1.92,"I can hold on!","¡Todavía aguanto!"],
+  ["steve","low","../2.0/assets/voices/steve-low.mp3",2.88,"I need a sick day.","I need a sick day."],
+  ["diego","low","../2.0/assets/voices/diego-low-v2.mp3",1.52,"I need a doctor!","¡Necesito un médico!"],
+  ["datu","weapon","../2.0/assets/voices/datu-weapon.mp3",1.12,"I’ll take it!","Akin na!"],
+  ["diego","weapon","../2.0/assets/voices/diego-weapon.mp3",1.36,"Good choice.","Buena elección."],
+  ["mateo","weapon","../2.0/assets/voices/mateo-weapon.mp3",2.08,"Now that I can use!","¡Eso sí me sirve!"],
+  ["steve","weapon","../2.0/assets/voices/steve-weapon.mp3",1.36,"Keep the receipt.","Keep the receipt."],
+  ["taho","weapon","../2.0/assets/voices/taho-weapon.mp3",1.36,"Do I get change?","May sukli pa?"],
+  ["datu","recovery","../2.0/assets/voices/datu-recovery.mp3",1.44,"Ready again!","Handa na ulit!"],
+  ["diego","recovery","../2.0/assets/voices/diego-recovery.mp3",1.52,"I can breathe again.","Ya respiro."],
+  ["mateo","recovery","../2.0/assets/voices/mateo-recovery.mp3",1.76,"Back on my feet!","¡Otra vez de pie!"],
+  ["steve","recovery","../2.0/assets/voices/steve-recovery.mp3",2,"Back on the clock.","Back on the clock."],
+  ["taho","recovery","../2.0/assets/voices/taho-recovery.mp3",1.52,"All better!","Ayos na!"],
+  ["datu","boss.captain","../2.0/assets/voices/datu-boss-captain.mp3",1.6,"You lose, Captain!","Talo ka, Kapitan!"],
+  ["diego","boss.captain","../2.0/assets/voices/diego-boss-captain.mp3",1.52,"The duel is over.","Se acabó el duelo."],
+  ["mateo","boss.captain","../2.0/assets/voices/mateo-boss-captain.mp3",1.84,"A fine duel, Captain!","¡Buen duelo, capitán!"],
+  ["steve","boss.captain","../2.0/assets/voices/steve-boss-captain.mp3",2.32,"Captain? Demoted.","Captain? Demoted."],
+  ["taho","boss.captain","../2.0/assets/voices/taho-boss-captain.mp3",1.52,"Get in line, Captain!","Sa pila, Kapitan!"],
+  ["datu","boss.commander","../2.0/assets/voices/datu-boss-commander.wav",1.724,"Manila is ours!","Amin ang Maynila!"],
+  ["diego","boss.commander","../2.0/assets/voices/diego-boss-commander.mp3",1.68,"The square is ours!","¡La plaza es nuestra!"],
+  ["mateo","boss.commander","../2.0/assets/voices/mateo-boss-commander.mp3",1.68,"This is as far as you go!","¡Hasta aquí llegaste!"],
+  ["steve","boss.commander","../2.0/assets/voices/steve-boss-commander.mp3",2,"Meeting adjourned.","Meeting adjourned."],
+  ["taho","boss.commander","../2.0/assets/voices/taho-boss-commander.mp3",2.24,"It’s all on me!","Sagot ko ang lahat!"],
+  ["datu","boss.admiral","../2.0/assets/voices/datu-boss-admiral.mp3",1.92,"Sail home, Admiral!","Uwi na, Almirante!"],
+  ["diego","boss.admiral","../2.0/assets/voices/diego-boss-admiral.mp3",2.24,"No fleet left, Admiral.","Ya no hay flota, almirante."],
+  ["mateo","boss.admiral","../2.0/assets/voices/mateo-boss-admiral.mp3",1.52,"Back to the sea!","¡Vuelve al mar!"],
+  ["steve","boss.admiral","../2.0/assets/voices/steve-boss-admiral.mp3",2.48,"Ship sunk. Ticket closed.","Ship sunk. Ticket closed."],
+  ["taho","boss.admiral","../2.0/assets/voices/taho-boss-admiral.mp3",2.08,"That ride costs extra!","May bayad ang sakay!"],
+  ["datu","boss.engine","../2.0/assets/voices/datu-boss-engine.mp3",1.6,"Just timber now!","Kahoy na lang!"],
+  ["diego","boss.engine","../2.0/assets/voices/diego-boss-engine.mp3",1.68,"That’s the end of that racket.","Se acabó el ruido."],
+  ["mateo","boss.engine","../2.0/assets/voices/mateo-boss-engine.mp3",2.24,"Nothing but firewood!","¡Pura leña!"],
+  ["steve","boss.engine","../2.0/assets/voices/steve-boss-engine.mp3",1.52,"Try a reboot.","Try a reboot."],
+  ["taho","boss.engine","../2.0/assets/voices/taho-boss-engine.mp3",1.6,"Could still make a cart!","Puwede pang kariton!"],
+  ["datu","boss.iron","../2.0/assets/voices/datu-boss-iron.mp3",1.76,"Right through the iron!","Butas ang bakal!"],
+  ["diego","boss.iron","../2.0/assets/voices/diego-boss-iron.mp3",2.08,"Even iron gives way.","Hasta el hierro cede."],
+  ["mateo","boss.iron","../2.0/assets/voices/mateo-boss-iron.mp3",2.16,"And that was iron!","¡Y eso que era de hierro!"],
+  ["steve","boss.iron","../2.0/assets/voices/steve-boss-iron.mp3",2.48,"Armor? Warranty expired.","Armor? Warranty expired."],
+  ["taho","boss.iron","../2.0/assets/voices/taho-boss-iron.mp3",1.92,"A new frying pan!","Bagong kawali!"],
+  ["datu","boss.crimson","../2.0/assets/voices/datu-boss-crimson.mp3",1.68,"I was faster!","Mas mabilis ako!"],
+  ["diego","boss.crimson","../2.0/assets/voices/diego-boss-crimson.mp3",1.68,"Patience wins.","La paciencia gana."],
+  ["mateo","boss.crimson","../2.0/assets/voices/mateo-boss-crimson.mp3",1.76,"You never saw that hit coming!","¡No viste mi golpe!"],
+  ["steve","boss.crimson","../2.0/assets/voices/steve-boss-crimson.mp3",3.28,[[0,"I saw that in episode…"],[1.72,"Never mind."]],"I saw that in episode… never mind."],
+  ["taho","boss.crimson","../2.0/assets/voices/taho-boss-crimson.mp3",2.32,"Slow down! It’s hot!","Dahan-dahan! Mainit!"],
+  ["datu","ending.dawn","../2.0/assets/voices/datu-ending-dawn.mp3",1.6,"How much for the rice?","Magkano ang bigas?"],
+  ["diego","ending.dawn","../2.0/assets/voices/diego-ending-dawn.mp3",2,"Another night on watch.","Otra noche de guardia."],
+  ["mateo","ending.dawn","../2.0/assets/voices/mateo-ending-dawn.mp3",1.68,"One more night left.","Queda una noche más."],
+  ["steve","ending.dawn","../2.0/assets/voices/steve-ending-dawn.mp3",2.72,[[0,"Overtime approved."],[1.7,"By me."]],"Overtime approved. By me."],
+  ["taho","ending.dawn","../2.0/assets/voices/taho-ending-dawn.mp3",1.52,"Thanks, my old friend.","Salamat, suki."],
+  ["datu","ending.whole","../2.0/assets/voices/datu-ending-whole.mp3",1.68,"Raise the sail!","Itaas ang layag!"],
+  ["diego","ending.whole","../2.0/assets/voices/diego-ending-whole.mp3",1.52,"I’m happy here.","Aquí estoy bien."],
+  ["mateo","ending.whole","../2.0/assets/voices/mateo-ending-whole.mp3",2.16,"Go home? Maybe.","¿Volver? Tal vez."],
+  ["steve","ending.whole","../2.0/assets/voices/steve-ending-whole.mp3",2.24,[[0,"Employee of the month?"],[1.28,"Me."]],"Employee of the month? Me."],
+  ["datu","ending.sign","../2.0/assets/voices/datu-ending-sign.mp3",2.48,"Salt. Just to be safe.","Asin. Para sigurado."],
+  ["diego","ending.sign","../2.0/assets/voices/diego-ending-sign.mp3",2.08,"Twenty more by nightfall.","Veinte más antes del anochecer."],
+  ["mateo","ending.sign","../2.0/assets/voices/mateo-ending-sign.mp3",1.84,"The sun’s coming up.","Ya sale el sol."],
+  ["steve","ending.sign","../2.0/assets/voices/steve-ending-sign.mp3",3.04,"Finally. Off the clock.","Finally. Off the clock."],
+  ["datu","clear","../2.0/assets/voices/datu-clear-extra.mp3",1.84,"We won!","Panalo tayo!"],
+  ["diego","clear","../2.0/assets/voices/diego-clear-extra.mp3",1.92,"The square still stands.","La plaza sigue en pie."],
+  ["mateo","clear","../2.0/assets/voices/mateo-clear-extra.mp3",1.12,"Who’s next?","¿Quién sigue?"],
+  ["steve","clear","../2.0/assets/voices/steve-clear-extra.mp3",1.52,"Another meeting?","Another meeting?"],
+  ["taho","clear","../2.0/assets/voices/taho-clear-extra.mp3",1.6,"Who’s next in line?","Sino ang susunod?"],
+  ["datu","defeat","../2.0/assets/voices/datu-defeat.mp3",2.72,"We’ll try again tomorrow.","Bukas… ulit."],
+  ["diego","defeat","../2.0/assets/voices/diego-defeat.mp3",1.36,"Forgive me.","Perdón…"],
+  ["mateo","defeat","../2.0/assets/voices/mateo-defeat.mp3",1.84,"I can’t go on.","No puedo seguir."],
+  ["steve","defeat","../2.0/assets/voices/steve-defeat.mp3",3.2,[[0,"Unpaid leave."],[1.75,"Forever."]],"Unpaid leave. Forever."],
+  ["taho","defeat","../2.0/assets/voices/taho-defeat.mp3",1.68,"All sold out…","Ubos na…"],
+  ["datu","evolve","../2.0/assets/voices/datu-evolve.mp3",1.68,"Stronger now!","Mas malakas na!"],
+  ["diego","evolve","../2.0/assets/voices/diego-evolve.mp3",1.68,"Much better.","Mucho mejor."],
+  ["mateo","evolve","../2.0/assets/voices/mateo-evolve.mp3",1.44,"Now we’re talking!","¡Ahora sí!"],
+  ["steve","evolve","../2.0/assets/voices/steve-evolve.mp3",1.92,"Training arc complete!","Training arc complete!"],
+  ["taho","evolve","../2.0/assets/voices/taho-evolve.mp3",1.84,"Even sweeter!","Mas matamis!"],
+  ["datu","ability","../2.0/assets/voices/datu-ability.mp3",1.04,"A trap!","Bitag!"],
+  ["diego","ability","../2.0/assets/voices/diego-ability.mp3",0.88,"Smoke!","¡Humo!"],
+  ["mateo","ability","../2.0/assets/voices/mateo-ability.mp3",1.28,"Give it everything!","¡Con todo!"],
+  ["steve","clear","../2.0/assets/voices/steve-clear-v2.mp3",2.88,"Paid break. Finally.","Paid break. Finally."],
+  ["taho","clear","../2.0/assets/voices/taho-clear-v2.wav",0.7,"Another cup?","Isa pa?"]
 ];
 // Level short lines by their voiced sections, excluding pauses and leading silence.
 // Do not modify the underlying recordings or let a boost clip a peak.
@@ -5479,26 +5479,26 @@ function dialogueGain(buffer){
 // One speaker, one caption, no simulation RNG. Recordings use [asset, seconds, captions, speaker?].
 const CampVoice=(()=>{
   const lines={
-    datu:['assets/voices/datu.mp3',2.32,[[0,'Manila!'],[1.36,'Manila! Fight!']]],
-    diego:['assets/voices/diego.mp3',1.76,[[0,'To the square! Now!']]],
-    mateo:['assets/voices/mateo.mp3',2,[[0,'To the square! Now!']]],
-    taho:['assets/voices/taho.mp3',1.36,[[0,'Taho for sale!']]],
-    steve:['assets/voices/steve-chris.mp3',3.76,[[0,'Oh, no.'],[1.6,'No, no, no!'],[2.52,"I’m still on the clock!"]]]
+    datu:['../2.0/assets/voices/datu.mp3',2.32,[[0,'Manila!'],[1.36,'Manila! Fight!']]],
+    diego:['../2.0/assets/voices/diego.mp3',1.76,[[0,'To the square! Now!']]],
+    mateo:['../2.0/assets/voices/mateo.mp3',2,[[0,'To the square! Now!']]],
+    taho:['../2.0/assets/voices/taho.mp3',1.36,[[0,'Taho for sale!']]],
+    steve:['../2.0/assets/voices/steve-chris.mp3',3.76,[[0,'Oh, no.'],[1.6,'No, no, no!'],[2.52,"I’m still on the clock!"]]]
   };
   const reactions={
-    datu:['assets/voices/datu-clear.mp3',1.76,[[0,'We’re still alive!']]],
-    diego:['assets/voices/diego-clear.mp3',1.68,[[0,'We’re still alive!']]],
-    mateo:['assets/voices/mateo-clear.mp3',1.28,[[0,'Let them come!']]],
-    taho:['assets/voices/taho-clear.wav',.82,[[0,'Oh no!']]],
-    steve:['assets/voices/steve-chris-clear.mp3',2.48,[[0,'That was ONE wave?!']]]
+    datu:['../2.0/assets/voices/datu-clear.mp3',1.76,[[0,'We’re still alive!']]],
+    diego:['../2.0/assets/voices/diego-clear.mp3',1.68,[[0,'We’re still alive!']]],
+    mateo:['../2.0/assets/voices/mateo-clear.mp3',1.28,[[0,'Let them come!']]],
+    taho:['../2.0/assets/voices/taho-clear.wav',.82,[[0,'Oh no!']]],
+    steve:['../2.0/assets/voices/steve-chris-clear.mp3',2.48,[[0,'That was ONE wave?!']]]
   };
   const rivals={
-    captain:['assets/voices/captain-clear.mp3',1.36,[[0,'Brace yourself!']],'Pirate Captain'],
-    commander:['assets/voices/commander-clear.mp3',1.12,[[0,'No retreat!']],'Fleet Commander']
+    captain:['../2.0/assets/voices/captain-clear.mp3',1.36,[[0,'Brace yourself!']],'Pirate Captain'],
+    commander:['../2.0/assets/voices/commander-clear.mp3',1.12,[[0,'No retreat!']],'Fleet Commander']
   };
   // Keep selection and opening cues separate from situational dialogue.
   const takes={
-    steve:{clock:[['assets/voices/steve-clock-out.mp3',3.44,[[0,'Limit break!'],[1.38,'[clears throat]'],[2.17,'Lunch break.']]]]},
+    steve:{clock:[['../2.0/assets/voices/steve-clock-out.mp3',3.44,[[0,'Limit break!'],[1.38,'[clears throat]'],[2.17,'Lunch break.']]]]},
     taho:{low:[reactions.taho],ability:[lines.taho]},
     mateo:{clear:[reactions.mateo]},
     datu:{clear:[reactions.datu]},
@@ -5756,7 +5756,7 @@ const Reactions=(()=>{
 })();
 // Spatial beds follow the existing terrain. Keep the simulation RNG untouched.
 const Ambience=(()=>{
-  const files={market:'assets/ambience/market.mp3',harbor:'assets/ambience/harbor.mp3',court:'assets/ambience/court.mp3'};
+  const files={market:'../2.0/assets/ambience/market.mp3',harbor:'../2.0/assets/ambience/harbor.mp3',court:'../2.0/assets/ambience/court.mp3'};
   const warnings=new Set(['warn','storm.charge','scout.call','admiral.bell','admiral.lock','carabao.route','carabao.rush','heavy.lift','duel.ready','duel.open','drum.beat','drum.go','phase','pot.toss']);
   let ctx,bus,until=0,next=0,last=-1,disabled=false;
   const decoded=new Map(),playing=new Map();
@@ -19728,7 +19728,7 @@ const Training=(()=>{
 /* The gallery is concept art. The live stage uses the game's actual cached
  * sprite drawings on separate, unoccupied plates. No profile or run writes. */
 const TimeMachine=(()=>{
- const urls=['assets/time/00-8-bit.png','assets/time/01-Retro.png','assets/time/02-Cinematic.png','assets/time/03-Low-poly.png','assets/time/04-Bay-night.png','assets/time/05-Bay-day.png'];
+ const urls=['../2.0/assets/time/00-8-bit.png','../2.0/assets/time/01-Retro.png','../2.0/assets/time/02-Cinematic.png','../2.0/assets/time/03-Low-poly.png','../2.0/assets/time/04-Bay-night.png','../2.0/assets/time/05-Bay-day.png'];
  const names=['8-bit','16-bit','Cinematic pixel','Low-poly'];
  const notes=['A compact palette and chunky shapes keep the shoreline clear.','Clustered highlights give the crew and the sails more definition.','The leading direction for Manila. Pixel silhouettes sit against warm, layered light.','Sharp planes and painted faces suggest an early 3D setting.'];
  const s={view:'live',old:false,light:false,crowd:false,play:true,compare:false,era:2,t:0,prev:0,x:577,y:335};
@@ -20551,7 +20551,7 @@ const KeepArt=(()=>{
   box(iron,17,2,2,10);box(gold,17,1,1,9);box(red,18,2,7,4);box(lit,19,3,4,1);
   return c
  }
- const url='assets/time/06-Keep.png';
+ const url='../2.0/assets/time/06-Keep.png';
  let art=null;
  function load(){
   if(art)return;
@@ -21410,7 +21410,7 @@ const Title=(()=>{
 // An Arcade victory is committed before UI.victory. Existing profiles therefore
 // own their first N reels without another collection or a save migration.
 const Theater=(()=>{
- const films={"datu":[["Catch of the Day","assets/theater/datu-1.mp4","assets/theater/datu-1.jpg",4],["The One That Got Away","assets/theater/datu-2.mp4","assets/theater/datu-2.jpg",2],["Official Portrait","assets/theater/datu-3.mp4","assets/theater/datu-3.jpg",3],["Pier Pressure","assets/theater/datu-4.mp4","assets/theater/datu-4.jpg",1],["Full Speed Ahead","assets/theater/datu-5.mp4","assets/theater/datu-5.jpg",4]],"diego":[["El Dorado","assets/theater/diego-1.mp4","assets/theater/diego-1.jpg",3],["A Day in the Sun","assets/theater/diego-2.mp4","assets/theater/diego-2.jpg",1],["Exact Change","assets/theater/diego-3.mp4","assets/theater/diego-3.jpg",2],["Nest Duty","assets/theater/diego-4.mp4","assets/theater/diego-4.jpg",4],["Buried Treasure","assets/theater/diego-5.mp4","assets/theater/diego-5.jpg",3]],"mateo":[["The Next Watch","assets/theater/mateo-1.mp4","assets/theater/mateo-1.jpg",4],["Local Landmark","assets/theater/mateo-2.mp4","assets/theater/mateo-2.jpg",3],["Basic Training","assets/theater/mateo-3.mp4","assets/theater/mateo-3.jpg",1],["The Wall","assets/theater/mateo-4.mp4","assets/theater/mateo-4.jpg",2],["A Gentle Breeze","assets/theater/mateo-5.mp4","assets/theater/mateo-5.jpg",4]],"steve":[["One Minute of Overtime","assets/theater/steve-1.mp4","assets/theater/steve-1.jpg",2],["Perfect Attendance","assets/theater/steve-2.mp4","assets/theater/steve-2.jpg",3],["You’re on Mute","assets/theater/steve-3.mp4","assets/theater/steve-3.jpg",4],["Out of Office","assets/theater/steve-4.mp4","assets/theater/steve-4.jpg",1],["Friday Forever","assets/theater/steve-5.mp4","assets/theater/steve-5.jpg",2]],"taho":[["The Usual","assets/theater/taho-1.mp4","assets/theater/taho-1.jpg",1],["On the House","assets/theater/taho-2.mp4","assets/theater/taho-2.jpg",2],["Back of the Line","assets/theater/taho-3.mp4","assets/theater/taho-3.jpg",4],["Extra Pearls","assets/theater/taho-4.mp4","assets/theater/taho-4.jpg",3],["Keep the Change","assets/theater/taho-5.mp4","assets/theater/taho-5.jpg",2]]}
+ const films={"datu":[["Catch of the Day","../1.2/assets/theater/datu-1.mp4","../2.0/assets/theater/datu-1.jpg",4],["The One That Got Away","../1.2/assets/theater/datu-2.mp4","../2.0/assets/theater/datu-2.jpg",2],["Official Portrait","../1.2/assets/theater/datu-3.mp4","../2.0/assets/theater/datu-3.jpg",3],["Pier Pressure","../1.2/assets/theater/datu-4.mp4","../2.0/assets/theater/datu-4.jpg",1],["Full Speed Ahead","../1.2/assets/theater/datu-5.mp4","../2.0/assets/theater/datu-5.jpg",4]],"diego":[["El Dorado","../1.2/assets/theater/diego-1.mp4","../2.0/assets/theater/diego-1.jpg",3],["A Day in the Sun","../1.2/assets/theater/diego-2.mp4","../2.0/assets/theater/diego-2.jpg",1],["Exact Change","../1.2/assets/theater/diego-3.mp4","../2.0/assets/theater/diego-3.jpg",2],["Nest Duty","../1.2/assets/theater/diego-4.mp4","../2.0/assets/theater/diego-4.jpg",4],["Buried Treasure","../1.2/assets/theater/diego-5.mp4","../2.0/assets/theater/diego-5.jpg",3]],"mateo":[["The Next Watch","../1.2/assets/theater/mateo-1.mp4","../2.0/assets/theater/mateo-1.jpg",4],["Local Landmark","../1.2/assets/theater/mateo-2.mp4","../2.0/assets/theater/mateo-2.jpg",3],["Basic Training","../1.2/assets/theater/mateo-3.mp4","../2.0/assets/theater/mateo-3.jpg",1],["The Wall","../1.2/assets/theater/mateo-4.mp4","../2.0/assets/theater/mateo-4.jpg",2],["A Gentle Breeze","../1.2/assets/theater/mateo-5.mp4","../2.0/assets/theater/mateo-5.jpg",4]],"steve":[["One Minute of Overtime","../1.2/assets/theater/steve-1.mp4","../2.0/assets/theater/steve-1.jpg",2],["Perfect Attendance","../1.2/assets/theater/steve-2.mp4","../2.0/assets/theater/steve-2.jpg",3],["You’re on Mute","../1.2/assets/theater/steve-3.mp4","../2.0/assets/theater/steve-3.jpg",4],["Out of Office","../1.2/assets/theater/steve-4.mp4","../2.0/assets/theater/steve-4.jpg",1],["Friday Forever","../1.2/assets/theater/steve-5.mp4","../2.0/assets/theater/steve-5.jpg",2]],"taho":[["The Usual","../1.2/assets/theater/taho-1.mp4","../2.0/assets/theater/taho-1.jpg",1],["On the House","../1.2/assets/theater/taho-2.mp4","../2.0/assets/theater/taho-2.jpg",2],["Back of the Line","../1.2/assets/theater/taho-3.mp4","../2.0/assets/theater/taho-3.jpg",4],["Extra Pearls","../1.2/assets/theater/taho-4.mp4","../2.0/assets/theater/taho-4.jpg",3],["Keep the Change","../1.2/assets/theater/taho-5.mp4","../2.0/assets/theater/taho-5.jpg",2]]}
  const heroes=Object.keys(films)
  let hero=heroes[0],close=null,theme='theater4'
  const wins=h=>Math.max(0,Math.floor(Save.data.stats.arcadeWins[h]||0))
