@@ -1,0 +1,226 @@
+{
+  "featured": "chasing-tomorrow",
+  "releases": [
+    {
+      "slug": "chasing-tomorrow",
+      "title": "Chasing Tomorrow",
+      "format": "LP",
+      "year": 2026,
+      "section": "albums",
+      "cover": "chasing-tomorrow.jpg",
+      "theme": "sunset",
+      "public": true,
+      "sunoAlbum": "e60998b4-9d4d-4b02-a12e-7271f9cec65f",
+      "genres": [
+        "Electronic pop",
+        "Melodic EDM",
+        "Piano house",
+        "Indie synth-pop",
+        "Stadium pop-rock"
+      ],
+      "summary": "Late-night drives, summer trips and the friends who made the long way home worth taking. Fifteen songs across electronic pop, piano house and stadium rock.",
+      "description": [
+        "Chasing Tomorrow is a celebration of the moments that make us feel alive. Blending euphoric electronic pop, melodic house, nostalgic synth-pop and anthemic pop-rock, the album captures spontaneous adventures, unforgettable summers, late-night drives and the people who make the journey worthwhile.",
+        "Across fifteen tracks, shimmering synthesizers, infectious melodies and heartfelt vocals explore love, friendship, nostalgia, personal growth and the excitement of an unwritten future.",
+        "It's a soundtrack for the places we've been, the memories we carry and the adventures still waiting for us.",
+        "The best days aren't necessarily behind us. We're still chasing tomorrow."
+      ],
+      "tracks": [
+        {
+          "title": "City of Lights",
+          "seconds": 222.4,
+          "suno": "e20a9560-5a27-4284-a1b9-faa03b2bccf5",
+          "note": "Start with a piano riff that leaves room for acoustic guitar to answer. Build the stadium feel out of handclaps and footsteps before the big electric guitar entrance.",
+          "lyrics": true
+        },
+        {
+          "title": "Somewhere in the Summer",
+          "seconds": 217.2,
+          "suno": "3f2514c8-334a-4ce6-b2aa-b9d04d4ae824",
+          "note": "Keep the piano intimate while the synth arpeggios spread out around it. The idea was to give a summer memory the scale of a festival chorus.",
+          "lyrics": true
+        },
+        {
+          "title": "No Plans Tonight",
+          "seconds": 185.16,
+          "suno": "3490432c-562c-4524-a4e9-1996be6fe049",
+          "note": "Let the piano carry the dance rhythm. A steady kick underneath leaves the bass free to bounce between the chords.",
+          "lyrics": true
+        },
+        {
+          "title": "Out of Office",
+          "seconds": 182.52,
+          "suno": "59639077-61ad-4d52-82c9-e88466224926",
+          "note": "Push the bass just off the beat against a steady house pulse. The brief called for the sudden freedom of shutting a laptop on Friday afternoon.",
+          "lyrics": true
+        },
+        {
+          "title": "One Stop Past Home",
+          "seconds": 172,
+          "suno": "8b6673b4-74cf-46e1-a0f2-810078a02d23",
+          "note": "Write the verses like two people telling their sides of the same story. Pass the lead from a conversational male voice to a lower female voice over a restrained synth arrangement.",
+          "lyrics": true
+        },
+        {
+          "title": "Anywhere With You",
+          "seconds": 156,
+          "suno": "1a7113c2-afab-423b-8b1b-3582c10db6f5",
+          "note": "Use short guitar plucks and a syncopated bass line to make space around the vocal. Save the lift into falsetto for the ends of phrases.",
+          "lyrics": true
+        },
+        {
+          "title": "Borrowed Daylight",
+          "seconds": 243.32,
+          "suno": "91c5af22-dcb9-405e-85e1-99c6784c7180",
+          "note": "Give a three-note vocal phrase to a Filipino bandurria. In the piano house arrangement I sketched, the instrument starts by answering the singer and gets the last word in the outro.",
+          "lyrics": true
+        },
+        {
+          "title": "Pocket Weather",
+          "seconds": 162.8,
+          "suno": "21712095-2b3c-4a08-9ae2-842f2f1b9f5c",
+          "note": "Leave little gaps between vocal lines for a handbell to answer. The goal was to make a tiny metallic sound stand out against a wide melodic house arrangement.",
+          "lyrics": true
+        },
+        {
+          "title": "Polaroid Skies",
+          "seconds": 177.6,
+          "suno": "21b4c125-d25e-4636-afdb-f5302a84e9ce",
+          "note": "Layer soft drums, rounded bass and doubled vocals around warm analog synths. I wanted the edges of the sound to feel as soft as an old photograph.",
+          "lyrics": true
+        },
+        {
+          "title": "The Spare Key",
+          "seconds": 183.6,
+          "suno": "735f1b12-62ea-4eef-88c8-93bf43110a2d",
+          "note": "Try a two-step garage beat underneath chamber strings. Give the plucked cello a rhythmic job alongside rim clicks and brushed percussion.",
+          "lyrics": true
+        },
+        {
+          "title": "Parallel Lines",
+          "seconds": 202.36,
+          "suno": "1bd736e8-c0d9-4bb4-98f3-7068eb110b94",
+          "note": "Keep the verses close together in the stereo field. Let the echoes drift apart as the chorus opens up, like two lines stretching toward the horizon.",
+          "lyrics": true
+        },
+        {
+          "title": "Afterglow",
+          "seconds": 229.6,
+          "suno": "f77fd6d3-f176-4f34-baf6-30fbbba93a7f",
+          "note": "Build a melodic electronic track around an exposed piano part. Let the same harmony grow into wide synth chords without losing that first intimate sound.",
+          "lyrics": true
+        },
+        {
+          "title": "Bleachers at Dawn",
+          "seconds": 177.16,
+          "suno": "d2ae6281-d614-4f34-88d4-df3f75b4bfce",
+          "note": "Put a half-speed vocal against a fast stadium-rock beat. The idea was to feel the rush of a reunion and the pull of an old memory at the same time.",
+          "lyrics": true
+        },
+        {
+          "title": "Young Forever",
+          "seconds": 218.4,
+          "suno": "ad41d2d1-c207-4c6f-b459-8ad6b960726f",
+          "note": "Set a handclap and foot-stomp rhythm under bright acoustic guitar. Leave gaps in the piano chords for an electric guitar to answer.",
+          "lyrics": true
+        },
+        {
+          "title": "Chasing Tomorrow",
+          "seconds": 254.88,
+          "suno": "6cefe03b-3bf6-48b8-b649-16ed45facf27",
+          "note": "Bring the piano back for the closing track. Start small, then gather the arpeggios, guitar and live percussion into one last electronic pop chorus.",
+          "lyrics": true
+        }
+      ]
+    },
+    {
+      "slug": "ekkyo",
+      "title": "越境 — EKKYO",
+      "format": "LP",
+      "year": 2026,
+      "section": "albums",
+      "cover": "ekkyo.jpg",
+      "theme": "crimson",
+      "public": false,
+      "genres": [
+        "Transcultural hip-hop",
+        "Experimental electronic",
+        "Alternative pop",
+        "International fusion"
+      ],
+      "summary": "Ten experiments in Japanese and bilingual hip-hop, from a waltz for two voices to a conversation between bluegrass and house music.",
+      "description": [
+        "越境 — EKKYO is an experimental journey beyond the boundaries of conventional music. Anchored in Japanese-language and bilingual hip-hop, the album brings together seemingly incompatible musical traditions, from classical waltzes and American bluegrass to Spanish flamenco, electro-swing, Filipino rondalla and contemporary electronic production.",
+        "Each track explores a different musical possibility, blending contrasting instruments, rhythms, cultures and vocal performances into unexpected combinations.",
+        "There is no single genre, no predetermined formula and no obligation to follow convention.",
+        "Music without borders. Creativity without rules."
+      ],
+      "tracks": [
+        {
+          "title": "改札の向こう — Beyond the Gate",
+          "seconds": 177.36,
+          "note": "Set clipped Japanese rap against short, muted shamisen phrases. Give the electric piano and low bass the longer notes so the consonants stay clear."
+        },
+        {
+          "title": "まだ見ぬ道 — Miles to Go",
+          "seconds": 209.16,
+          "note": "Take Japanese rap on a road trip through American bluegrass and melodic house. The challenge was to keep the acoustic picking nimble above a steady dance beat."
+        },
+        {
+          "title": "道化師 — The Jester",
+          "seconds": 193.52,
+          "note": "Pass a three-note vocal idea through the horn section. The electro-swing brief pairs a playful jazz arrangement with the precise phrasing of Japanese hip-hop."
+        },
+        {
+          "title": "七つ目の窓 — Seventh Window",
+          "seconds": 176.4,
+          "note": "Count seven eighth notes in groups of two, two and three, then straighten the chorus into four beats. The brief gives the marimba the count and asks the baritone sax to echo only the last two syllables."
+        },
+        {
+          "title": "さよならの先 — Beyond Goodbye",
+          "seconds": 224.8,
+          "note": "Write a Japanese rap duet with the sway of a chamber waltz. Keep both voices close to the microphone and let the piano carry the three-beat motion."
+        },
+        {
+          "title": "消えない火 — Unextinguished Flame",
+          "seconds": 272.92,
+          "note": "Set a tightly rhymed, low-register rap against a long, soaring vocal answer. Let the two voices take different approaches to the same emotion."
+        },
+        {
+          "title": "砂時計 — Hourglass",
+          "seconds": 212,
+          "note": "Use flamenco guitar to shape the attack of a Japanese hip-hop verse. I wanted the singer and guitarist to trade rhythmic accents across the beat."
+        },
+        {
+          "title": "留守電 — After the Tone",
+          "seconds": 186.4,
+          "note": "Make each prepared-piano tap feel like a second ticking past. The dub-techno arrangement leaves room for the spoken words to linger in the delay."
+        },
+        {
+          "title": "余白 — Room in the Margin",
+          "seconds": 181.6,
+          "note": "Leave a beat of breathing room around the vocal. The brief pairs a quiet chamber-soul waltz with soft, closely voiced chords."
+        },
+        {
+          "title": "帰り道は二つ — Two Ways Back",
+          "seconds": 213.6,
+          "note": "Move between Japanese rap and a sustained English pop chorus. The plan was to tie them together with Filipino rondalla, piano house and rolling electronic breakbeats."
+        }
+      ]
+    }
+  ],
+  "soundtracks": [
+    {
+      "title": "The Siege of Manila: 1574",
+      "href": "/play/manila/"
+    },
+    {
+      "title": "Dino-Kart Racer",
+      "href": "/dino-racers/"
+    },
+    {
+      "title": "Dino-Kart Racer 2: Fossil Rush",
+      "href": "/play/dino-kart-racer-2/"
+    }
+  ]
+}
