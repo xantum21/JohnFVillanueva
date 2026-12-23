@@ -9008,7 +9008,7 @@ for(const [id,details] of Object.entries({
   hp:128,speed:97,dmg:24,atkCd:.36,range:63,arc:1.55,kb:55,crit:.09,melee:true,
   dashCd:1.7,secCd:8,spCd:3.6,
   prim:['Cane Cut','Slash in a short arc. Stay close to fill the three drops beneath your feet.'],
-  sp:['Last Word','Thrust, then summon a masked swordsman for 3.4s. He strikes four times, plus one opening cut per drop.'],
+  sp:['Last Word','Thrust, then summon Crimson Cavalier for 3.4s. He strikes four times, plus one opening cut per drop.'],
   sec:['Take the Mist','Slip through danger for a moment. Each drop spent restores 5 health.'],
   style:'Dodge as a biting swarm. Spend drops before they fade. Blood heals up to 24 HP a second.'
  },
@@ -15335,6 +15335,14 @@ const CampVoice=(()=>{
   for(const [hero,id,url,seconds,caption] of AFTER_VOICES){
     takes[hero][id]=[[url,seconds,[[0,caption]]]];
   }
+  // Mortimer calls his Stand: the full shout first, then the short ones in turn. See production/stand-voices.json.
+  takes.vampire.stand=[
+    ['/play/manila/versions/2.9-Beta/assets/voices/vampire-stand.mp3',2.53,[[0,'Get them!'],[.96,'Crimson Cavalier!']]],
+    ['/play/manila/versions/2.9-Beta/assets/voices/vampire-stand-2.mp3',.91,[[0,'Cavalier!']]],
+    ['/play/manila/versions/2.9-Beta/assets/voices/vampire-stand-3.mp3',.76,[[0,'At them!']]],
+    ['/play/manila/versions/2.9-Beta/assets/voices/vampire-stand-4.mp3',1.17,[[0,'Once more!']]],
+    ['/play/manila/versions/2.9-Beta/assets/voices/vampire-stand-5.mp3',1.53,[[0,'Crimson Cavalier!']]]
+  ];
   for(const hero of TRAVELERS){
 
     const bank=TravelerSound.lines(hero);takes[hero]=bank;lines[hero]=bank.select[0];reactions[hero]=bank.first[0]
@@ -15433,25 +15441,40 @@ const CampVoice=(()=>{
       .then(bytes=>ctx.decodeAudioData(bytes)).then(b=>{cache.set(line,b);return b}).finally(()=>pending.delete(line)));
     return pending.get(line);
   }
-  function shout(){
-    const line=takes.taho?.ability?.[0],ctx=AudioSys.ctx,owner=G.p,session=G.run,turn=streetTurn;calls++;
+  // boost and delay let a call sit over, and just after, a loud effect. Returns false when it cannot be heard now.
+  function shout(line,boost=1,delay=0){
+    const ctx=AudioSys.ctx,owner=G.p,hero=owner?.hero,session=G.run,turn=streetTurn;calls++;
     // A cached call and a late decode must both belong to this exact play session.
-    const valid=()=>turn===streetTurn&&owner===G.p&&owner?.hero==='taho'&&session===G.run&&
+    const valid=()=>turn===streetTurn&&owner===G.p&&owner?.hero===hero&&session===G.run&&
       G.state==='playing'&&!document.hidden&&ctx===AudioSys.ctx&&ctx?.state==='running'&&
       G.settings.voiceVol&&!job?.source&&!street;
-    if(!line||!valid())return;
+    if(!line||!valid())return false;
     const play=b=>{if(!valid())return;try{
-      const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;g.gain.value=G.settings.voiceVol*trim(b);
+      const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;g.gain.value=G.settings.voiceVol*trim(b)*boost;
       street={source:s,gain:g,ctx,owner,session,level:g.gain.value};
       s.connect(g);g.connect(ctx.destination);
-      s.onended=()=>{if(street?.source===s)street=null;s.disconnect();g.disconnect()};s.start();
+      s.onended=()=>{if(street?.source===s)street=null;s.disconnect();g.disconnect()};s.start(delay?ctx.currentTime+delay:0);
     }catch{cancelStreet()}};
-    if(cache.has(line))return play(cache.get(line));
+    if(cache.has(line)){play(cache.get(line));return true}
     const t=performance.now();load(line).then(b=>{if(performance.now()-t<350)play(b)}).catch(()=>{});
+    return true;
+  }
+  // Summons can come every 3.6 s. The full shout opens each wave and returns after 25 s, short ones fill in between,
+  // and at least 7 s pass between any two, so the call stays an event.
+  let stood=null;
+  function stand(){
+    checkRun();
+    const list=takes[G.p?.hero]?.stand,t=G.time;if(!list)return;
+    const was=stood?.run===G.run&&t>=stood.at?stood:null;
+    if(was&&was.wave===G.wave&&t-was.at<7)return;
+    const full=!was||was.wave!==G.wave||t-was.full>=25,turn=was?.turn||0;
+    if(!shout(list[full?0:1+turn%(list.length-1)],1.4,.25))return;
+    stood={run:G.run,wave:G.wave,at:t,full:full?t:was.full,turn:full?turn:turn+1};
   }
   function checkRun(){
     if(run===G.run)return;
     if(G.p?.hero==='taho'&&takes.taho?.ability?.[0])load(takes.taho.ability[0]).catch(()=>{});
+    for(const line of takes[G.p?.hero]?.stand||[])load(line).catch(()=>{});
     run=G.run;last.clear();turns.clear();critical=lowHeard=false;quietUntil=warningUntil=0;
   }
   function warn(){
@@ -15465,7 +15488,7 @@ const CampVoice=(()=>{
   function event(id){
     // 2.7: the Taho call is a sound effect, so it plays in Training and exhibitions too (John's video was Training,
     // where the exhibition rule below silences combat dialogue).
-    if(id==='ability'&&G.p?.hero==='taho'&&G.state==='playing'&&!document.hidden){shout();return}
+    if(id==='ability'&&G.p?.hero==='taho'&&G.state==='playing'&&!document.hidden){shout(takes.taho?.ability?.[0]);return}
     if(!G.p||!G.run||(Exhibition.active()&&!G.moon&&id!=='scold')||Title.active()||document.hidden)return;
     checkRun();
     const linesForHero=takes[G.p.hero];
@@ -15475,7 +15498,7 @@ const CampVoice=(()=>{
     // queue waits for loading and holds a caption 2.5 s, so it missed most shouts; it fires like a sound effect instead.
     const now=performance.now(),combat=id==='clock'||id==='ability';
     if(id==='scold'&&job)return;
-    if(now<(last.get(id)||0)||combat&&(now<quietUntil||job))return;
+    if(now<(last.get(id)||0)||combat&&(now<quietUntil||job||street))return;
     if(job?.kind.startsWith('boss.')&&!id.startsWith('ending.')&&id!=='defeat')return;
     if(id==='recovery'&&job)return;
     const i=turns.get(id)||0;turns.set(id,i+1);
@@ -15556,7 +15579,7 @@ const CampVoice=(()=>{
       $(j.caption).innerHTML='<b>'+(j.line[3]||HEROES[j.hero].name)+'</b> · '+parts[i][1];
     }
   }
-  return {enter,replay,tick,stop,select,event,warn,screen,speaking:()=>!!(job?.source||street),calls:()=>calls};
+  return {enter,replay,tick,stop,select,event,stand,warn,screen,speaking:()=>!!(job?.source||street),calls:()=>calls};
 })();
 // Compact, nonverbal arcade reactions. The game owns all timing and damage.
 // Source pitch, first two vowel resonances, impact material.
@@ -20220,8 +20243,8 @@ const NightCourt=(()=>{
  function summon(p,a,n,r){
   const z=p.dusk.second=duelist(p.x,p.y,a,n,r,G.time,G.wave);
   follow(p,z);
-  shake(3.5);sfx('cane.summon');
-  floatText(p.x,p.y-74,'EN GARDE',violet)
+  shake(3.5);sfx('cane.summon');if(p===G.p)CampVoice.stand();
+  floatText(p.x,p.y-74,'CRIMSON CAVALIER!',violet)
  }
  function lunge(p,w,attack){
   const a=p.aim,r=Arsenal.range(p),target=KitCombat.lane(p,a,MerchantMoves.trace(p,a,r).distance,8)[0];
