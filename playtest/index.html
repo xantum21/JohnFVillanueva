@@ -3065,6 +3065,8 @@ body[data-input=pad] .cx-tabs{margin-right:34px}
 
 /* Keep the warning above the player's head, even while the entry animation scales. */
 #stage #banner{padding-bottom:0;top:16%;height:18%;transform-origin:50% 50%}
+/* A boss adds its bar and the name of its move, so messages start below them. */
+#stage:has(#bossbar:not(.hidden)) #banner{top:23%}
 #stage #banner #banner-t{font-size:36px;line-height:1.08;padding:2px 44px}
 #stage #banner #banner-s{font-size:23px}
 #stage #lesson{background:linear-gradient(120deg,#061720ec,#0c222fc9);padding:18px}
@@ -3807,7 +3809,7 @@ body[data-mobile=true][data-input=touch] #stage #hud #slots {display:none}
    half sideways and a third upright, so these sizes look large here. */
 body[data-mobile=true] #stage #hud #xpbar{height:26px}
 body[data-mobile=true] #stage #hud #xptext{font-size:26px}
-body[data-mobile=true] #stage #hud #heroline{font-size:26px;white-space:nowrap}
+body[data-mobile=true] #stage #hud #heroline{font-size:26px;white-space:nowrap;max-width:370px;overflow:hidden;text-overflow:ellipsis}
 body[data-mobile=true] #stage #hud :is(#hud-tl,#hud-tr){top:32px}
 body[data-mobile=true] #stage #hud #hud-tc{top:28px}
 body[data-mobile=true] #stage #hud #phaseline{font-size:27px}
@@ -3816,12 +3818,13 @@ body[data-mobile=true] #stage #hud #newpages{font-size:26px;top:134px;max-width:
 body[data-mobile=true] #stage #hud #newpages::before{font-size:24px}
 body[data-mobile=true] #stage #banner #banner-s{font-size:28px}
 body[data-mobile=true] #stage #hud #bossbar{top:106px}
+body[data-mobile=true] #stage:has(#bossbar:not(.hidden)) #banner{top:29%}
 @media (orientation:portrait){
  body[data-mobile=true] #stage #hud #xpbar{height:36px}
  body[data-mobile=true] #stage #hud #xptext{font-size:36px}
  body[data-mobile=true] #stage #hud :is(#hud-tl,#hud-tr){top:42px}
  body[data-mobile=true] #stage #hud #hud-tc{top:38px}
- body[data-mobile=true] #stage #hud #heroline{font-size:34px}
+ body[data-mobile=true] #stage #hud #heroline{font-size:34px;max-width:320px}
  body[data-mobile=true] #stage #hud #waveline{font-size:40px}
  body[data-mobile=true] #stage #hud #phaseline{font-size:35px}
  body[data-mobile=true] #stage #hud #hud-tr .gold{font-size:38px}
@@ -4358,7 +4361,7 @@ body[data-mobile=true] #stage #soundroom .row .btn{padding:5px 9px;font-size:18p
         </div>
         <div class="menu-level" id="menu-progress" role="group" aria-label="Game Stats" hidden>
           <div class="menu-section">Game Stats</div>
-          <section class="playtime" aria-label="Playtime"><div>Playtime <strong id="played-total">0h 00m 00s</strong></div><small id="played-note">Offline playtest · Separate save</small></section>
+          <section class="playtime" aria-label="Playtime"><div>Playtime <strong id="played-total">0h 00m 00s</strong></div><small id="played-note">Test build · Separate save</small></section>
           <button class="btn" data-act="stats-view" data-arg="played">Played</button>
           <button class="btn" data-act="records">Records</button>
           <button class="btn" data-act="stats-view" data-arg="mastery">Mastery</button>
@@ -6260,7 +6263,7 @@ const Playtime=(()=>{
    flush();
    const seconds=Math.floor((stored+pending)/1000),two=n=>String(n).padStart(2,'0');
    $('played-total').textContent=Math.floor(seconds/3600)+'h '+two(Math.floor(seconds/60)%60)+'m '+two(seconds%60)+'s';
-   $('played-note').textContent=TEMP_PROFILE?'Temporary preview only':available?'Offline playtest · Separate save':'Playtime could not be saved'
+   $('played-note').textContent=TEMP_PROFILE?'Temporary preview only':available?'Test build · Separate save':'Playtime could not be saved'
  }
  return {tick,stop,show,flush,byHero,unwritten:()=>Math.floor(pending),restored(){deltas.clear();last=null;pending=stored=0;available=true}}
 })();
@@ -18814,7 +18817,7 @@ Engines.register('vampire', { label: 'Glass', color: '#e0314f', value: p => p.du
    this file tells them which one and adds weight around the feet. */
 const FoeMotion=(()=>{
  const {PI,cos,sin,abs,min,max,round,floor,hypot,atan2}=Math;
- const book=new WeakMap(),fallen=[],LIMIT=22,BOX=120,RES=2,STRIKE=.22;
+ const book=new WeakMap(),fallen=[],spare=[],tops={},LIMIT=22,BOX=120,RES=2,STRIKE=.22;
  // step: height of a stride. lean: how far the body tips into a run or a blow.
  // squash: give in the body. fall: topple (flesh), break (machines), fade (spirits).
  const plain={step:1.5,lean:.1,squash:.07,fall:'topple'},styles={};
@@ -18877,8 +18880,11 @@ const FoeMotion=(()=>{
    const dt=G.time-m.at;m.at=G.time;
    if(dt<0||dt>.5){m.x=e.x;m.y=e.y;m.pose='idle';m.hitAt=undefined}
    const dx=e.x-m.x,dy=e.y-m.y,run=dt>0&&dt<.5?hypot(dx,dy)/dt:0;
+   const broken=G.time-m.broke<STRIKE&&G.time>=m.broke;
    const [was]=[m.pose],[pose,k]=phase(e,m);
-   if(was==='wind'&&pose!=='wind'&&pose!=='hurt'&&pose!=='strike'||was==='wind'&&pose==='wind'&&m.k>.8&&k<m.k-.4){
+   // An attack that was knocked out of their hands ends in a flinch, never in a blow.
+   if(broken&&pose!=='wind'&&pose!=='strike'){m.pose='hurt';m.k=1;m.full=0;m.hitAt=undefined}
+   else if(was==='wind'&&pose!=='wind'&&pose!=='hurt'&&pose!=='strike'||was==='wind'&&pose==='wind'&&m.k>.8&&k<m.k-.4){
      m.hitAt=G.time;m.full=0;m.pose='strike';m.k=0;
    }else{m.pose=pose;m.k=k;if(pose!=='wind')m.full=0}
    // The white blink can be switched off, so lost health counts as a hit as well.
@@ -18895,6 +18901,9 @@ const FoeMotion=(()=>{
    return m;
  }
 
+ // Called where an attack is interrupted. Only the picture remembers it.
+ const broke=e=>{const m=book.get(e);if(m)m.broke=G.time};
+
  /* ---------- weight ---------- */
  const ease=k=>k*k*(3-2*k),swift=k=>1-(1-k)**3;
  // Drawn around the feet, so shadows, footing and the true position never move.
@@ -18908,13 +18917,13 @@ const FoeMotion=(()=>{
      // Sink and pull back, with a tremor just before the release.
      const k=ease(min(1,m.k*1.5));
      lean=-q.lean*1.3*k*along;sy=1-q.squash*1.25*k;sx=1+q.squash*.8*k;push=-2*k;
-     if(m.k>.72)push+=floor(G.time*30)%2?.8:-.8;
+     if(m.k>.72&&G.settings.shake)push+=floor(G.time*30)%2?.8:-.8;
    }else if(m.pose==='strike'){
      const k=e.ram>0||m.k===.5?.75:1-swift(m.k);
      lean=q.lean*2*k*along;sy=1+q.squash*1.1*k*(m.view==='side'?-.4:1);sx=1+q.squash*k*(m.view==='side'?1.4:-.5);push=4*k;
    }else if(m.pose==='rest'){
      const b=sin(G.time*7+m.seed*6);sy=1-q.squash*.7+b*.018;sx=1+q.squash*.4-b*.012;lean=q.lean*.45*along;
-   }else if(m.pose==='hurt')push=sin(G.time*34)*.9;
+   }else if(m.pose==='hurt')push=G.settings.shake?sin(G.time*34)*.9:0;
    else if(m.pose==='walk'){
      const b=abs(sin((e.anim??G.time)*(e.kingType?12:10)+m.seed*6));
      up=q.step*b*m.go;sy=1+q.squash*.55*(b-.5)*m.go;sx=1-q.squash*.4*(b-.5)*m.go;lean=q.lean*.5*m.go*along;
@@ -18938,25 +18947,25 @@ const FoeMotion=(()=>{
  // The body is copied once, in its hurt pose, and thrown away from the blow.
  function fall(e,paint){
    if(e.type==='engine'&&G.p)return SiegeEngine.fall(e); // it comes apart in its own way
-   if(!G.p||e.prop||e.mount||e.mirror||e.type==='engine'||e.flee||G.moon&&!NightBodies.of(e))return; // the night's bosses play their own endings
-   const big=major(e),s=big?BOX*2:BOX,c=fallen.length>=LIMIT?fallen.shift().c:mkCanvas(s*RES,s*RES);
+   if(!G.p||e.prop||e.mount||e.mirror||e.type==='engine'||e.flee||!onScreen(e,60)||G.moon&&!NightBodies.of(e))return; // the night's bosses play their own endings
+   const big=major(e),s=big?BOX*2:BOX,c=fallen.length>=LIMIT?fallen.shift().c:spare.pop()||mkCanvas(s*RES,s*RES);
    if(c.width!==s*RES){c.width=c.height=s*RES}
    const g=c.getContext('2d'),body={...e,x:s/2,y:s*.72,flash:0,moving:false,wind:0,ram:0,rest:0,stun:0,bleedT:0,lift:0,tossUntil:0,flatUntil:0,hp:1,maxHp:1,state:'move',dead:true,fallen:true,craft:e.craft?.form?{form:e.craft.form,beat:0}:null};
    const m=read(e);
    book.set(body,{...m,at:G.time,pose:'hurt',k:1,kick:-9});
    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.setTransform(RES,0,0,RES,0,0);g.imageSmoothingEnabled=false;
-   try{paint(g,body)}catch(error){return} // a picture must never stop the fight
+   try{paint(g,body)}catch(error){spare.push(c);return} // a picture must never stop the fight
    const a=atan2(e.y-G.p.y,e.x-G.p.x);
-   fallen.push({c,s,x:e.x,y:e.y,a,side:cos(a)<0?-1:1,t:0,at:G.time,big,how:of(e).fall,life:big?1.5:.62,w:(e.r||7)*2.2});
+   fallen.push({c,s,x:e.x,y:e.y,a,side:cos(a)<0?-1:1,t:0,at:G.time,big,how:of(e).fall,life:big?1.5:.62,flat:!!e.pursuer,w:(e.r||7)*2.2});
  }
  // Under every living body, so a crowd stays readable.
  function remains(g,hd){
    SiegeEngine.remains(g);
    for(let i=fallen.length-1;i>=0;i--){
      const q=fallen[i],t=(G.time-q.at)/q.life;
-     if(t>=1||t<0){fallen.splice(i,1);continue}
+     if(t>=1||t<0){spare.push(q.c);fallen.splice(i,1);continue}
      if(!onScreen(q,60))continue;
-     const z=hd?1.4:1,s=q.s,k=swift(min(1,t*(q.big?2.2:1.9))),far=(q.big?10:20)*k;
+     const z=hd&&!q.flat?1.4:1,s=q.s,k=swift(min(1,t*(q.big?2.2:1.9))),far=(q.big?10:20)*k;
      g.save();g.imageSmoothingEnabled=false;
      g.translate(round(q.x+cos(q.a)*far),round(q.y+sin(q.a)*far*.6));g.scale(z,z);
      if(q.how!=='fade'){g.globalAlpha=.3*(1-t);g.fillStyle='#120b1c';g.beginPath();g.ellipse(0,1,q.w*(.35+.2*k),q.w*.13,0,0,PI*2);g.fill()}
@@ -18981,9 +18990,18 @@ const FoeMotion=(()=>{
    }
  }
  const reset=()=>{fallen.length=SiegeEngine.wrecks.length=0};
+ // How far a redrawn body reaches above its feet, measured once for each type.
+ function top(e){
+   if(tops[e.type]!==undefined)return tops[e.type];
+   const c=mkCanvas(BOX,BOX),g=c.getContext('2d',{willReadFrequently:true}),feet=BOX-20;
+   g.translate(BOX/2,feet);bodies[e.type](g,{...e,flash:0,state:'move'},{...read(e),view:'front',pose:'idle',k:0});
+   // Only the middle counts, up to 30, so a raised blade or pole is not taken for the head.
+   const wide=7,d=g.getImageData(BOX/2-3,0,wide,BOX).data;let i=3;while(i<d.length&&!d[i])i+=4;
+   return tops[e.type]=min(30,feet-floor(i/4/wide));
+ }
  // A copy made for one drawing keeps the memory of the original.
  const share=(copy,e)=>{if(book.has(e))book.set(copy,book.get(e));return copy};
- return {style,bodies,share,read,draw,fall,remains,reset,fallen,major,threat};
+ return {style,bodies,share,read,broke,top,draw,fall,remains,reset,fallen,major,threat};
 })();
 /* 2.7 Lola pilot: the Count (review/combat-rework/heroes/lola.md).
  * Every Lola weapon hit adds one to that foe's Count (1-2-3 fingers over its head).
@@ -23423,7 +23441,7 @@ const StormTroops = (() => {
     // The volley outlives the whistle, but not the sergeant.
     if (G.hazards.some(h => h.owner === e)) G.hazards = G.hazards.filter(h => h.owner !== e);
     if (e.state === 'move' || e.state === 'rec') return;
-    e.hook = e.follow = null; rest(e, t, t + .3);
+    e.hook = e.follow = null; rest(e, t, t + .3); FoeMotion.broke(e);
   }
   // Every broken attack makes the next one firm, as with every other pack: no weapon can lock an enemy out of the fight.
   function struck(e, o) {
@@ -23709,7 +23727,9 @@ const CrewNames = (() => {
     const w = Math.ceil(Math.max(a, b)) + 14, h = 29;
     const x = Math.round(clamp(tag.x - w / 2, cx + 6, cx + VW - w - 6)), high = hd ? 56 : 34;
     // Above the enemy, or under its feet when that would cover the hero.
-    const spot = dy => Math.round(clamp(tag.y + dy, cy + 66, cy + VH - h - 60)), covers = y => p.x > x - 14 && p.x < x + w + 14 && y < p.y + 12 && y + h > p.y - high;
+    // A boss adds its bar and the name of its move below the wave line.
+    const roof = G.boss && !G.boss.dead ? (Mobile.enabled ? 112 : 92) : 66;
+    const spot = dy => Math.round(clamp(tag.y + dy, cy + roof, cy + VH - h - 60)), covers = y => p.x > x - 14 && p.x < x + w + 14 && y < p.y + 12 && y + h > p.y - high;
     let y = spot(-tall - h), under = false; if (covers(y) && !covers(spot(14))) { y = spot(14); under = true; }
     const over = covers(y);
     g.globalAlpha = Math.min(1, left / .4, (G.time - tag.from) / .15) * (over ? .4 : 1);
@@ -31351,8 +31371,8 @@ function drawEnemy(g, e) {
   if(d.storm&&!e.fallen)StormArt.footing(g,e);
   drawRallyRecipient(g, e);
   if (e.flee) g.globalAlpha = Math.max(0.25, 1 - e.fleeT / 4.5);
-  if (e.champ) { pxArc(g, e.x, e.y + 1, 9, 0, 6.283, (G.time * 6 | 0) % 2 ? '#ffd84a' : (e.trait ? TRAITS[e.trait].color : '#e8b23a'), 1); traitRing(g, e); if(!own)g.drawImage(img, x - 1, y - 4, spr.w + 3, spr.h + 4); } else if(!own)g.drawImage(img,x,y,spr.w,spr.h);
-  if(own){g.save();g.translate(Math.round(e.x),Math.round(e.y));if(e.champ)g.scale(1.14,1.14);own(g,e,FoeMotion.read(e));g.restore()}
+  if (e.champ) { if(!e.fallen){pxArc(g, e.x, e.y + 1, 9, 0, 6.283, (G.time * 6 | 0) % 2 ? '#ffd84a' : (e.trait ? TRAITS[e.trait].color : '#e8b23a'), 1); traitRing(g, e, !own);} if(!own)g.drawImage(img, x - 1, y - 4, spr.w + 3, spr.h + 4); } else if(!own)g.drawImage(img,x,y,spr.w,spr.h);
+  if(own){g.save();g.translate(Math.round(e.x),Math.round(e.y));if(e.champ)g.scale(1.14,1.14);own(g,e,FoeMotion.read(e));g.restore();if(e.champ&&e.trait==='volatile'&&!e.fallen)drawFuse(g,e,FoeMotion.top(e)*1.14+2)}
   if(e.elite)Elites.dress(g,e);
   if(d.storm)StormArt.plate(g,e);
   else if(!own&&d.specialist)FormationArt.equipment(g,e);
@@ -31614,7 +31634,7 @@ const DRAWLIST = [];
 const StormBodies=(()=>{
  const {PI,cos,sin,abs,min,max,round,floor,hypot,sqrt}=Math;
  // Drawing board: the ground point between the feet is OX,OY. One cell is width/36 of a world pixel.
- const W=230,H=204,OX=112,OY=114,INK=0xff240f17,LIMIT=900;
+ const W=230,H=204,OX=112,OY=114,INK=0xff240f17,LIMIT=2000;
  const WIDTH={scaler:18,repeater:18,langxian:19,rattan:21,chainhook:20,bomber:20,kegman:22,sergeant:21,swivel:21,changdao:26};
  const sheet=new Uint32Array(W*H),cell=new Uint32Array(W*H),book=new Map(),dyes={},heads={};
  let ink,x0,y0,x1,y1,board,bg,unit=1;
@@ -32086,7 +32106,9 @@ const StormBodies=(()=>{
    keg:e.keg!==false,thrown:!!e.hook,near:q==='scaler'&&hypot(G.p.x-e.x,G.p.y-e.y)<52,wave:q==='sergeant'?floor(t*4+m.seed*4)%4:0,sway:m.pose==='walk'?[0,.7,1,.7,0,-.7,-1,-.7][n]:n?.3:-.2};
   const key=[q,v,m.pose,n,k,acting?turnOf(A):'',o.light|0,o.lane|0,o.alt|0,guard,blink|0,beat&&q==='swivel'|0,q==='kegman'?o.keg|0:'',o.thrown|0,o.near|0,o.wave].join();
   let b=book.get(key);
-  if(!b){if(book.size>=LIMIT)book.delete(book.keys().next().value);b=build(q,o);book.set(key,b)}
+  // The picture used longest ago leaves first, so a large siege keeps the ones it needs.
+  if(b)book.delete(key);else{if(book.size>=LIMIT)book.delete(book.keys().next().value);b=build(q,o)}
+  book.set(key,b);
   const s=WIDTH[q]/36;
   g.save();if(left)g.scale(-1,1);
   g.drawImage(e.flash>0?b.white||(b.white=whiteCanvas(b.c)):b.c,b.x*s,b.y*s,b.w*s,b.h*s);
@@ -34852,11 +34874,13 @@ function drawAllies(g) {
     if (a.state === 'hunt' && a.life < 1.2 && (!G.settings.flash || (G.time * 10 | 0) % 2)) { g.fillStyle = '#7fe0ff'; g.fillRect(x - 1, Math.round(y - a.z - 35 + bob), 2, 2); }      // about to depart
   }
 }
-function traitRing(g, e) {
+// The lit fuse of a champion that bursts. top is its height above the feet, clear of the head.
+function drawFuse(g, e, top) { g.fillStyle = (G.time * 8 | 0) % 2 ? '#ffd84a' : TRAITS.volatile.color; g.fillRect(Math.round(e.x) - 1, Math.round(e.y - top), 2, 2); g.fillStyle = '#3a2a22'; g.fillRect(Math.round(e.x), Math.round(e.y - top) + 2, 1, 2); }
+function traitRing(g, e, fuse = true) {
   const T = TRAITS[e.trait]; if (!T) return;
   if (e.trait === 'shield') { if (e.guardT <= 0) { const a = Math.atan2(G.p.y - e.y, G.p.x - e.x); pxArc(g, e.x, e.y - 5, 11, a - 1, a + 1, '#6ac8ff', 2); pxArc(g, e.x, e.y - 5, 12, a - 0.7, a + 0.7, '#e6fbff', 1); } }
   else if (e.trait === 'swift') { g.fillStyle = T.color; for (let i = 1; i <= 3; i++) g.fillRect(Math.round(e.x - e.face * (5 + i * 4)), Math.round(e.y - 9 + i * 2), 4 - i, 1); }
-  else if (e.trait === 'volatile') { g.fillStyle = (G.time * 8 | 0) % 2 ? '#ffd84a' : T.color; g.fillRect(Math.round(e.x) - 1, Math.round(e.y) - 22, 2, 2); g.fillStyle = '#3a2a22'; g.fillRect(Math.round(e.x), Math.round(e.y) - 20, 1, 2); }
+  else if (e.trait === 'volatile') { if (fuse) drawFuse(g, e, 22); }
   else if (e.trait === 'banner') g.drawImage(SPR.raiderBanner, Math.round(e.x) + 9, Math.round(e.y) - 24, 8, 11);
 }
 
@@ -46460,7 +46484,7 @@ const Theater=(()=>{
  // four plus the four early After Dawn movies have distinct earlier cuts.
  const earlyScores={dawn:'daybreak',grave:'grave_steps',ball:'ballroom_keys',long:'long_watch'};
  const earlyKeys=['arcade1','arcade3','arcade4','arcade5',...Object.keys(earlyScores)];
- const originals=h=>!!films[h]?.[0][1];
+ const originals=h=>!!films[h]?.[0][2]; // the still ships with every build, the film does not
  const earlyOpen=(h,key)=>originals(h)&&earlyKeys.includes(key)&&
    owns(h,key);
  function earlyFilm(h,key){
@@ -46510,7 +46534,7 @@ const Theater=(()=>{
   spotlight.hidden=!visible;
   if(!visible){spotlight.innerHTML='';return}
   const f=after?(AfterDawn.earned(h,'dawn')?DawnFilms[h]:null):feature(h),name=HEROES[h].name;
-  const label=after?'Blood Moon':'Arcade', teaser=after?'Earn a Dawn Seal with '+name+'.':'Win Arcade as '+name+' to open this film.';
+  const label=after?'Blood Moon':'Arcade', teaser=after?'Earn a Dawn Seal with '+name+'.':'Win Arcade as '+name+(FILMS?' to open this film.':'. The film comes with the full desktop game.');
   spotlight.innerHTML='<button type="button" class="feature-card" data-act="'+(after?'after-watch':'definitive-film')+'" data-arg="'+(after?'dawn':h)+'" '+(f?'':lockAttrs(teaser))+'>'+
     (f?'<img alt="" src="'+f.poster+'">':'<i aria-hidden="true">◆</i>')+
     '<span><small>'+label+' &nbsp; · &nbsp; '+name+'</small><strong>'+(f?f.title:'First victory')+'</strong>'+
@@ -46535,7 +46559,7 @@ const Theater=(()=>{
   }
   const price=archivePrice,balance=Save.data.funds;
   $('archive-buy').innerHTML=mask(h)===511?'<b>✓ Archive complete</b>':
-    '<div><strong>'+HEROES[h].name+' · Beta collection</strong><small>All earlier films for this defender · '+balance+' Gold available</small></div>'+
+    '<div><strong>'+HEROES[h].name+' · Beta collection</strong><small>'+(!FILMS&&originals(h)?'Reel 02 and the early cuts play in the full desktop game. The other films play here.':'All earlier films for this defender')+' · '+balance+' Gold available</small></div>'+
     '<button class="btn gold" data-act="beta-buy" data-arg="'+h+'" '+(balance<price||!Save.ok?lockAttrs(Save.ok?'You need '+(price-balance)+' more Gold.':'This browser is blocking storage.'):'')+'>Unlock · '+price+' Gold</button>';
   $('reels').innerHTML=films[h].map(([title,,still],i)=>{
    title=Director.lookup(h,'arcade'+(i+1))?.[0]||title;
@@ -46560,7 +46584,7 @@ const Theater=(()=>{
     setTimeout(()=>{delete ask.dataset.sure;ask.textContent=was},5000);sfx('click');return
    }
   }
-  else if(!window.confirm('Spend '+archivePrice+' Gold to unlock all earlier films for '+HEROES[h].name+'? This purchase is permanent.'))return;
+  else if(!window.confirm('Spend '+archivePrice+' Gold to unlock all earlier films for '+HEROES[h].name+'?'+(!FILMS&&originals(h)?' Reel 02 and the early cuts play only in the full desktop game.':'')+' This purchase is permanent.'))return;
   if(!Save.commit(d=>{d.betaFilms[h]=511;d.funds-=archivePrice})){
    $('archive-buy').textContent='Purchase cancelled. Check storage or reload this profile.';return
   }
@@ -46820,7 +46844,8 @@ const Theater=(()=>{
      }
      return;
    }
-   if(!pending||WinCard.active)return;
+   // Without films the card waits for Continue, so the story on screen can be read first.
+   if(!pending||WinCard.active||!FILMS&&current(pending))return;
    const p=pending;
    if(!current(p)){pending=null;return}
    if(document.hidden||performance.now()<p.at||CampVoice.speaking())return;
@@ -48154,7 +48179,7 @@ const Nightfall=(()=>{
  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
  const slow=p=>G.moon?.visitors?.pools.some(q=>distance(q,p)<=q.r) ? .69 : G.moon?.grove?.slow>0 ? .78 : 1;
  const canHeal=(e,f)=>f!==e&&!f.dead&&f.hp>0&&f.hp<f.maxHp&&distance(e,f)<=95;
- function cancel(e){if(e.omen&&e.omen.phase!=='rest'){e.omen=null;e.cd=.68}}
+ function cancel(e){if(e.omen&&e.omen.phase!=='rest'){e.omen=null;e.cd=.68;FoeMotion.broke(e)}}
  // Clip the center line to the first solid edge using the same radius as
  // normal movement. No sliding around corners or recalculating on impact.
  function lane(e,p,length){
@@ -71376,7 +71401,7 @@ const Terrain=(()=>{
     of the open ground the patch color takes, 0 to 1. road: {color,mix,half,rough}.
     swing: strength of the light and dark banks. An arena without sites gives
     one soil and an at(x,y), the distance in pixels outside its paths. */
- function lay(layer,{sites,soil,patch,cover=.4,road,swing=.16,pool=.12,cell=2,at}){
+ function lay(layer,{sites,soil,patch,cover=.4,road,swing=.16,pool=.12,at}){
   const W=WORLD_W,H=WORLD_H,w=W/3,h=H/4;
   if(!sites){soil=Array(12).fill(soil);patch=Array(12).fill(patch);pool=0}
   if(!(layer instanceof MapLayer)){
@@ -71387,10 +71412,11 @@ const Terrain=(()=>{
   const xs=[0,1,2].map(i=>sites?.[i].x||0),ys=[0,3,6,9].map(i=>sites?.[i].y||0);
   // The slow shapes are sampled every 8 pixels and joined with straight
   // lines. Only fine grain and dithering are worked out for each mark.
-  const STEP=8/cell,span=(layer.size+2*MAP_BLEED)/8+1,fields=[0,1,2,3].map(()=>new Float32Array(span*span));
+  const span=(layer.size+2*MAP_BLEED)/8+1,fields=[0,1,2,3].map(()=>new Float32Array(span*span));
   const [broads,mids,sides,lanes]=fields,{sqrt,abs}=Math;
   layer.base=(ctx,left,top,width,height,bleed)=>{
-   const n=(layer.size+2*bleed)/cell;
+   // Performance mode paints coarser grain, for about a quarter of the work.
+   const cell=G.settings.lite?4:2,STEP=8/cell,n=(layer.size+2*bleed)/cell;
    if(!sheet||sheet.width!==n)sheet=mkCanvas(n,n);
    const g=sheet.getContext('2d'),image=g.createImageData(n,n),out=image.data;
    for(let j=0,k=0;j<span;j++)for(let i=0;i<span;i++,k++){
@@ -77826,11 +77852,11 @@ const PackSense=(()=>{
  function interrupt(e){
    if(e.firm)return false;
    if(e.street&&e.street.phase!=='rest'&&StreetMoves.cancel(e)){
-     e.shaken=true;burst(e.x,e.y-9,7,['#fff4b0',e.d.color],85,.3,2);sfx('guard.clang');return true;
+     FoeMotion.broke(e);e.shaken=true;burst(e.x,e.y-9,7,['#fff4b0',e.d.color],85,.3,2);sfx('guard.clang');return true;
    }
-   if(raised(e)){e.state='move';e.cd=max(e.cd,REST);e.shaken=true}
+   if(raised(e)){FoeMotion.broke(e);e.state='move';e.cd=max(e.cd,REST);e.shaken=true}
    if(!e.kingType||!busy(e))return false;
-   clear(e);e.shaken=true;
+   clear(e);FoeMotion.broke(e);e.shaken=true;
    e.rest=e.recover=REST;e.cd=max(e.cd,REST+.7);
    burst(e.x,e.y-9,7,['#fff4b0',e.d.color],85,.3,2);sfx('guard.clang');
    return true;
