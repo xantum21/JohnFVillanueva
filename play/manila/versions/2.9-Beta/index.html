@@ -5430,8 +5430,16 @@ const ErrorReport=(()=>{
     if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');
     dialog.querySelector('#error-home').focus();
   }
-  window.addEventListener('error',e=>halt(e.error||e.message,'window error'));
-  window.addEventListener('unhandledrejection',e=>halt(e.reason,'unhandled promise'));
+  // The frame loop reports its own failures. Anything else that reaches the
+  // window after startup may come from a browser or chat app that hosts the
+  // page, so it is noted for the report and the fight goes on.
+  function stray(error,source){
+    if(stage==='startup')return halt(error,source);
+    console.error('Manila '+VERSION+' · '+source,error);
+    log(source+': '+clean(error).slice(0,300));
+  }
+  window.addEventListener('error',e=>{if(e.error||e.message)stray(e.error||e.message,'window error')});
+  window.addEventListener('unhandledrejection',e=>stray(e.reason,'unhandled promise'));
   for(const key of ['keydown','keyup'])window.addEventListener(key,e=>{
     if(stopped)e.stopImmediatePropagation();
   },true);
@@ -6013,6 +6021,12 @@ const GameStorage={
    if(this.profile()!=='greater')return false;
    return this.grandfathered??=!!inspectProfile('greater',true).data
  },
+ // The second save is only offered to a player who has something in it. A
+ // damaged one still counts, so it can be reached and exported.
+ otherSave(){
+   const {rank}=inspectProfile(this.profile()==='compact'?'greater':'compact');
+   return rank===3||rank===1
+ },
  switchProfile(){
    if(KINGDOM||TEMP_PROFILE||G.state!=='menu'||Exhibition.active()||!['settings','menu'].includes(UI.current))return false;
    if(Save.conflict||!Save.ok&&!Save.readBlocked){
@@ -6114,6 +6128,12 @@ const GameStorage={
  setItem(k,v){
    if(KINGDOM||TEMP_PROFILE){(KINGDOM?expeditionSlots:kingdomSession).set(this.key(k),String(v));return}
    localStorage.setItem(this.key(k),v)
+ },
+ // Awards that outlast a trip skip the borrowed store and go to the player's own save.
+ getLasting(k){return TEMP_PROFILE?this.getItem(k):profileValue(this.profile(),k)},
+ setLasting(k,v){
+   if(TEMP_PROFILE)this.setItem(k,v);
+   else localStorage.setItem(profilePrefix(this.profile())+k,String(v))
  },
  removeItem(k){
    if(KINGDOM||TEMP_PROFILE){(KINGDOM?expeditionSlots:kingdomSession).delete(this.key(k));return}
@@ -14295,7 +14315,7 @@ const PLAYBACK_TRACKS = {...MUSIC_DATA,...STAGE_SCORES,...LEVEL_SONGS,
 const MusicSys = {
   context: null, bus: null, active: null, desired: null, epoch: 0,
   buffers: new Map(), loading: new Map(), positions: new Map(), previews: new Map(),
-  danger: false, failed: new Set(), failure: '', displayed: '',
+  danger: false, failed: new Set(), lost: new Map(), failure: '', displayed: '',
   fadeSecs: 1.15, lastBusTarget: null, runCount: 0, menuVisits: 0, selectVisits: 0,
 
   init() {
@@ -14428,15 +14448,9 @@ const MusicSys = {
     if (this.failed.has(key)) throw new Error('Unavailable audio: ' + key);
     if (!this.loading.has(key)) {
       const job = (async () => {
-        const ctl=typeof AbortController==='function'?new AbortController():null;
-        const timer=ctl&&setTimeout(()=>ctl.abort(),15000);
-        let bytes;
-        try{
-          const result=await readGameAudio(PLAYBACK_TRACKS[key].url,ctl?{signal:ctl.signal}:{});
-          if(!result.ok)throw Error('Could not read music '+key);
-          bytes=await result.arrayBuffer();
-        }finally{if(timer)clearTimeout(timer)}
+        const bytes = await this.download(key);
         const audio = await this.context.decodeAudioData(bytes);
+        this.lost.delete(key);
         const planned=(STAGE_SCORES[key]||LEVEL_SONGS[key])?.seconds;
         if(planned&&Math.abs(audio.duration-planned)>1)
           throw Error('Unexpected stage recording length '+key);
@@ -14453,6 +14467,44 @@ const MusicSys = {
     }
     return this.loading.get(key);
   },
+
+  // A slow connection may take as long as it needs. Only a download that has
+  // stopped moving is given up, and a lost one is asked for again later.
+  async download(key){
+    const ctl=typeof AbortController==='function'?new AbortController():null;
+    let timer=0;
+    const moving=()=>{if(ctl){clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),20000)}};
+    try{
+      moving();
+      const result=await readGameAudio(PLAYBACK_TRACKS[key].url,ctl?{signal:ctl.signal}:{});
+      if(!result.ok)throw Error('Could not read music '+key);
+      const reader=result.body?.getReader?.();
+      if(!reader)return await result.arrayBuffer();
+      const parts=[];let size=0;
+      for(;;){
+        moving();
+        const {done,value}=await reader.read();
+        if(done)break;
+        parts.push(value);size+=value.length;
+      }
+      const bytes=new Uint8Array(size);let at=0;
+      for(const part of parts){bytes.set(part,at);at+=part.length}
+      return bytes.buffer;
+    }catch(e){
+      const tries=(this.lost.get(key)?.tries||0)+1;
+      this.lost.set(key,{tries,at:performance.now()+Math.min(60000,5000*2**tries)});
+      throw e;
+    }finally{clearTimeout(timer)}
+  },
+  // Silence is the only thing worth interrupting. A song standing in for a
+  // lost one plays on, and the lost one gets its chance with the next run.
+  recall(all=false){
+    const now=performance.now();let any=false;
+    for(const [key,x] of this.lost)if(this.failed.has(key)&&(all||!this.active&&x.at<=now)){this.failed.delete(key);any=true}
+    if(any&&!this.active)this.desired=null;
+    return any;
+  },
+  reconnect(){if(this.recall(true)&&this.context)this.sync()},
 
   offset(a) {
     const now = this.context.currentTime;
@@ -14493,7 +14545,7 @@ const MusicSys = {
     console.warn('Music unavailable',key,e);
   },
   retry(){
-    this.failed.clear();this.failure='';this.desired=null;this.suspended=false;
+    this.failed.clear();this.lost.clear();this.failure='';this.desired=null;this.suspended=false;
     this.epoch++;$('retry-music').hidden=true;
     AudioSys.init();this.sync();
   },
@@ -14547,6 +14599,7 @@ const MusicSys = {
     if(setup&&key.startsWith('menu_echoes_'))this.lastEcho=key;
     this.displayed=PLAYBACK_TRACKS[key].name;
     this.setLabel();
+    if(!this.failed.size)$('retry-music').hidden=true;
   },
   setLabel() {
     const el = document.getElementById('musiccue');
@@ -14565,6 +14618,7 @@ const MusicSys = {
   },
   updateMusic(){
     if(!this.init())return;
+    if(this.lost.size&&!document.hidden)this.recall();
     const next=this.menuRotation(this.choose());
     // Every new boss opens its song from the top. The shop or a low-health alarm only pauses it.
     if(!this.bossUp())for(const key of this.positions.keys())if(LEVEL_SONGS[key]&&!key.startsWith('fight_'))this.positions.delete(key);
@@ -14600,7 +14654,7 @@ const MusicSys = {
   // startRun creates the player before the guide and first Prepare screen.
   // Keep an active or still-loading title through setup, including world trips.
   newRun() {
-    this.runCount++;
+    this.runCount++;this.recall(true);
     this.positions.clear();this.previews.clear();
     this.danger = false;
     if(G.moon&&this.desired==='mode_bloodmoon'&&!this.previewRequested)return;
@@ -33764,6 +33818,43 @@ const MarketStall=(()=>{
  }
  return {render,stock};
 })();
+/* Some buttons end a run or swap the save. The first press only asks, on the
+   button itself, and the second one means it. This works the same for touch,
+   mouse, keyboard and controller, without a browser dialog. */
+const SecondTap=(()=>{
+ const LASTS=4000,SETTLE=350;
+ let held=null;
+ const running=()=>G.run&&!G.run.done&&!G.lesson&&!G.run.drill&&!Exhibition.active();
+ // The opening minute has nothing to lose yet.
+ const stakes=()=>running()&&(G.wave>1||G.runTime>60);
+ const question={
+   restart:()=>UI.current==='pause'&&stakes()&&'Restart? Tap again',
+   menu:()=>UI.current==='pause'&&stakes()&&'End run? Tap again',
+   'switch-profile':()=>UI.current==='settings'&&'Tap again to switch'
+ };
+ function drop(){
+   if(!held)return;
+   clearTimeout(held.timer);
+   if(held.el.textContent===held.text)held.el.textContent=held.was;
+   held=null;
+ }
+ // True when this press only asked.
+ function asks(el){
+   const text=question[el.dataset.act]?.();
+   if(!text){drop();return false}
+   const now=performance.now();
+   if(held?.el===el&&now-held.at<LASTS){
+     if(now-held.at<SETTLE)return true;      // one hurried double tap is not an answer
+     drop();return false;
+   }
+   drop();
+   const words=Input.device==='touch'?text:text.replace('Tap','Press');
+   held={el,text:words,was:el.textContent,at:now,timer:setTimeout(drop,LASTS)};
+   el.textContent=words;sfx('click');
+   return true;
+ }
+ return {asks,drop};
+})();
 /* ============================================================
    Menus, HUD, level-up cards, intermission shop, results screens
    ============================================================ */
@@ -33874,7 +33965,7 @@ const UI = {
       if(touchFromHud&&e.detail>0&&this.current!=='hud'){touchFromHud=false;e.preventDefault();return}
       // Thumbs still mashing Dodge must not pick a card that has just appeared.
       if(Input.device==='touch'&&e.detail>0&&this.current!=='hud'&&Input.settling(true)){e.preventDefault();return}
-      const t = e.target.closest('[data-act]'); if (!t || t.disabled || this.refuse(t) || NightVictory.blocked() || (NightVictory.active && t.closest('.screen')?.id!==this.current)) return; AudioSys.init(); this.act(t.dataset.act, t.dataset.arg); });
+      const t = e.target.closest('[data-act]'); if (!t || t.disabled || this.refuse(t) || SecondTap.asks(t) || NightVictory.blocked() || (NightVictory.active && t.closest('.screen')?.id!==this.current)) return; AudioSys.init(); this.act(t.dataset.act, t.dataset.arg); });
     // The keyboard gets the same caption as the controller. A mouse already has its own.
     document.addEventListener('focusin', e => { if (Input.device === 'kbm') this.tip(e.target.closest?.('.screen')?.id === this.current && e.target.matches(':focus-visible') ? e.target : null); });
     document.addEventListener('focusout', () => { if (Input.device === 'kbm') this.tip(null); });
@@ -33906,7 +33997,7 @@ const UI = {
     if(name==='settings'){
       Vista.mode();
       ProfileTools.show();const b=$('switch-profile');
-      if(b?.parentElement){b.parentElement.hidden=KINGDOM||TEMP_PROFILE||G.state!=='menu'||Exhibition.active();b.textContent='Switch to '+(GameStorage.profile()==='greater'?'original':'Greater')+' save';b.title='Both saves use full-sized maps. Switching keeps Gold and equipment separate.'}
+      if(b?.parentElement){b.parentElement.hidden=KINGDOM||TEMP_PROFILE||G.state!=='menu'||Exhibition.active()||!GameStorage.otherSave();b.textContent='Switch to '+(GameStorage.profile()==='greater'?'original':'main')+' save';b.title='Both saves use full-sized maps. Switching keeps Gold and equipment separate.'}
     }
     document.body.dataset.map=G.mapId; document.body.dataset.hero=G.heroId;
     if (previous === 'hud' && name !== 'hud') Input.touchReset?.();
@@ -72748,7 +72839,8 @@ BossCraft.register('lunar',(()=>{
      s.left-=dt;
      if(s.part==='warn'){
        // He closes in between pulses, so distance has to be earned each time.
-       if(s.n&&!s.push&&d>58)kit.step(e,u*e.speed*dt,v*e.speed*dt);
+       // Before the reversal he comes to the player, so the ring can be reached.
+       if(s.n&&d>(s.push?110:58)){const k=e.speed*(s.push?2:1)*dt;kit.step(e,u*k,v*k)}
        if(s.left<=0){s.part='pull';s.left=s.push?1.25:1.35;sfx('storm.charge')}
      }else if(s.part==='pull'){
        const f=(s.push?1:-1)*(m.hard?54:50)*dt;
@@ -72766,7 +72858,7 @@ BossCraft.register('lunar',(()=>{
        if(++s.n>2)return s.clean?'broken':true;
        s.part='warn';s.left=m.hard?.7:.8;
        if(m.hard&&s.n===2){
-         s.push=true;s.left=1.3;sfx('warn');floatText(e.x,e.y-62,'REVERSED · GET CLOSE',mint,1);
+         s.push=true;s.left=1.6;e.intent='Reversed · get close';sfx('warn');floatText(e.x,e.y-62,'REVERSED · GET CLOSE',mint,1);
        }
      }
    },
@@ -78084,6 +78176,7 @@ function makeKingdom(query=readRoute(),pin=2){
    'Stay off the jaws':'Hunting','Grid · step diagonally between pulses':'Grid · straight beams',
    'Grid · move straight between the diagonals':'Grid · diagonal beams',
    'Gore · clear both flanks':'Gore · both flanks','Overdrive · watch for extra pulses':'Overdrive · extra pulses',
+   'Magnet pull · run away from him':'Magnet pull · RUN','Reversed · get close':'Reversed · GET CLOSE',
    'Awakened · watch for a second strike':'Awakened · double strike'
  };
  function intent(b){
@@ -79846,7 +79939,7 @@ const WorldTrip=(()=>{
    try{
      const filter=TimeMachine.filter();
      GameStorage.profile();
-     campaign={map:{...MAP},save:{...Save},settings:G.settings};
+     campaign={map:{...MAP},save:{...Save},settings:G.settings,prefs:Preferences.last};
      reset();if(q.get('begin')!=='1')MusicSys.newRun();
      setWorldFlags(q);
      GameStorage.gallery=[campaign.save.data];
@@ -79862,13 +79955,16 @@ const WorldTrip=(()=>{
      const q=new URLSearchParams({stages:1,stage:TravelRewards.here,traveler:hero});
      if(roster)q.set('roster',1);
      if([MusicSys.desired,MusicSys.active?.key].some(k=>/^(stage|fight|boss|finale)_/.test(k||'')))MusicSys.endTrack();
+     // Settings changed on the trip come home. Only the demo reel was paused for it.
+     const chosen=G.settings;
      KingdomAudio.stop();reset();
      for(const layer of [MAP.ground,MAP.over])layer?.dispose();
      delete MAPS.kingdom;setWorldFlags(q);
      $('kingdom').innerHTML='';
      if(campaign){
        Object.assign(MAP,campaign.map);Object.assign(Save,campaign.save);
-       G.settings=campaign.settings;campaign=null;
+       Preferences.last=campaign.prefs;
+       G.settings={...chosen,attract:campaign.settings.attract};campaign=null;
        // Another tab may have changed the wallet during the trip.
        try{
          if(!Save.readBlocked&&!Save.matches()){Save.conflict=true;Save.status(false)}
@@ -79877,10 +79973,12 @@ const WorldTrip=(()=>{
      }else{
        // A bookmarked world has no suspended Manila session.
        Object.assign(MAP,blankWorldMap());buildMap();Save.load();
-       loadSettings()
+       loadSettings();
+       G.settings={...chosen,attract:G.settings.attract}
      }
      bind(q);Atlas.setup();display();route(q);
      StageSelect.open(false,'arcade',q);
+     saveSettings();
      if(roster)StageSelect.action('route-go');
      MusicSys.sync()
    }finally{busy=false}
@@ -80256,14 +80354,14 @@ const Difficulty=(()=>{
  /* ---------- the best mode won in each place ---------- */
  const key=k=>'siege1574-rank-v1-'+k;
  function rank(k){
-   let n=0;try{n=Number(GameStorage.getItem(key(k)))||0}catch{}
+   let n=0;try{n=Number(GameStorage.getLasting(key(k)))||0}catch{}
    // Wins from before the modes were won on what is now Medium.
    return n||(TravelRewards.clear(k)?2:0);
  }
  function win(k){
    const n=(G.run.level??1)+1;
-   let old=0;try{old=Number(GameStorage.getItem(key(k)))||0}catch{}
-   if(n>old&&!(n===1&&G.run.wonBefore))try{GameStorage.setItem(key(k),String(n))}catch{}
+   let old=0;try{old=Number(GameStorage.getLasting(key(k)))||0}catch{}
+   if(n>old&&!(n===1&&G.run.wonBefore))try{GameStorage.setLasting(key(k),n)}catch{}
  }
  const pips=n=>'<i class="level-pips" aria-hidden="true">'+'◆'.repeat(n)+'<s>'+'◆'.repeat(IDS.length-n)+'</s></i>';
  function medal(k){
@@ -80706,7 +80804,9 @@ function boot() {
   window.addEventListener('mouseup', e => { if (e.button === 0) G.mouse.l = false; else if (e.button === 2) G.mouse.r = false; });
   stage.addEventListener('contextmenu', e => e.preventDefault());
   window.addEventListener('blur', () => { G.keys = {}; G.mouse.l = G.mouse.r = false; if (G.state === 'playing') UI.pause(); });   // 0.6: a countdown pauses too
-  document.addEventListener('visibilitychange', () => { if(document.hidden){Wallet.flush();CampVoice.stop();Ambience.stop()} if (document.hidden && (G.state === 'playing')) UI.pause(); });
+  document.addEventListener('visibilitychange', () => { if(document.hidden){Wallet.flush();CampVoice.stop();Ambience.stop()} if (document.hidden && (G.state === 'playing')) UI.pause();
+    MusicSys.sync(); });   // the frame loop sleeps on a hidden page, so the song is silenced here
+  window.addEventListener('online', () => MusicSys.reconnect());
   window.addEventListener('gamepadconnected', () => { });        // polling does the work; the listener makes some browsers expose the pad sooner
   window.__siege = { Arsenal, Forms, Myth, G, UI, Input, Save, AudioSys, MusicSys, MUSIC_DATA, MAP, SPR, SHOP, SHOP_BY_ID, UPGRADES, HEROES, ENEMIES, PERM, PERM_BY_ID, BOSS_MUSIC, WAVES, YO, FIELD, SPECIAL, DOCK, LIGHT, CHARMS, DEEDS, TWISTS, TRAITS, T_DOCK, deed, gainCharm, SKINS, SKINSPR, SKIN_BY_KEY, SKIN_COST, applySkins, pickEnding, endingsEarned, ENDINGS, ENDING_RULES, codex, codexCount, CODEX, setTwist, summonMana, onDock, updateLight,
     update, render, startRun, startNextWave, spawnEnemy, buyItem, hurtPlayer, hitEnemy, gainXp, xpNeed, rollShop, itemLevel, recalc, waveDef, waveHpMul, permCost, finishRun, endWave,
