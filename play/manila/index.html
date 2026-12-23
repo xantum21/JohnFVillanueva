@@ -2158,7 +2158,7 @@ body[data-mobile=true] #stage #theater #beta-prototypes .reel :is(img,i){max-hei
 #projector.feature-film.still{display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:4vh 6vw;gap:3vh;text-align:center;touch-action:pan-y;background:radial-gradient(circle at top,#352336,#091929 61%)}
 #projector.feature-film.still #feature-story{width:min(100%,38em);font:clamp(19px,3.4vh,32px)/1.2 var(--copy);text-wrap:balance}
 #projector.feature-film.still img{width:min(100%,66vh);max-height:37vh;object-fit:contain;image-rendering:auto}
-#projector.feature-film.still h2{margin:.35em 0;font:700 1.42em/1.1 var(--display);color:#ffda88}
+#projector.feature-film.still h2{margin:.35em 0;text-align:inherit;font:700 1.42em/1.1 var(--display);color:#ffda88}
 #projector.feature-film.still p{margin:.4em 0;color:#d2e8f4}
 #projector.feature-film.still button{position:static;flex:none;background:#ffdc8a;color:#151c28}
 @media(max-height:490px) and (orientation:landscape){
@@ -4280,6 +4280,7 @@ body[data-mobile=true] #stage #soundroom .row .btn{padding:5px 9px;font-size:18p
 #slice .slice-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:stretch}
 #slice.dawn{background:linear-gradient(#0b0b22d9,#5a2a4ab0 60%,#e8915480),var(--scene-pier) center/cover!important}
 #slice .slice-full{font:22px/1.2 var(--copy);color:#8ff0e6}
+#slice .slice-full b{font-size:1.25em;color:#ffda88}
 @media(max-height:500px){
  #stage #slice{gap:9px;padding:9px}
  #slice canvas{height:30vh}
@@ -6461,6 +6462,8 @@ const PortableSave=(()=>{
  return {capture,access,validate,plan,snapshot,install,refresh};
 })();
 
+// The website plays without its ending films. build.js sets this.
+const FILMS=false;
 const TEMP_PROFILE=false;
 const TILE = 16, MAPW = EXPANDED?300:100, MAPH = EXPANDED?225:75, VH = 360; let VW = 640;
 const WORLD_W = MAPW * TILE, WORLD_H = MAPH * TILE;
@@ -34809,7 +34812,7 @@ const UI = {
   victory() {
     const p = G.p, h = p.h, run = G.run, res = run.result, best = res ? res.best : {};
     G.vicT = 0; $('victory').classList.remove('results');
-    const E=pickEnding(),feature=Theater.feature(p.hero);
+    const E=pickEnding(),feature=FILMS&&Theater.feature(p.hero);
     // Keep the earned Chronicle entry, hints and costume independent of the movie.
     $('vicline').textContent=feature?.last||E.beats[0];$('vicline').style.animation=feature?'none':'';
     $('vicname').textContent=(feature?.title||E.name).toUpperCase();
@@ -42525,7 +42528,7 @@ const DawnFilms={
     "score": "ending_1",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/datu.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/datu.mp4"
+    "src": ""
   },
   "knight": {
     "title": "Two for Breakfast",
@@ -42539,7 +42542,7 @@ const DawnFilms={
     "score": "ending_1",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/knight.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/knight.mp4"
+    "src": ""
   },
   "steve": {
     "title": "The Local Exchange",
@@ -42553,7 +42556,7 @@ const DawnFilms={
     "score": "ending_1",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/steve.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/steve.mp4"
+    "src": ""
   },
   "mateo": {
     "title": "A Tooth of Green Glass",
@@ -42567,7 +42570,7 @@ const DawnFilms={
     "score": "ending_2",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/mateo.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/mateo.mp4"
+    "src": ""
   },
   "diego": {
     "title": "A Light on the Stairs",
@@ -42581,7 +42584,7 @@ const DawnFilms={
     "score": "ending_1",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/diego.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/diego.mp4"
+    "src": ""
   },
   "taho": {
     "title": "Still Warm",
@@ -42595,7 +42598,7 @@ const DawnFilms={
     "score": "ending_2",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/taho.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/taho.mp4"
+    "src": ""
   },
   "lola": {
     "title": "Sticky Fingers",
@@ -42609,7 +42612,7 @@ const DawnFilms={
     "score": "ending_1",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/lola.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/lola.mp4"
+    "src": ""
   },
   "firefighter": {
     "title": "Relief for Seven",
@@ -42623,7 +42626,7 @@ const DawnFilms={
     "score": "ending_1",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/firefighter.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/firefighter.mp4"
+    "src": ""
   },
   "sirena": {
     "title": "Low Water",
@@ -42637,7 +42640,7 @@ const DawnFilms={
     "score": "ending_2",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/sirena.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/sirena.mp4"
+    "src": ""
   },
   "kapre": {
     "title": "The Highest Branch",
@@ -42651,7 +42654,7 @@ const DawnFilms={
     "score": "ending_2",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/kapre.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/kapre.mp4"
+    "src": ""
   },
   "vampire": {
     "title": "The Day Watch",
@@ -42665,7 +42668,7 @@ const DawnFilms={
     "score": "ending_2",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/vampire.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/vampire.mp4"
+    "src": ""
   },
   "cowboy": {
     "title": "His Half",
@@ -42679,7 +42682,7 @@ const DawnFilms={
     "score": "ending_1",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/cowboy.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/cowboy.mp4"
+    "src": ""
   },
   "rex": {
     "title": "One More Clink",
@@ -42693,7 +42696,7 @@ const DawnFilms={
     "score": "ending_1",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/rex.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/rex.mp4"
+    "src": ""
   },
   "astronaut": {
     "title": "Both Channels",
@@ -42707,7 +42710,7 @@ const DawnFilms={
     "score": "ending_1",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/astronaut.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/astronaut.mp4"
+    "src": ""
   },
   "hunter": {
     "title": "Warm Enough",
@@ -42721,7 +42724,7 @@ const DawnFilms={
     "score": "ending_2",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/hunter.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/hunter.mp4"
+    "src": ""
   },
   "ninja": {
     "title": "Return Service",
@@ -42735,7 +42738,7 @@ const DawnFilms={
     "score": "ending_2",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/ninja.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/ninja.mp4"
+    "src": ""
   },
   "hoplite": {
     "title": "The Third Knock",
@@ -42749,7 +42752,7 @@ const DawnFilms={
     "score": "ending_2",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/hoplite.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/hoplite.mp4"
+    "src": ""
   },
   "relay": {
     "title": "Off Duty",
@@ -42763,43 +42766,43 @@ const DawnFilms={
     "score": "ending_2",
     "key": "dawn",
     "poster": "versions/2.9-Beta/../2.9T/assets/dawn/relay.jpg",
-    "src": "versions/2.9-Beta/../2.9T/assets/dawn/relay.mp4"
+    "src": ""
   }
 };
 // Definitive releases are gameplay rewards. The archive uses its own wallet flags.
 const Theater=(()=>{
- const silver={"datu":{"dawn":["versions/2.9-Beta/../2.0/assets/silver/datu-dawn.mp4","versions/2.9-Beta/../2.0/assets/silver/datu-dawn.jpg"],"grave":["versions/2.9-Beta/../2.0/assets/silver/datu-grave.mp4","versions/2.9-Beta/../2.0/assets/silver/datu-grave.jpg"],"ball":["versions/2.9-Beta/../2.0/assets/silver/datu-ball.mp4","versions/2.9-Beta/../2.0/assets/silver/datu-ball.jpg"],"long":["versions/2.9-Beta/../2.0/assets/silver/datu-long.mp4","versions/2.9-Beta/../2.0/assets/silver/datu-long.jpg"]},"diego":{"dawn":["versions/2.9-Beta/../2.0/assets/silver/diego-dawn.mp4","versions/2.9-Beta/../2.0/assets/silver/diego-dawn.jpg"],"grave":["versions/2.9-Beta/../2.0/assets/silver/diego-grave.mp4","versions/2.9-Beta/../2.0/assets/silver/diego-grave.jpg"],"ball":["versions/2.9-Beta/../2.0/assets/silver/diego-ball.mp4","versions/2.9-Beta/../2.0/assets/silver/diego-ball.jpg"],"long":["versions/2.9-Beta/../2.0/assets/silver/diego-long.mp4","versions/2.9-Beta/../2.0/assets/silver/diego-long.jpg"]},"mateo":{"dawn":["versions/2.9-Beta/../2.0/assets/silver/mateo-dawn.mp4","versions/2.9-Beta/../2.0/assets/silver/mateo-dawn.jpg"],"grave":["versions/2.9-Beta/../2.0/assets/silver/mateo-grave.mp4","versions/2.9-Beta/../2.0/assets/silver/mateo-grave.jpg"],"ball":["versions/2.9-Beta/../2.0/assets/silver/mateo-ball.mp4","versions/2.9-Beta/../2.0/assets/silver/mateo-ball.jpg"],"long":["versions/2.9-Beta/../2.0/assets/silver/mateo-long.mp4","versions/2.9-Beta/../2.0/assets/silver/mateo-long.jpg"]},"steve":{"dawn":["versions/2.9-Beta/../2.0/assets/silver/steve-dawn.mp4","versions/2.9-Beta/../2.0/assets/silver/steve-dawn.jpg"],"grave":["versions/2.9-Beta/../2.0/assets/silver/steve-grave.mp4","versions/2.9-Beta/../2.0/assets/silver/steve-grave.jpg"],"ball":["versions/2.9-Beta/../2.0/assets/silver/steve-ball.mp4","versions/2.9-Beta/../2.0/assets/silver/steve-ball.jpg"],"long":["versions/2.9-Beta/../2.0/assets/silver/steve-long.mp4","versions/2.9-Beta/../2.0/assets/silver/steve-long.jpg"]},"taho":{"dawn":["versions/2.9-Beta/../2.0/assets/silver/taho-dawn.mp4","versions/2.9-Beta/../2.0/assets/silver/taho-dawn.jpg"],"grave":["versions/2.9-Beta/../2.0/assets/silver/taho-grave.mp4","versions/2.9-Beta/../2.0/assets/silver/taho-grave.jpg"],"ball":["versions/2.9-Beta/../2.0/assets/silver/taho-ball.mp4","versions/2.9-Beta/../2.0/assets/silver/taho-ball.jpg"],"long":["versions/2.9-Beta/../2.0/assets/silver/taho-long.mp4","versions/2.9-Beta/../2.0/assets/silver/taho-long.jpg"]},"sirena":{"dawn":["versions/2.9-Beta/../2.0/assets/silver/sirena-dawn.mp4","versions/2.9-Beta/../2.0/assets/silver/sirena-dawn.jpg"],"grave":["versions/2.9-Beta/../2.0/assets/silver/sirena-grave.mp4","versions/2.9-Beta/../2.0/assets/silver/sirena-grave.jpg"],"ball":["versions/2.9-Beta/../2.0/assets/silver/sirena-ball.mp4","versions/2.9-Beta/../2.0/assets/silver/sirena-ball.jpg"],"long":["versions/2.9-Beta/../2.0/assets/silver/sirena-long.mp4","versions/2.9-Beta/../2.0/assets/silver/sirena-long.jpg"]},"kapre":{"dawn":["versions/2.9-Beta/../2.0/assets/silver/kapre-dawn.mp4","versions/2.9-Beta/../2.0/assets/silver/kapre-dawn.jpg"],"grave":["versions/2.9-Beta/../2.0/assets/silver/kapre-grave.mp4","versions/2.9-Beta/../2.0/assets/silver/kapre-grave.jpg"],"ball":["versions/2.9-Beta/../2.0/assets/silver/kapre-ball.mp4","versions/2.9-Beta/../2.0/assets/silver/kapre-ball.jpg"],"long":["versions/2.9-Beta/../2.0/assets/silver/kapre-long.mp4","versions/2.9-Beta/../2.0/assets/silver/kapre-long.jpg"]},"firefighter":{"dawn":["versions/2.9-Beta/../2.0/assets/silver/firefighter-dawn.mp4","versions/2.9-Beta/../2.0/assets/silver/firefighter-dawn.jpg"],"grave":["versions/2.9-Beta/../2.0/assets/silver/firefighter-grave.mp4","versions/2.9-Beta/../2.0/assets/silver/firefighter-grave.jpg"],"ball":["versions/2.9-Beta/../2.0/assets/silver/firefighter-ball.mp4","versions/2.9-Beta/../2.0/assets/silver/firefighter-ball.jpg"],"long":["versions/2.9-Beta/../2.0/assets/silver/firefighter-long.mp4","versions/2.9-Beta/../2.0/assets/silver/firefighter-long.jpg"]},"vampire":{"dawn":["versions/2.9-Beta/../2.0/assets/silver/vampire-dawn.mp4","versions/2.9-Beta/../2.0/assets/silver/vampire-dawn.jpg"],"grave":["versions/2.9-Beta/../2.0/assets/silver/vampire-grave.mp4","versions/2.9-Beta/../2.0/assets/silver/vampire-grave.jpg"],"ball":["versions/2.9-Beta/../2.0/assets/silver/vampire-ball.mp4","versions/2.9-Beta/../2.0/assets/silver/vampire-ball.jpg"],"long":["versions/2.9-Beta/../2.0/assets/silver/vampire-long.mp4","versions/2.9-Beta/../2.0/assets/silver/vampire-long.jpg"]},"lola":{"dawn":["versions/2.9-Beta/../2.0/assets/silver/lola-dawn.mp4","versions/2.9-Beta/../2.0/assets/silver/lola-dawn.jpg"],"grave":["versions/2.9-Beta/../2.0/assets/silver/lola-grave.mp4","versions/2.9-Beta/../2.0/assets/silver/lola-grave.jpg"],"ball":["versions/2.9-Beta/../2.0/assets/silver/lola-ball.mp4","versions/2.9-Beta/../2.0/assets/silver/lola-ball.jpg"],"long":["versions/2.9-Beta/../2.0/assets/silver/lola-long.mp4","versions/2.9-Beta/../2.0/assets/silver/lola-long.jpg"]}};
- const films={"datu":[["Catch of the Day","versions/2.9-Beta/../2.0/assets/theater/datu-1.mp4","versions/2.9-Beta/../2.0/assets/theater/datu-1.jpg",4],["The One That Got Away","versions/2.9-Beta/../2.0/assets/theater/datu-2.mp4","versions/2.9-Beta/../2.0/assets/theater/datu-2.jpg",2],["Official Portrait","versions/2.9-Beta/../2.0/assets/theater/datu-3.mp4","versions/2.9-Beta/../2.0/assets/theater/datu-3.jpg",3],["Pier Pressure","versions/2.9-Beta/../2.0/assets/theater/datu-4.mp4","versions/2.9-Beta/../2.0/assets/theater/datu-4.jpg",1],["Full Speed Ahead","versions/2.9-Beta/../2.0/assets/theater/datu-5.mp4","versions/2.9-Beta/../2.0/assets/theater/datu-5.jpg",4]],"diego":[["El Dorado","versions/2.9-Beta/../2.0/assets/theater/diego-1.mp4","versions/2.9-Beta/../2.0/assets/theater/diego-1.jpg",3],["A Day in the Sun","versions/2.9-Beta/../2.0/assets/theater/diego-2.mp4","versions/2.9-Beta/../2.0/assets/theater/diego-2.jpg",1],["Exact Change","versions/2.9-Beta/../2.0/assets/theater/diego-3.mp4","versions/2.9-Beta/../2.0/assets/theater/diego-3.jpg",2],["Nest Duty","versions/2.9-Beta/../2.0/assets/theater/diego-4.mp4","versions/2.9-Beta/../2.0/assets/theater/diego-4.jpg",4],["Buried Treasure","versions/2.9-Beta/../2.0/assets/theater/diego-5.mp4","versions/2.9-Beta/../2.0/assets/theater/diego-5.jpg",3]],"mateo":[["The Next Watch","versions/2.9-Beta/../2.0/assets/theater/mateo-1.mp4","versions/2.9-Beta/../2.0/assets/theater/mateo-1.jpg",4],["Local Landmark","versions/2.9-Beta/../2.0/assets/theater/mateo-2.mp4","versions/2.9-Beta/../2.0/assets/theater/mateo-2.jpg",3],["Basic Training","versions/2.9-Beta/../2.0/assets/theater/mateo-3.mp4","versions/2.9-Beta/../2.0/assets/theater/mateo-3.jpg",1],["The Wall","versions/2.9-Beta/../2.0/assets/theater/mateo-4.mp4","versions/2.9-Beta/../2.0/assets/theater/mateo-4.jpg",2],["A Gentle Breeze","versions/2.9-Beta/../2.0/assets/theater/mateo-5.mp4","versions/2.9-Beta/../2.0/assets/theater/mateo-5.jpg",4]],"steve":[["One Minute of Overtime","versions/2.9-Beta/../2.0/assets/theater/steve-1.mp4","versions/2.9-Beta/../2.0/assets/theater/steve-1.jpg",2],["Perfect Attendance","versions/2.9-Beta/../2.0/assets/theater/steve-2.mp4","versions/2.9-Beta/../2.0/assets/theater/steve-2.jpg",3],["You’re on Mute","versions/2.9-Beta/../2.0/assets/theater/steve-3.mp4","versions/2.9-Beta/../2.0/assets/theater/steve-3.jpg",4],["Out of Office","versions/2.9-Beta/../2.0/assets/theater/steve-4.mp4","versions/2.9-Beta/../2.0/assets/theater/steve-4.jpg",1],["Friday Forever","versions/2.9-Beta/../2.0/assets/theater/steve-5.mp4","versions/2.9-Beta/../2.0/assets/theater/steve-5.jpg",2]],"taho":[["The Usual","versions/2.9-Beta/../2.0/assets/theater/taho-1.mp4","versions/2.9-Beta/../2.0/assets/theater/taho-1.jpg",1],["On the House","versions/2.9-Beta/../2.0/assets/theater/taho-2.mp4","versions/2.9-Beta/../2.0/assets/theater/taho-2.jpg",2],["Back of the Line","versions/2.9-Beta/../2.0/assets/theater/taho-3.mp4","versions/2.9-Beta/../2.0/assets/theater/taho-3.jpg",4],["Extra Pearls","versions/2.9-Beta/../2.0/assets/theater/taho-4.mp4","versions/2.9-Beta/../2.0/assets/theater/taho-4.jpg",3],["Keep the Change","versions/2.9-Beta/../2.0/assets/theater/taho-5.mp4","versions/2.9-Beta/../2.0/assets/theater/taho-5.jpg",2]],"sirena":[["High Note","versions/2.9-Beta/../2.0/assets/theater/sirena-1.mp4","versions/2.9-Beta/../2.0/assets/theater/sirena-1.jpg",2],["Message in a Bottle","versions/2.9-Beta/../2.0/assets/theater/sirena-2.mp4","versions/2.9-Beta/../2.0/assets/theater/sirena-2.jpg",3],["Choir Practice","versions/2.9-Beta/../2.0/assets/theater/sirena-3.mp4","versions/2.9-Beta/../2.0/assets/theater/sirena-3.jpg",1],["Small Change","versions/2.9-Beta/../2.0/assets/theater/sirena-4.mp4","versions/2.9-Beta/../2.0/assets/theater/sirena-4.jpg",4],["Moon on Loan","versions/2.9-Beta/../2.0/assets/theater/sirena-5.mp4","versions/2.9-Beta/../2.0/assets/theater/sirena-5.jpg",2]],"kapre":[["The Shade Trade","versions/2.9-Beta/../2.0/assets/theater/kapre-1.mp4","versions/2.9-Beta/../2.0/assets/theater/kapre-1.jpg",4],["Lost and Found","versions/2.9-Beta/../2.0/assets/theater/kapre-2.mp4","versions/2.9-Beta/../2.0/assets/theater/kapre-2.jpg",1],["The Night Shift","versions/2.9-Beta/../2.0/assets/theater/kapre-3.mp4","versions/2.9-Beta/../2.0/assets/theater/kapre-3.jpg",2],["Coconut Telegraph","versions/2.9-Beta/../2.0/assets/theater/kapre-4.mp4","versions/2.9-Beta/../2.0/assets/theater/kapre-4.jpg",3],["A Quiet Place","versions/2.9-Beta/../2.0/assets/theater/kapre-5.mp4","versions/2.9-Beta/../2.0/assets/theater/kapre-5.jpg",4]],"firefighter":[["Birthday Drill","versions/2.9-Beta/../2.0/assets/theater/firefighter-1.mp4","versions/2.9-Beta/../2.0/assets/theater/firefighter-1.jpg",3],["Full Pressure","versions/2.9-Beta/../2.0/assets/theater/firefighter-2.mp4","versions/2.9-Beta/../2.0/assets/theater/firefighter-2.jpg",2],["Rescue Ladder","versions/2.9-Beta/../2.0/assets/theater/firefighter-3.mp4","versions/2.9-Beta/../2.0/assets/theater/firefighter-3.jpg",4],["Soup of the Day","versions/2.9-Beta/../2.0/assets/theater/firefighter-4.mp4","versions/2.9-Beta/../2.0/assets/theater/firefighter-4.jpg",1],["Rainbow Brigade","versions/2.9-Beta/../2.0/assets/theater/firefighter-5.mp4","versions/2.9-Beta/../2.0/assets/theater/firefighter-5.jpg",3]],"vampire":[["Night Portrait","versions/2.9-Beta/../2.0/assets/theater/vampire-1.mp4","versions/2.9-Beta/../2.0/assets/theater/vampire-1.jpg",1],["Garlic Duty","versions/2.9-Beta/../2.0/assets/theater/vampire-2.mp4","versions/2.9-Beta/../2.0/assets/theater/vampire-2.jpg",3],["Day Rate","versions/2.9-Beta/../2.0/assets/theater/vampire-3.mp4","versions/2.9-Beta/../2.0/assets/theater/vampire-3.jpg",4],["Cape Service","versions/2.9-Beta/../2.0/assets/theater/vampire-4.mp4","versions/2.9-Beta/../2.0/assets/theater/vampire-4.jpg",2],["Closing Time","versions/2.9-Beta/../2.0/assets/theater/vampire-5.mp4","versions/2.9-Beta/../2.0/assets/theater/vampire-5.jpg",1]],"lola":[["Return Address","versions/2.9-Beta/../2.0/assets/theater/lola-1.mp4","versions/2.9-Beta/../2.0/assets/theater/lola-1.jpg",2],["Just a Snack","versions/2.9-Beta/../2.0/assets/theater/lola-2.mp4","versions/2.9-Beta/../2.0/assets/theater/lola-2.jpg",4],["The Inspection","versions/2.9-Beta/../2.0/assets/theater/lola-3.mp4","versions/2.9-Beta/../2.0/assets/theater/lola-3.jpg",3],["Exact Fare","versions/2.9-Beta/../2.0/assets/theater/lola-4.mp4","versions/2.9-Beta/../2.0/assets/theater/lola-4.jpg",1],["Everybody Eats","versions/2.9-Beta/../2.0/assets/theater/lola-5.mp4","versions/2.9-Beta/../2.0/assets/theater/lola-5.jpg",2]]}
+ const silver={"datu":{"dawn":[null,"versions/2.9-Beta/../2.0/assets/silver/datu-dawn.jpg"],"grave":[null,"versions/2.9-Beta/../2.0/assets/silver/datu-grave.jpg"],"ball":[null,"versions/2.9-Beta/../2.0/assets/silver/datu-ball.jpg"],"long":[null,"versions/2.9-Beta/../2.0/assets/silver/datu-long.jpg"]},"diego":{"dawn":[null,"versions/2.9-Beta/../2.0/assets/silver/diego-dawn.jpg"],"grave":[null,"versions/2.9-Beta/../2.0/assets/silver/diego-grave.jpg"],"ball":[null,"versions/2.9-Beta/../2.0/assets/silver/diego-ball.jpg"],"long":[null,"versions/2.9-Beta/../2.0/assets/silver/diego-long.jpg"]},"mateo":{"dawn":[null,"versions/2.9-Beta/../2.0/assets/silver/mateo-dawn.jpg"],"grave":[null,"versions/2.9-Beta/../2.0/assets/silver/mateo-grave.jpg"],"ball":[null,"versions/2.9-Beta/../2.0/assets/silver/mateo-ball.jpg"],"long":[null,"versions/2.9-Beta/../2.0/assets/silver/mateo-long.jpg"]},"steve":{"dawn":[null,"versions/2.9-Beta/../2.0/assets/silver/steve-dawn.jpg"],"grave":[null,"versions/2.9-Beta/../2.0/assets/silver/steve-grave.jpg"],"ball":[null,"versions/2.9-Beta/../2.0/assets/silver/steve-ball.jpg"],"long":[null,"versions/2.9-Beta/../2.0/assets/silver/steve-long.jpg"]},"taho":{"dawn":[null,"versions/2.9-Beta/../2.0/assets/silver/taho-dawn.jpg"],"grave":[null,"versions/2.9-Beta/../2.0/assets/silver/taho-grave.jpg"],"ball":[null,"versions/2.9-Beta/../2.0/assets/silver/taho-ball.jpg"],"long":[null,"versions/2.9-Beta/../2.0/assets/silver/taho-long.jpg"]},"sirena":{"dawn":[null,"versions/2.9-Beta/../2.0/assets/silver/sirena-dawn.jpg"],"grave":[null,"versions/2.9-Beta/../2.0/assets/silver/sirena-grave.jpg"],"ball":[null,"versions/2.9-Beta/../2.0/assets/silver/sirena-ball.jpg"],"long":[null,"versions/2.9-Beta/../2.0/assets/silver/sirena-long.jpg"]},"kapre":{"dawn":[null,"versions/2.9-Beta/../2.0/assets/silver/kapre-dawn.jpg"],"grave":[null,"versions/2.9-Beta/../2.0/assets/silver/kapre-grave.jpg"],"ball":[null,"versions/2.9-Beta/../2.0/assets/silver/kapre-ball.jpg"],"long":[null,"versions/2.9-Beta/../2.0/assets/silver/kapre-long.jpg"]},"firefighter":{"dawn":[null,"versions/2.9-Beta/../2.0/assets/silver/firefighter-dawn.jpg"],"grave":[null,"versions/2.9-Beta/../2.0/assets/silver/firefighter-grave.jpg"],"ball":[null,"versions/2.9-Beta/../2.0/assets/silver/firefighter-ball.jpg"],"long":[null,"versions/2.9-Beta/../2.0/assets/silver/firefighter-long.jpg"]},"vampire":{"dawn":[null,"versions/2.9-Beta/../2.0/assets/silver/vampire-dawn.jpg"],"grave":[null,"versions/2.9-Beta/../2.0/assets/silver/vampire-grave.jpg"],"ball":[null,"versions/2.9-Beta/../2.0/assets/silver/vampire-ball.jpg"],"long":[null,"versions/2.9-Beta/../2.0/assets/silver/vampire-long.jpg"]},"lola":{"dawn":[null,"versions/2.9-Beta/../2.0/assets/silver/lola-dawn.jpg"],"grave":[null,"versions/2.9-Beta/../2.0/assets/silver/lola-grave.jpg"],"ball":[null,"versions/2.9-Beta/../2.0/assets/silver/lola-ball.jpg"],"long":[null,"versions/2.9-Beta/../2.0/assets/silver/lola-long.jpg"]}};
+ const films={"datu":[["Catch of the Day",null,"versions/2.9-Beta/../2.0/assets/theater/datu-1.jpg",4],["The One That Got Away",null,"versions/2.9-Beta/../2.0/assets/theater/datu-2.jpg",2],["Official Portrait",null,"versions/2.9-Beta/../2.0/assets/theater/datu-3.jpg",3],["Pier Pressure",null,"versions/2.9-Beta/../2.0/assets/theater/datu-4.jpg",1],["Full Speed Ahead",null,"versions/2.9-Beta/../2.0/assets/theater/datu-5.jpg",4]],"diego":[["El Dorado",null,"versions/2.9-Beta/../2.0/assets/theater/diego-1.jpg",3],["A Day in the Sun",null,"versions/2.9-Beta/../2.0/assets/theater/diego-2.jpg",1],["Exact Change",null,"versions/2.9-Beta/../2.0/assets/theater/diego-3.jpg",2],["Nest Duty",null,"versions/2.9-Beta/../2.0/assets/theater/diego-4.jpg",4],["Buried Treasure",null,"versions/2.9-Beta/../2.0/assets/theater/diego-5.jpg",3]],"mateo":[["The Next Watch",null,"versions/2.9-Beta/../2.0/assets/theater/mateo-1.jpg",4],["Local Landmark",null,"versions/2.9-Beta/../2.0/assets/theater/mateo-2.jpg",3],["Basic Training",null,"versions/2.9-Beta/../2.0/assets/theater/mateo-3.jpg",1],["The Wall",null,"versions/2.9-Beta/../2.0/assets/theater/mateo-4.jpg",2],["A Gentle Breeze",null,"versions/2.9-Beta/../2.0/assets/theater/mateo-5.jpg",4]],"steve":[["One Minute of Overtime",null,"versions/2.9-Beta/../2.0/assets/theater/steve-1.jpg",2],["Perfect Attendance",null,"versions/2.9-Beta/../2.0/assets/theater/steve-2.jpg",3],["You’re on Mute",null,"versions/2.9-Beta/../2.0/assets/theater/steve-3.jpg",4],["Out of Office",null,"versions/2.9-Beta/../2.0/assets/theater/steve-4.jpg",1],["Friday Forever",null,"versions/2.9-Beta/../2.0/assets/theater/steve-5.jpg",2]],"taho":[["The Usual",null,"versions/2.9-Beta/../2.0/assets/theater/taho-1.jpg",1],["On the House",null,"versions/2.9-Beta/../2.0/assets/theater/taho-2.jpg",2],["Back of the Line",null,"versions/2.9-Beta/../2.0/assets/theater/taho-3.jpg",4],["Extra Pearls",null,"versions/2.9-Beta/../2.0/assets/theater/taho-4.jpg",3],["Keep the Change",null,"versions/2.9-Beta/../2.0/assets/theater/taho-5.jpg",2]],"sirena":[["High Note",null,"versions/2.9-Beta/../2.0/assets/theater/sirena-1.jpg",2],["Message in a Bottle",null,"versions/2.9-Beta/../2.0/assets/theater/sirena-2.jpg",3],["Choir Practice",null,"versions/2.9-Beta/../2.0/assets/theater/sirena-3.jpg",1],["Small Change",null,"versions/2.9-Beta/../2.0/assets/theater/sirena-4.jpg",4],["Moon on Loan",null,"versions/2.9-Beta/../2.0/assets/theater/sirena-5.jpg",2]],"kapre":[["The Shade Trade",null,"versions/2.9-Beta/../2.0/assets/theater/kapre-1.jpg",4],["Lost and Found",null,"versions/2.9-Beta/../2.0/assets/theater/kapre-2.jpg",1],["The Night Shift",null,"versions/2.9-Beta/../2.0/assets/theater/kapre-3.jpg",2],["Coconut Telegraph",null,"versions/2.9-Beta/../2.0/assets/theater/kapre-4.jpg",3],["A Quiet Place",null,"versions/2.9-Beta/../2.0/assets/theater/kapre-5.jpg",4]],"firefighter":[["Birthday Drill",null,"versions/2.9-Beta/../2.0/assets/theater/firefighter-1.jpg",3],["Full Pressure",null,"versions/2.9-Beta/../2.0/assets/theater/firefighter-2.jpg",2],["Rescue Ladder",null,"versions/2.9-Beta/../2.0/assets/theater/firefighter-3.jpg",4],["Soup of the Day",null,"versions/2.9-Beta/../2.0/assets/theater/firefighter-4.jpg",1],["Rainbow Brigade",null,"versions/2.9-Beta/../2.0/assets/theater/firefighter-5.jpg",3]],"vampire":[["Night Portrait",null,"versions/2.9-Beta/../2.0/assets/theater/vampire-1.jpg",1],["Garlic Duty",null,"versions/2.9-Beta/../2.0/assets/theater/vampire-2.jpg",3],["Day Rate",null,"versions/2.9-Beta/../2.0/assets/theater/vampire-3.jpg",4],["Cape Service",null,"versions/2.9-Beta/../2.0/assets/theater/vampire-4.jpg",2],["Closing Time",null,"versions/2.9-Beta/../2.0/assets/theater/vampire-5.jpg",1]],"lola":[["Return Address",null,"versions/2.9-Beta/../2.0/assets/theater/lola-1.jpg",2],["Just a Snack",null,"versions/2.9-Beta/../2.0/assets/theater/lola-2.jpg",4],["The Inspection",null,"versions/2.9-Beta/../2.0/assets/theater/lola-3.jpg",3],["Exact Fare",null,"versions/2.9-Beta/../2.0/assets/theater/lola-4.jpg",1],["Everybody Eats",null,"versions/2.9-Beta/../2.0/assets/theater/lola-5.jpg",2]]}
  for(const h of TRAVELERS){
   films[h]=Array.from({length:5},(_,i)=>[TravelerStories[h]['arcade'+(i+1)].title,null,null,1+i%4]);
   silver[h]=Object.fromEntries(['dawn','grave','ball','long'].map(key=>[key,[null,null]]))
  }
  // Archive indices and Chronicle keys stay independent of the feature.
  const features={
-  mateo:{score:'ending_2',title:"The Missing Step","teaser":"One street is missing from the map.","beats":["A child draws the last street while Mateo holds the way open.","A bicycle stops behind him.","He knows the handwriting on that envelope. He turns around."],"last":"He has been running from his own hand.","src":"versions/2.9-Beta/../2.9T/assets/definitive/mateo.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/mateo.jpg"},
-  diego:{score:'ending_1',title:"Good Neighbors","teaser":"The deed says the land is empty.","beats":["Datu points out the houses on Diego’s promised farm.","Diego draws each roof on his deed.","Where his signature should go, he draws one more."],"last":"The land office has overlooked an entire neighborhood.","src":"versions/2.9-Beta/../2.9T/assets/definitive/diego.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/diego.jpg"},
-  taho:{score:'ending_1',title:"The Way Back","teaser":"Breakfast is at 5:40. Even today.","beats":["Nilo rings his pails along his route in reverse.","Through the smoke, the last shutter opens.","At the ferry he hands Cora the extra cup, spoon and all."],"last":"For once, Cora gets the first spoonful.","src":"versions/2.9-Beta/../2.9T/assets/definitive/taho.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/taho.jpg"},
-  lola:{score:'ending_2',title:"Half His Rice","teaser":"She knows who packed that lunch.","beats":["A boy divides his rice and presses a plum into one half.","Lola recognizes a lunch she has packed for seventy years.","She sits down and slides him the larger half."],"last":"He still thinks she can’t tell which half is bigger.","src":"versions/2.9-Beta/../2.9T/assets/definitive/lola.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/lola.jpg"},
-  firefighter:{score:'ending_1',title:"The Next Roof","teaser":"Six names on the list.","beats":["The red roof comes down. A child points to the next house.","Siete swings the ladder around.","The child he brings down adds a seventh name."],"last":"Seven. He counts again anyway.","src":"versions/2.9-Beta/../2.9T/assets/definitive/firefighter.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/firefighter.jpg"},
-  sirena:{score:'ending_2',title:"Nine Crossings","teaser":"Nine shells. One crossing left.","beats":["Dalisay stops her sister and points to the stranded children.","Himig puts the conch in her hands.","At Dalisay’s signal, the boats turn."],"last":"On the tenth morning, her sister leads the rescue.","src":"versions/2.9-Beta/../2.9T/assets/definitive/sirena.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/sirena.jpg"},
-  kapre:{score:'ending_1',title:"Rent Due","teaser":"Someone has dismantled his favorite chair.","beats":["Apo Usok pulls a familiar timber free.","A cradle tips. He catches it and slides the beam back.","He settles on the floor to rock the baby."],"last":"The tenant pays in naps.","src":"versions/2.9-Beta/../2.9T/assets/definitive/kapre.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/kapre.jpg"},
-  vampire:{score:'ending_2',title:"Reading Light","teaser":"The nursery has one rule. Lights out.","beats":["Mortimer snuffs the candle. The book stays bright.","A light blinks on the page and he shields the cot.","Kagari quietly shuts the door."],"last":"Whatever is out there will have to wait until morning.","src":"versions/2.9-Beta/../2.9T/assets/definitive/vampire.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/vampire.jpg"},
-  cowboy:{score:'ending_1',title:"Half the Reward","teaser":"Ask Clint to show you the whole poster.","beats":["Diego unfolds a bounty poster with two faces and two equal prices.","Clint could draw. He hands Diego the other half.","Diego folds the poster up and hands it back."],"last":"The price of keeping a secret just doubled.","src":"versions/2.9-Beta/assets/definitive/cowboy.mp4","poster":"versions/2.9-Beta/assets/definitive/cowboy.jpg"},
-  rex:{score:'ending_1',title:"Between Meals","teaser":"Sago knows the sound of that ladle.","beats":["One tap sends Sago racing for a mango.","An arrow flies at Nilo. Sago knocks the fruit into its path.","Nilo offers the ruined mango. Sago nudges it back."],"last":"For the first time in recorded history, Sago shares.","src":"versions/2.9-Beta/../2.9T/assets/definitive/rex.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/rex.jpg"},
-  astronaut:{score:'ending_2',title:"Twelve Seconds","teaser":"Someone still has the other end.","beats":["A child counts with Nora as she fires the spare thruster.","High above them, the station answers.","Two pulses travel down the line. Nora sinks to her knees."],"last":"One pulse could have been an accident.","src":"versions/2.9-Beta/../2.9T/assets/definitive/astronaut.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/astronaut.jpg"},
-  hunter:{score:'ending_2',title:"The Wrong Side","teaser":"Something followed Kagari home.","beats":["A moth waits outside the paper door. Its shadow slips through.","Kagari turns to face it alone.","Her mother has set out two pairs of sandals."],"last":"She should have known her mother would be ready.","src":"versions/2.9-Beta/../2.9T/assets/definitive/hunter.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/hunter.jpg"},
-  ninja:{score:'ending_2',title:"The First Bell","teaser":"The warning is in his own handwriting.","beats":["Hayato stops short of delivering the warning when the bell sounds.","The train leaves without him.","He writes the same warning to his younger self."],"last":"This time he knows why the hand was shaking.","src":"versions/2.9-Beta/../2.9T/assets/definitive/ninja.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/ninja.jpg"},
-  hoplite:{score:'ending_1',title:"Swimming Lessons","teaser":"The cork comes back alone.","beats":["Theron dives in after the missing boy.","The boy swims right past him.","In the river of his childhood, Theron races his brothers again."],"last":"For one glorious minute, he is first.","src":"versions/2.9-Beta/../2.9T/assets/definitive/hoplite.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/hoplite.jpg"},
-  relay:{score:'ending_2',title:"Signature Required","teaser":"The last delivery is four centuries late.","beats":["Relay finally catches up with Mateo.","She parks her bicycle and draws a way around the siege.","Mateo reaches for the envelope himself."],"last":"She leaves the signature line blank.","src":"versions/2.9-Beta/../2.9T/assets/definitive/relay.mp4","poster":"versions/2.9-Beta/../2.9T/assets/definitive/relay.jpg"},
-  datu:{score:'ending_1',title:'Two Sharp Pulls',src:'versions/2.9-Beta/../2.9T/assets/definitive/datu.mp4',poster:'versions/2.9-Beta/../2.9T/assets/definitive/datu.jpg',
+  mateo:{score:'ending_2',title:"The Missing Step","teaser":"One street is missing from the map.","beats":["A child draws the last street while Mateo holds the way open.","A bicycle stops behind him.","He knows the handwriting on that envelope. He turns around."],"last":"He has been running from his own hand.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/mateo.jpg"},
+  diego:{score:'ending_1',title:"Good Neighbors","teaser":"The deed says the land is empty.","beats":["Datu points out the houses on Diego’s promised farm.","Diego draws each roof on his deed.","Where his signature should go, he draws one more."],"last":"The land office has overlooked an entire neighborhood.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/diego.jpg"},
+  taho:{score:'ending_1',title:"The Way Back","teaser":"Breakfast is at 5:40. Even today.","beats":["Nilo rings his pails along his route in reverse.","Through the smoke, the last shutter opens.","At the ferry he hands Cora the extra cup, spoon and all."],"last":"For once, Cora gets the first spoonful.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/taho.jpg"},
+  lola:{score:'ending_2',title:"Half His Rice","teaser":"She knows who packed that lunch.","beats":["A boy divides his rice and presses a plum into one half.","Lola recognizes a lunch she has packed for seventy years.","She sits down and slides him the larger half."],"last":"He still thinks she can’t tell which half is bigger.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/lola.jpg"},
+  firefighter:{score:'ending_1',title:"The Next Roof","teaser":"Six names on the list.","beats":["The red roof comes down. A child points to the next house.","Siete swings the ladder around.","The child he brings down adds a seventh name."],"last":"Seven. He counts again anyway.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/firefighter.jpg"},
+  sirena:{score:'ending_2',title:"Nine Crossings","teaser":"Nine shells. One crossing left.","beats":["Dalisay stops her sister and points to the stranded children.","Himig puts the conch in her hands.","At Dalisay’s signal, the boats turn."],"last":"On the tenth morning, her sister leads the rescue.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/sirena.jpg"},
+  kapre:{score:'ending_1',title:"Rent Due","teaser":"Someone has dismantled his favorite chair.","beats":["Apo Usok pulls a familiar timber free.","A cradle tips. He catches it and slides the beam back.","He settles on the floor to rock the baby."],"last":"The tenant pays in naps.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/kapre.jpg"},
+  vampire:{score:'ending_2',title:"Reading Light","teaser":"The nursery has one rule. Lights out.","beats":["Mortimer snuffs the candle. The book stays bright.","A light blinks on the page and he shields the cot.","Kagari quietly shuts the door."],"last":"Whatever is out there will have to wait until morning.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/vampire.jpg"},
+  cowboy:{score:'ending_1',title:"Half the Reward","teaser":"Ask Clint to show you the whole poster.","beats":["Diego unfolds a bounty poster with two faces and two equal prices.","Clint could draw. He hands Diego the other half.","Diego folds the poster up and hands it back."],"last":"The price of keeping a secret just doubled.","src":"","poster":"versions/2.9-Beta/assets/definitive/cowboy.jpg"},
+  rex:{score:'ending_1',title:"Between Meals","teaser":"Sago knows the sound of that ladle.","beats":["One tap sends Sago racing for a mango.","An arrow flies at Nilo. Sago knocks the fruit into its path.","Nilo offers the ruined mango. Sago nudges it back."],"last":"For the first time in recorded history, Sago shares.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/rex.jpg"},
+  astronaut:{score:'ending_2',title:"Twelve Seconds","teaser":"Someone still has the other end.","beats":["A child counts with Nora as she fires the spare thruster.","High above them, the station answers.","Two pulses travel down the line. Nora sinks to her knees."],"last":"One pulse could have been an accident.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/astronaut.jpg"},
+  hunter:{score:'ending_2',title:"The Wrong Side","teaser":"Something followed Kagari home.","beats":["A moth waits outside the paper door. Its shadow slips through.","Kagari turns to face it alone.","Her mother has set out two pairs of sandals."],"last":"She should have known her mother would be ready.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/hunter.jpg"},
+  ninja:{score:'ending_2',title:"The First Bell","teaser":"The warning is in his own handwriting.","beats":["Hayato stops short of delivering the warning when the bell sounds.","The train leaves without him.","He writes the same warning to his younger self."],"last":"This time he knows why the hand was shaking.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/ninja.jpg"},
+  hoplite:{score:'ending_1',title:"Swimming Lessons","teaser":"The cork comes back alone.","beats":["Theron dives in after the missing boy.","The boy swims right past him.","In the river of his childhood, Theron races his brothers again."],"last":"For one glorious minute, he is first.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/hoplite.jpg"},
+  relay:{score:'ending_2',title:"Signature Required","teaser":"The last delivery is four centuries late.","beats":["Relay finally catches up with Mateo.","She parks her bicycle and draws a way around the siege.","Mateo reaches for the envelope himself."],"last":"She leaves the signature line blank.","src":"","poster":"versions/2.9-Beta/../2.9T/assets/definitive/relay.jpg"},
+  datu:{score:'ending_1',title:'Two Sharp Pulls',src:'',poster:'versions/2.9-Beta/../2.9T/assets/definitive/datu.jpg',
     teaser:'Five hands at the ferry rail. One loose line.',
     beats:['Five hands grip the ferry rail. Datu tugs a loose line.','Two sharp pulls answer from the flooding hold.','Datu hauls the sixth sailor out.'],
     last:'Six hands on the rail. Datu counts them twice.'},
-  knight:{score:'ending_2',title:'The Other Side',src:'versions/2.9-Beta/../2.9T/assets/definitive/knight.mp4',poster:'versions/2.9-Beta/../2.9T/assets/definitive/knight.jpg',
+  knight:{score:'ending_2',title:'The Other Side',src:'',poster:'versions/2.9-Beta/../2.9T/assets/definitive/knight.jpg',
     teaser:'Garrick knows that knock.',
     beats:['The same knock at the gate. Garrick lifts the bar.','He steps outside and raises his shield over a child.','Theron takes his place beside him.'],
     last:'The last child is inside. This time Garrick stays outside.'},
-  steve:{score:'ending_1',title:'Lunch Break',src:'versions/2.9-Beta/../2.9T/assets/definitive/steve.mp4',poster:'versions/2.9-Beta/../2.9T/assets/definitive/steve.jpg',
+  steve:{score:'ending_1',title:'Lunch Break',src:'',poster:'versions/2.9-Beta/../2.9T/assets/definitive/steve.jpg',
     teaser:'The office door opens. The coffee is still hot.',
     beats:['Steve can see his coffee through the doorway. A child tugs his tie.','He hands over his badge as a ticket and waves the family through.','He turns to the next family.'],
     last:'“If my boss asks, this is a very long lunch.”'}
@@ -42817,6 +42820,7 @@ const Theater=(()=>{
   const c=mkCanvas(640,360);WorldFilms.draw(c,h,'manila',key,3.6);return c.toDataURL()
  }
  const heroes=Object.keys(films)
+ const WIP='Work in progress. The ending films are coming with the full desktop game.';
  let hero=heroes[0],close=null,after=false,beta=false
  const wins=h=>Math.max(0,Math.floor(Save.data.stats.arcadeWins[h]||0))
  const archivePrice=50;
@@ -42884,7 +42888,7 @@ const Theater=(()=>{
     (f?'<img alt="" src="'+f.poster+'">':'<i aria-hidden="true">◆</i>')+
     '<span><small>'+label+' &nbsp; · &nbsp; '+name+'</small><strong>'+(f?f.title:'First victory')+'</strong>'+
     '<span>'+(f?(f.teaser||'The final watch is over.'):teaser)+'</span></span>'+
-    '<b>'+(f?(reduced()?'Read story':'▶ &nbsp; Play · 22s'):'Locked')+'</b></button>';
+    '<b>'+(f?(!FILMS?'Full game':reduced()?'Read story':'▶ &nbsp; Play · 22s'):'Locked')+'</b></button>';
  }
  function select(h){
   if(!heroes.includes(h)||!heroUnlocked(h)||close||Finale.active)return
@@ -42894,12 +42898,12 @@ const Theater=(()=>{
    tab.setAttribute('aria-pressed',String(tab.dataset.arg===h))
   if(!after&&!beta){
    $('reels').innerHTML='';
-   $('theater-note').textContent='One Arcade victory unlocks each defender’s film. Find the earlier endings in Beta.';
+   $('theater-note').textContent=FILMS?'One Arcade victory unlocks each defender’s film. Find the earlier endings in Beta.':WIP;
    return
   }
   if(after){
    $('reels').innerHTML='';
-   $('theater-note').textContent='Earn a Dawn Seal for this ending. Find earlier films in Beta.';
+   $('theater-note').textContent=FILMS?'Earn a Dawn Seal for this ending. Find earlier films in Beta.':WIP;
    return
   }
   const price=archivePrice,balance=Save.data.funds;
@@ -42970,7 +42974,7 @@ const Theater=(()=>{
  function play(h,i,onReturn){
   if(close||Finale.active||!heroes.includes(h)||!Number.isInteger(i)||i<0||i>=films[h].length||!owns(h,'arcade'+(i+1)))return false
   if(TRAVELERS.includes(h)||Director.lookup(h,'arcade'+(i+1))){Finale.start({},h,'manila','arcade'+(i+1),onReturn);return Finale.active}
-  if(reduced()){
+  if(!FILMS||reduced()){
    const [title,src,poster]=films[h][i];
    return projectMovie(h,{title,src,poster,beats:[SecondBell.note(h,'arcade'+(i+1))],last:'Arcade archive · Reel 0'+(i+1),score:'second_bell'},onReturn)
   }
@@ -43036,7 +43040,8 @@ const Theater=(()=>{
   box.setAttribute('aria-label',HEROES[h].name+' · '+f.title);
   box.setAttribute('aria-describedby','feature-story');
   copy.id='feature-story';
-  copy.innerHTML='<img src="'+f.poster+'" alt=""><div><h2>'+f.title+'</h2><p>'+f.beats.join(' ')+'</p><strong>'+f.last+'</strong></div>';
+  copy.innerHTML=!FILMS?'<img src="'+f.poster+'" alt=""><div><h2>Get the full game to unlock the ending!</h2><p>'+HEROES[h].name+' · '+f.title+'</p><strong>'+WIP+'</strong></div>':
+   '<img src="'+f.poster+'" alt=""><div><h2>'+f.title+'</h2><p>'+f.beats.join(' ')+'</p><strong>'+f.last+'</strong></div>';
   btn.type='button';btn.id='film-skip';btn.textContent=onReturn?'Skip film':'Back to Theater';
   btn.onclick=finish;Prompts.tag(btn,'back');Prompts.tag(box,'pause');
   box.append(copy,btn);document.body.appendChild(box);
@@ -43105,7 +43110,7 @@ const Theater=(()=>{
    if(!live()||still||started)return;
    started=true;scored=ready;clearTimeout(preload);playVideo()
   }
-  if(reduced()){fallback();return true}
+  if(!FILMS||reduced()){fallback();return true}
   video=document.createElement('video');
   if(!video.canPlayType?.('video/mp4')){fallback();return true}
   video.playsInline=true;video.preload='auto';video.poster=f.poster;
@@ -51030,7 +51035,7 @@ const AfterDawn=(()=>{
    }
    if(ok)Theater.schedule(where,hero,key);
    btn.hidden=false;btn.disabled=!ok;btn.dataset.arg=key;
-   btn.textContent=ok?'Watch ending · '+SKIN_BY_KEY[hero+':after_'+key].name+' unlocked':'Reward unavailable · Check browser storage';
+   btn.textContent=ok?(FILMS?'Watch ending · ':'Dawn ending · ')+SKIN_BY_KEY[hero+':after_'+key].name+' unlocked':'Reward unavailable · Check browser storage';
  }
  function result(m,r,p){
    $('after-camp').hidden=$('after-end').hidden=true;
@@ -81105,7 +81110,7 @@ const Slice=(()=>{
    sfx('victory');
    screen('<h2>The rift is closed</h2><p>'+esc(HEROES[hero].name)+' steps back into Manila as the sun comes up over the bay. Far away, another sky begins to crack.</p>'+stats()+
      '<div class="slice-row">'+others()+button('slice-again','Play again',true)+'</div>'+
-     '<p class="slice-full">More heroes, places and rifts are on the way.</p>',false);
+     '<p class="slice-full"><b>Get the full game to unlock the ending!</b><br>Work in progress. '+esc(HEROES[hero].name)+'’s ending is coming with the full desktop game.</p>',false);
  }
  function lost(){
    note();falls++;
