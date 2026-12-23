@@ -2863,6 +2863,13 @@ body[data-mobile=true] #stage #charsel.screen{padding:max(6px,env(safe-area-inse
 #stage #charsel .rc-jump.can{border-color:var(--gold);color:#ffe1a2;animation:rc-call 1.9s ease-in-out infinite}
 @keyframes rc-call{50%{box-shadow:0 0 14px 2px #ffc85a88}}
 @media(prefers-reduced-motion:reduce){#stage #charsel :is(.rc-call,.rc-jump).can{animation:none}}
+/* A phone on its side shows all the weapons at once. */
+@media(orientation:landscape){body[data-mobile=true] #stage #charsel .rc-gearlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:345px){
+ body[data-mobile=true] #stage #charsel .rc-kit{padding-top:6px}
+ body[data-mobile=true] #stage #charsel .rc-tabs{margin-bottom:5px}
+ body[data-mobile=true] #stage #charsel .rc-armory-note{font-size:16px;line-height:1;margin-bottom:4px}
+}
 
 /* Reserve a constant footprint for the grid, portrait and footer for every defender. */
 #stage #charsel.screen{overflow-x:hidden;scrollbar-gutter:stable both-edges;padding-inline:16px}
@@ -3634,47 +3641,7 @@ body[data-mobile=true] #stage #nightguide #night-pages canvas {width:min(138px,1
 #stage #replace #replist .relic-swap small{display:block;font:19px/1.05 var(--copy);color:#a9f5e5;margin-top:3px}
 body[data-mobile=true] #stage #replace .panel{width:100%;padding:14px 12px}
 body[data-mobile=true] #stage #replace #replist .relic-swap{padding:9px;gap:8px}
-/* Mobile menus flow in device pixels. Use one scrolling surface, preserving
-   safe areas, touch targets and the existing Page Up, stick and focus routes. */
-body[data-mobile=true] #stage #shop{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:10px}
-body[data-mobile=true] #stage #shop>.scroll-pane{overflow:visible;flex:none}
-body[data-mobile=true] #stage #shop #shophead{gap:9px;padding:10px 12px;text-align:left}
-body[data-mobile=true] #stage #shop #shophead::before{width:46px;height:48px}
-body[data-mobile=true] #stage #shop #shoptitle{font-size:30px}
-body[data-mobile=true] #stage #shop #shopsub{font-size:18px}
-body[data-mobile=true] #stage #shop .stockbar{gap:6px 15px;justify-content:flex-start}
-body[data-mobile=true] #stage #shop .stockbar #shopstats{gap:4px 12px;font-size:18px;flex:1 1 450px}
-body[data-mobile=true] #stage #shop #shopstats .nm-tip{margin-left:0}
-body[data-mobile=true] #stage #shop #shopcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-height:auto}
-@media(min-width:1140px){
- body[data-mobile=true] #stage #shop #shopcards{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-body[data-mobile=true] #stage #shop #shopcards .shopc{padding:12px;gap:7px}
-body[data-mobile=true] #stage #shop #shopcards .nm-actions button,body[data-mobile=true] #stage #shop #shopbtns .btn{min-height:46px}
-body[data-mobile=true] #stage #shop #shopfoot{gap:12px;flex-wrap:wrap}
-body[data-mobile=true] #stage #shop #owned{flex:2 1 520px}
-body[data-mobile=true] #stage #shop #shopbtns{flex:1 1 260px}
-body[data-mobile=true] #stage #shop .nm-slot{padding:6px;gap:5px;justify-content:center;text-align:center;font-size:19px}
-body[data-mobile=true] #stage #shop .nm-slot small{display:block;margin:2px 0 0}
-@media(max-width:640px){
- body[data-mobile=true] #stage #shop #shophead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 9px}
- body[data-mobile=true] #stage #shop #shophead::before{display:none}
- body[data-mobile=true] #stage #shop #shophead>div:first-child{display:contents}
- body[data-mobile=true] #stage #shop #shopsub{grid-column:1/-1;grid-row:2;margin:0}
- body[data-mobile=true] #stage #shop #shopgoldbox{font-size:24px;padding:4px 7px;gap:4px;grid-column:2;grid-row:1}
- body[data-mobile=true] #stage #shop #shopcoin{width:23px;height:23px}
- body[data-mobile=true] #stage #shop #shopgoldbox small{font-size:16px}
- body[data-mobile=true] #stage #shop #owned{padding:10px}
- body[data-mobile=true] #stage #shop .nm-slots{gap:5px}
- body[data-mobile=true] #stage #shop .nm-slot{flex-direction:column;line-height:1}
- body[data-mobile=true] #stage #shop .nm-slot.vacant .nm-number{width:21px}
-}
-@media(max-width:560px){
- body[data-mobile=true] #stage #shop #shopcards{grid-template-columns:100%}
- body[data-mobile=true] #stage #shop #shopcards .nm-art .cicon{width:54px;height:54px}
- body[data-mobile=true] #stage #shop #shopcards .cname{font-size:24px}
- body[data-mobile=true] #stage #shop #shopcards .cdesc{font-size:20px}
-}
+#shopcards .nm-more{display:none}
 
 /* The Second Bell · use the game's own display face, portraits and harbor colors. */
 #stage #charsel .rc-portrait h3 small{display:block;font:18px/1 var(--copy);color:#ffda8d;letter-spacing:.035em}
@@ -3849,7 +3816,6 @@ body[data-mobile=true] #stage :is(#prepare,#pause,#gameover,#perm,#refund,#setti
 body[data-mobile=true] #stage #victory.results .vicpanel>.row:last-child,
 body[data-mobile=true] #stage #replace .panel>.btn:last-child,
 body[data-mobile=true] #stage #lesson .patrol-picker>footer,
-body[data-mobile=true] #stage #shop #shopbtns,
 body[data-mobile=true] #stage #moontrade .mt-stall>.btn:last-child,
 body[data-mobile=true] #stage #moonintro #dm-go,
 body[data-mobile=true] #stage #stages>section>footer,
@@ -3894,29 +3860,7 @@ body[data-mobile=true] #stage #charmcards .ctag{display:none} /* It repeats the 
 body[data-mobile=true] #stage #prepare:has(#lucards .card){gap:7px}
 body[data-mobile=true] #stage #prepare:has(#lucards .card) #preppoints{padding:5px 12px}
 
-/* 4. Night Market: "Back to camp" and the new stock stay in reach. */
-body[data-mobile=true] #stage #shop.screen{--edge:max(8px,env(safe-area-inset-bottom));padding-bottom:var(--edge);scroll-padding-bottom:74px}
-body[data-mobile=true] #stage #shop #shopfoot{display:contents}
-body[data-mobile=true] #stage #shop #owned{flex:none;width:100%}
-body[data-mobile=true] #stage #shop #shopbtns{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;align-items:center;width:100%}
-body[data-mobile=true] #stage #shop #shopbtns .btn{width:100%;min-width:0;min-height:48px}
-body[data-mobile=true] #stage #shop #shopmsg{margin:0;font-size:18px;line-height:1}
-
-/* Goods first, the wave summary after them. The picture stands beside the text. */
-body[data-mobile=true] #stage #shop .stockbar{order:1}
-body[data-mobile=true] #stage #shop #owned{order:2}
-body[data-mobile=true] #stage #shop #shopbtns{order:3}
-body[data-mobile=true] #stage #shop #shophead{padding:5px 12px}
-body[data-mobile=true] #stage #shop #shopcards{gap:10px}
-body[data-mobile=true] #stage #shop #shopcards .shopc{
-  display:grid;grid-template-columns:52px minmax(0,1fr);grid-auto-rows:min-content;align-content:start;min-height:0;padding:10px;gap:5px 12px;text-align:left}
-body[data-mobile=true] #stage #shop #shopcards .shopc>*{grid-column:1/-1;min-width:0;margin-block:0}
-body[data-mobile=true] #stage #shop #shopcards .shopc>.nm-art{grid-column:1;grid-row:2/span 2;align-self:start;width:auto;padding:0}
-body[data-mobile=true] #stage #shop #shopcards .nm-art::before,body[data-mobile=true] #stage #shop #shopcards .nm-art::after{display:none}
-body[data-mobile=true] #stage #shop #shopcards .nm-art .cicon{width:50px;height:50px}
-body[data-mobile=true] #stage #shop #shopcards .shopc>.cname{grid-column:2;grid-row:2;min-height:0;font-size:23px;line-height:1;justify-content:flex-start;text-align:left}
-body[data-mobile=true] #stage #shop #shopcards .shopc>.cdesc{grid-column:2;grid-row:3;font-size:19px;text-align:left}
-body[data-mobile=true] #stage #shop #shopcards .shopc>.nm-actions{align-self:end}
+/* 4. The Night Market is one screen of its own: shop-phone.css. */
 
 /* 5. Sizes and gaps. */
 body[data-mobile=true] #stage #charsel #heroes,
@@ -4017,6 +3961,125 @@ body[data-mobile=true] #stage #mooncamp:has(#watch-options .btn)>.row:last-child
   body[data-mobile=true] #stage :is(#lucards,#charmcards).cards{grid-template-columns:100%}
   body[data-mobile=true] #stage #shop #shopbtns{grid-template-columns:1fr 1fr}
   body[data-mobile=true] #stage #shop #shopmsg{grid-column:1/-1;min-height:0}
+}
+/* The Night Market on a phone: every item, its price and the way out on one screen, nothing to scroll.
+   Sideways the items stand in one row, upright in two. An item's lore, pair bonus and rank are on the
+   other side of its card (tap it). tests/shop-phone-browser.cjs measures every item at every phone size. */
+body[data-mobile=true] #stage #shop.screen{
+  isolation:isolate;display:grid;align-items:stretch;justify-items:stretch;align-content:stretch;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) auto;grid-template-areas:"head kit" "goods goods" "exit exit";gap:7px 10px;overflow-x:hidden;overflow-y:auto;touch-action:manipulation;
+  padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+body[data-mobile=true] #stage #shop.hidden{display:none}
+body[data-mobile=true] #stage #shop :is(.stockbar,#shopsub,#shopfoot::before){display:none}
+body[data-mobile=true] #stage #shop #shopfoot{display:contents}
+
+/* Name, relics carried, Gold. */
+body[data-mobile=true] #stage #shop #shophead{grid-area:head;min-width:0;gap:8px;padding:0;background:none;border:0;box-shadow:none;text-align:left}
+body[data-mobile=true] #stage #shop #shophead::before{width:32px;height:32px}
+body[data-mobile=true] #stage #shop #shoptitle{margin:0;font-size:25px;white-space:nowrap}
+body[data-mobile=true] #stage #shop #shopgoldbox{margin:0;padding:3px 10px;gap:7px;font-size:24px}
+body[data-mobile=true] #stage #shop #shopgoldbox>div{display:flex;align-items:baseline;gap:7px}
+body[data-mobile=true] #stage #shop #shopgoldbox small{font-size:16px}
+body[data-mobile=true] #stage #shop #shopcoin{width:22px;height:22px}
+body[data-mobile=true] #stage #shop #owned{grid-area:kit;display:flex;flex-direction:row;align-items:center;width:auto;gap:8px;padding:0;background:none;border:0;box-shadow:none}
+body[data-mobile=true] #stage #shop #owned :is(.nm-build>div,.nm-pack){display:none}
+body[data-mobile=true] #stage #shop #owned .nm-build strong{font:18px/1 var(--copy)}
+body[data-mobile=true] #stage #shop .nm-slots{display:flex;gap:5px}
+body[data-mobile=true] #stage #shop .nm-slot{width:34px;height:34px;min-height:0;padding:2px;justify-content:center;font-size:0}
+body[data-mobile=true] #stage #shop .nm-slot img{width:28px;height:28px}
+body[data-mobile=true] #stage #shop .nm-slot :is(span:not(.nm-number),small){display:none}
+body[data-mobile=true] #stage #shop .nm-slot .nm-number{width:auto;border:0;font-size:17px}
+
+/* The items. */
+body[data-mobile=true] #stage #shop>.scroll-pane{grid-area:goods;display:block;overflow:visible;min-height:0;height:100%;max-height:none;padding:0;margin:0}
+body[data-mobile=true] #stage #shop #shopcards{height:100%;min-height:0;grid-template:minmax(186px,1fr)/none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+body[data-mobile=true] #stage #shop #shopcards .shopc{
+  container-type:size;display:grid;grid-template:40px minmax(0,1fr) auto auto 44px/40px minmax(0,1fr);gap:5px 8px;align-items:start;padding:8px;min-height:0;text-align:left}
+body[data-mobile=true] #stage #shop #shopcards .shopc>*{grid-column:1/-1;min-width:0;margin:0}
+body[data-mobile=true] #stage #shop #shopcards :is(.nm-top,.clore,.clvl){display:none}
+body[data-mobile=true] #stage #shop #shopcards .shopc>.nm-art{grid-area:1/1;display:block;position:relative;z-index:1;padding:0}
+body[data-mobile=true] #stage #shop #shopcards .nm-art::before,body[data-mobile=true] #stage #shop #shopcards .nm-art::after{display:none}
+body[data-mobile=true] #stage #shop #shopcards .nm-art .cicon{width:40px;height:40px;padding:2px}
+body[data-mobile=true] #stage #shop #shopcards .shopc>.cname{grid-area:1/2;align-self:center;justify-content:flex-start;font-size:20px;line-height:.95;text-align:left}
+body[data-mobile=true] #stage #shop #shopcards .shopc>.cdesc{grid-row:2;font-size:18px;line-height:1;text-align:left}
+body[data-mobile=true] #stage #shop #shopcards .shopc>.nm-pair{grid-row:3;display:none;font-size:17px;line-height:1;padding:4px 6px}
+body[data-mobile=true] #stage #shop #shopcards .shopc>.clvl{grid-row:4;font-size:17px;line-height:1}
+body[data-mobile=true] #stage #shop #shopcards .shopc>.nm-actions{grid-row:5;grid-template-columns:minmax(0,1fr) 44px;gap:6px}
+body[data-mobile=true] #stage #shop #shopcards .nm-actions button{min-height:44px;height:44px;padding:2px;font-size:20px;line-height:.9;white-space:normal}
+body[data-mobile=true] #stage #shop #shopcards .nm-actions .buy:is(:disabled,[data-locked]){font-size:17px}
+body[data-mobile=true] #stage #shop #shopcards .nm-actions .nm-hold{font-size:0;gap:0}
+body[data-mobile=true] #stage #shop #shopcards .nm-hold span{transform:scale(1.35)}
+/* The small i marks the card's other side. Everything above the buttons is its touch area. */
+body[data-mobile=true] #stage #shop #shopcards .nm-art .nm-more{
+  display:block;position:absolute;left:27px;top:26px;width:18px;height:18px;min-width:0;min-height:0;padding:0;margin:0;border:1px solid var(--edge);border-radius:50%;background:#0a1a24;color:var(--edge);font:16px/15px var(--copy);text-align:center}
+#shopcards .nm-more::after{content:"";position:absolute;left:-36px;top:-35px;width:100cqw;height:calc(100cqh - 44px)}
+/* Text follows the size of the card. Tall enough ones say what a pair gives without a tap. */
+@container (min-height:255px){
+  body[data-mobile=true] #stage #shop #shopcards .shopc>.nm-pair{display:block}
+}
+@container (min-height:255px) and (min-width:180px){
+  body[data-mobile=true] #stage #shop #shopcards .shopc:not(.wordy)>.cdesc{font-size:20px}
+}
+@container (max-width:180px){
+  body[data-mobile=true] #stage #shop #shopcards .shopc.longname>.cname{font-size:15px;line-height:.9}
+}
+@container (max-height:235px){
+  body[data-mobile=true] #stage #shop #shopcards .shopc>.cdesc{font-size:16px}
+  body[data-mobile=true] #stage #shop #shopcards .wordy>.cdesc{font-size:15px;line-height:.95}
+}
+body[data-mobile=true] #stage #shop #shopcards .more>.cdesc{display:none}
+body[data-mobile=true] #stage #shop #shopcards .more>:is(.clore,.nm-pair){display:block;grid-row:2;border-top:0;padding-top:0;font-size:17px;line-height:1}
+body[data-mobile=true] #stage #shop #shopcards .more>.clvl{display:block}
+@container (max-height:235px){
+  body[data-mobile=true] #stage #shop #shopcards .more>:is(.clore,.nm-pair,.clvl){font-size:15px;line-height:.95}
+}
+@container (max-height:215px){
+  body[data-mobile=true] #stage #shop #shopcards :is(.wordy>.cdesc,.more>.clore){font-size:14px;line-height:.9}
+}
+@container (max-height:200px){
+  body[data-mobile=true] #stage #shop #shopcards .more>.clore~.clvl{display:none}
+}
+@container (max-width:150px){
+  body[data-mobile=true] #stage #shop #shopcards .nm-actions .buy{font-size:17px}
+}
+body[data-mobile=true] #stage #shop #shopcards .more .nm-more{background:var(--edge);color:#0a1a24}
+
+/* News, new stock, the way back. */
+body[data-mobile=true] #stage #shop #shopbtns{grid-area:exit;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;align-items:center;width:100%}
+body[data-mobile=true] #stage #shop #shopbtns .btn{grid-row:1;width:100%;min-width:0;min-height:46px;margin:0;padding:4px 6px;font-size:21px}
+body[data-mobile=true] #stage #shop #rerollbtn{grid-column:2}
+body[data-mobile=true] #stage #shop #shopback{grid-column:3}
+body[data-mobile=true] #stage #shop #shopbtns :is(#shopmsg,#shop-caption){grid-area:1/1;margin:0;font-size:17px;line-height:1;max-height:51px;overflow:hidden}
+body[data-mobile=true] #stage #shop #shop-caption{z-index:1;padding:3px 8px}
+
+@media(max-height:345px){
+  body[data-mobile=true] #stage #shop.screen{gap:5px 10px;padding-block:max(5px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-bottom))}
+  body[data-mobile=true] #stage #shop #shopcards .shopc{gap:4px 6px;padding:6px}
+  body[data-mobile=true] #stage #shop #shopcards .shopc>.cname{font-size:18px}
+}
+@media(orientation:portrait){
+  body[data-mobile=true] #stage #shop.screen{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"head" "kit" "goods" "exit"}
+  body[data-mobile=true] #stage #shop #shopgoldbox small{display:none}
+  body[data-mobile=true] #stage #shop #shopcards{grid-template:none/repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-auto-rows:minmax(186px,1fr)}
+  body[data-mobile=true] #stage #shop #shopcards .shopc:last-child:nth-child(odd){grid-column:1/-1}
+  body[data-mobile=true] #stage #shop #shopbtns{grid-template-columns:1fr 1fr}
+  body[data-mobile=true] #stage #shop #shopbtns .btn{grid-row:2}
+  body[data-mobile=true] #stage #shop #rerollbtn{grid-column:1}
+  body[data-mobile=true] #stage #shop #shopback{grid-column:2}
+  body[data-mobile=true] #stage #shop #shopbtns :is(#shopmsg,#shop-caption){grid-area:1/1/auto/-1;min-height:34px;text-align:center;align-content:center}
+}
+@media(orientation:portrait) and (max-height:660px){
+  body[data-mobile=true] #stage #shop.screen{gap:5px}
+  body[data-mobile=true] #stage #shop .nm-slot{width:28px;height:28px}
+  body[data-mobile=true] #stage #shop .nm-slot img{width:22px;height:22px}
+  body[data-mobile=true] #stage #shop #shopcards{gap:6px}
+  body[data-mobile=true] #stage #shop #shopcards .shopc{gap:3px 6px;padding:6px}
+}
+/* Making room for a relic: the choices side by side, so they and "Keep what I have" are seen together. */
+@media(orientation:landscape){
+  body[data-mobile=true] #stage #replace .panel{gap:10px;padding:10px 12px}
+  body[data-mobile=true] #stage #replace #replist{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;gap:8px}
+  body[data-mobile=true] #stage #replace #replist .btn{width:100%;min-width:0;margin:0;white-space:normal}
+  body[data-mobile=true] #stage #replace #replist .relic-swap{flex-direction:column;align-items:flex-start}
 }
 /* Difficulty modes, the first screen for a new player, and the first fight's pictures. */
 #easy-hearts{font:700 20px/1 var(--copy);letter-spacing:3px;color:#ff8096;text-shadow:0 2px 0 #1a0d18;margin-top:3px}
@@ -4140,6 +4203,7 @@ body[data-mobile=true] #hud-tl:has(#easy-hearts:not([hidden]))~#newpages{margin-
 /* A phone shows the sign first, above the hero card, so it never waits below the fold. */
 body[data-mobile=true] #stage #prepare #merchantvisit{order:-1;margin:0}
 body[data-mobile=true] #stage #prepare.boss-pair #merchantvisit{order:-3}
+@media(max-width:760px) and (max-height:500px){#stage #merchantvisit{position:relative}.ms-words em{display:block;width:max-content;margin:2px 0 0;position:absolute;left:46%;top:-11px}.ms-stock img{width:30px;height:30px}}
 </style>
 <style>
 #render-warning{top:auto;bottom:14%;background:#10263ef0;color:#fff0c4;border-color:#efc576}
@@ -24081,7 +24145,7 @@ const NightMarket=(()=>{
   const p=G.p,q=p.market??={serial:0,previous:[],held:null,freeWave:-1};
   // An expedition can have both a street stall and a camp in the same wave.
   ui.rerolls=q.freeWave===G.wave?q.rerolls:0;
-  ui.offer=draw(p,ui);ui.sold={};ui.pendingItem=null;
+  ui.offer=draw(p,ui);ui.sold={};ui.more=null;ui.pendingItem=null;
  }
  function hold(ui,i){
   if(ui.current!=='shop'||G.state!=='shop'||performance.now()<ui.lock)return;
@@ -24097,7 +24161,7 @@ const NightMarket=(()=>{
   if(Input.device==='pad')ui.setFocus(target,ui.focusables());else target.focus?.()
  }
  function sold(ui,it,cost){
-  ui.sold[it.id]={cost,level:itemLevel(G.p,it)};
+  ui.sold[it.id]={cost,level:itemLevel(G.p,it)};ui.more=null;
   if(ui.held===it.id)ui.held=G.p.market.held=null
  }
  function refresh(ui){
@@ -24106,7 +24170,7 @@ const NightMarket=(()=>{
   if(Wallet.available(p)<Wallet.price(p,price)){sfx('deny');return}
   if(!Wallet.pay(p,price)){ui.msg='Could not save Gold. Stock unchanged.';sfx('deny');ui.renderShop();return}
   ui.charged('reroll');p.market.freeWave=G.wave;p.market.rerolls=++ui.rerolls;
-  ui.offer=draw(p,ui);ui.sold={};ui.msg=ui.held?SHOP_BY_ID[ui.held].name+' is still on hold.':'Fresh stock has arrived.';
+  ui.offer=draw(p,ui);ui.sold={};ui.more=null;ui.msg=ui.held?SHOP_BY_ID[ui.held].name+' is still on hold.':'Fresh stock has arrived.';
   WorldFoley.play('reroll');
   ui.renderShop()
  }
@@ -33613,11 +33677,12 @@ const ShopView=(()=>{
      const match=family(key);
      hint='Possible '+match.name+' bonus · '+match.bonus
    }
-   return `<div class="card shopc ${it.cat}${relic?' relic':''}${sold||maxed?' done':''}${held?' held':''}" style="--market-color:${accent}" role="group" aria-labelledby="nm-name-${i}">
+   const text=benefit(it,shown);
+   return `<div class="card shopc ${it.cat}${relic?' relic':''}${sold||maxed?' done':''}${held?' held':''}${ui.more===it.id?' more':''}${text.length>110?' wordy':''}${it.name.length>20?' longname':''}" style="--market-color:${accent}" role="group" aria-labelledby="nm-name-${i}">
      <div class="nm-top"><span class="ckey">${i+1}</span><span class="ctag">${type}</span><span class="nm-price">${cost} Gold</span></div>
-     <div class="nm-art"><img class="cicon" alt="" src="${art(it)}"></div>
+     <div class="nm-art"><img class="cicon" alt="" src="${art(it)}"><button class="nm-more" data-act="market-more" data-arg="${i}" aria-expanded="${ui.more===it.id}" aria-label="${quote('More about '+it.name)}">i</button></div>
      <div class="cname" id="nm-name-${i}">${it.name}</div>
-     <div class="cdesc" id="nm-benefit-${i}">${benefit(it,shown)}</div>
+     <div class="cdesc" id="nm-benefit-${i}">${text}</div>
      ${hint?`<div class="nm-pair">${hint}</div>`:''}
      ${it.lore?`<div class="clore">${it.lore}</div>`:''}
      <div class="clvl">${status}</div>
@@ -33665,7 +33730,12 @@ const ShopView=(()=>{
    btn.hidden=false;btn.textContent='New stock · '+(cost?cost+' Gold':'Free');setLocked(btn,balance<cost&&'You need '+(cost-balance)+' more Gold.');
    $('shopmsg').textContent=ui.msg||(FirstTips.fresh('market')?'Match two relics or mix three families.':'')
  }
- return {render}
+ // On a phone a card has room for what the item does. The rest is on its other side.
+ function more(ui,i){
+   const it=ui.offer[i];if(!it||ui.current!=='shop')return;
+   ui.more=ui.more===it.id?null:it.id;render(ui);NightMarket.focus(ui,'market-more',i)
+ }
+ return {render,more}
 })();
 /* The Night Market's sign at camp. It shows tonight's stock and what the
    player can afford, so nobody has to know the name to find the upgrades. */
@@ -34022,6 +34092,7 @@ const UI = {
       case 'fullscreen': try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => { }); } catch (e) { } break;
       case 'up': this.chooseUpgrade(+arg); break;
       case 'buy': this.buy(+arg); break;
+      case 'market-more': ShopView.more(this,+arg); break;
       case 'market-hold': NightMarket.hold(this,+arg); break;
       case 'reroll': this.reroll(); break;
       case 'continue': if (performance.now() > this.lock) leaveShop(); break;      // 0.6: the shop is left explicitly; a countdown then Prepare follow
