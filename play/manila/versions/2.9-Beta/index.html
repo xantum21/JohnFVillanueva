@@ -3803,6 +3803,38 @@ body[data-mobile=true][data-input=touch] #stage #hud #slots {display:none}
 @keyframes touch-turn {0%,30% {transform:rotate(0)} 60%,100% {transform:rotate(90deg)}}
 @media (prefers-reduced-motion:reduce) {#mobile-controls .mobile-action,#mobile-rotate i {animation:none!important}}
 
+/* Fight text. The battlefield is drawn at 1280 wide and shrunk to fit, to about
+   half sideways and a third upright, so these sizes look large here. */
+body[data-mobile=true] #stage #hud #xpbar{height:26px}
+body[data-mobile=true] #stage #hud #xptext{font-size:26px}
+body[data-mobile=true] #stage #hud #heroline{font-size:26px;white-space:nowrap}
+body[data-mobile=true] #stage #hud :is(#hud-tl,#hud-tr){top:32px}
+body[data-mobile=true] #stage #hud #hud-tc{top:28px}
+body[data-mobile=true] #stage #hud #phaseline{font-size:27px}
+body[data-mobile=true] #stage #hud #hud-tr .sm{font-size:27px}
+body[data-mobile=true] #stage #hud #newpages{font-size:26px;top:134px;max-width:340px}
+body[data-mobile=true] #stage #hud #newpages::before{font-size:24px}
+body[data-mobile=true] #stage #banner #banner-s{font-size:28px}
+body[data-mobile=true] #stage #hud #bossbar{top:106px}
+@media (orientation:portrait){
+ body[data-mobile=true] #stage #hud #xpbar{height:36px}
+ body[data-mobile=true] #stage #hud #xptext{font-size:36px}
+ body[data-mobile=true] #stage #hud :is(#hud-tl,#hud-tr){top:42px}
+ body[data-mobile=true] #stage #hud #hud-tc{top:38px}
+ body[data-mobile=true] #stage #hud #heroline{font-size:34px}
+ body[data-mobile=true] #stage #hud #waveline{font-size:40px}
+ body[data-mobile=true] #stage #hud #phaseline{font-size:35px}
+ body[data-mobile=true] #stage #hud #hud-tr .gold{font-size:38px}
+ body[data-mobile=true] #stage #hud #hud-tr .sm{font-size:35px}
+ body[data-mobile=true] #stage #hud #jobline{font-size:32px}
+ body[data-mobile=true] #stage #hud #newpages{font-size:34px;top:158px;max-width:420px}
+ body[data-mobile=true] #stage #hud #newpages::before{font-size:30px}
+ body[data-mobile=true] #stage #hud #bossbar{top:124px}
+ body[data-mobile=true] #stage #hud #bossname{font-size:36px}
+ body[data-mobile=true] #stage #hud #bossintent{font-size:34px}
+ body[data-mobile=true] #stage #banner #banner-s{font-size:36px}
+}
+
 /* ---- Touch menus (phones). Every rule is scoped to body[data-mobile=true]. ----
    Keep the button that moves the game on in reach of a thumb, give every
    control at least 44px and keep neighbours at least 6px apart. */
@@ -3962,6 +3994,11 @@ body[data-mobile=true] #stage #mooncamp:has(#watch-options .btn)>.row:last-child
   body[data-mobile=true] #stage #shop #shopbtns{grid-template-columns:1fr 1fr}
   body[data-mobile=true] #stage #shop #shopmsg{grid-column:1/-1;min-height:0}
 }
+
+#stage #settings .set-group{width:560px;max-width:100%;margin:18px 0 2px;padding-bottom:3px;border-bottom:1px solid #d9a45988;font:700 27px/1.1 var(--display);color:#ffe1a2;text-align:left}
+#stage #settings .set-group:first-child{margin-top:0}
+body[data-mobile=true] #stage #settings .set-group{width:100%;font-size:23px}
+body:not([data-mobile=true]) #stage #settings :is(.setrow,.set-group){width:100%}
 /* The Night Market on a phone: every item, its price and the way out on one screen, nothing to scroll.
    Sideways the items stand in one row, upright in two. An item's lore, pair bonus and rank are on the
    other side of its card (tap it). tests/shop-phone-browser.cjs measures every item at every phone size. */
@@ -4119,12 +4156,12 @@ body[data-mobile=true] #hud-tl:has(#easy-hearts:not([hidden]))~#newpages{margin-
 
 #gonext,#vicnext{display:flex;justify-content:center;gap:12px;flex:none;flex-wrap:wrap}
 #stage .next-card{display:flex;align-items:center;gap:12px;text-align:left;padding:7px 14px;min-width:0;font:24px/1.05 var(--copy);color:#ffe3a8;text-transform:none}
-#stage .next-road{border:1px solid #709498;background:#0a2330d9}
+.next-road{flex:0 0 100%;display:flex;align-items:center;justify-content:center;gap:12px;font:22px/1.05 var(--copy);color:#d5e6e0}
 #stage .next-card.gold,#stage .next-card.gold small{color:#2a1a10}
 .next-card img,.next-art{width:48px;height:48px;flex:none;object-fit:contain;image-rendering:pixelated}
 .next-art{display:grid;place-items:center;font:700 32px/1 var(--display);font-style:normal;color:#ffe07a;border-radius:8px;background:linear-gradient(#0d1e2c55,#0d1e2ccc),var(--scene-gate) center/cover}
 .next-heart{color:#ff8096;background:#3c1a2b}
-#stage .next-card .next-pips{display:flex;gap:4px;margin-top:6px}
+.next-road .next-pips{display:flex;gap:4px}
 .next-pips i{width:12px;height:12px;border-radius:50%;background:#294654;border:1px solid #64868b}
 .next-pips i.on{background:#ffce62;border-color:#fff0b8}
 
@@ -4177,6 +4214,10 @@ body[data-mobile=true] #hud-tl:has(#easy-hearts:not([hidden]))~#newpages{margin-
  #stage #modesel{gap:5px;padding:5px}#stage #modesel h2{font-size:28px}
  #stage #modesel .row{flex-wrap:nowrap;gap:12px;max-width:100%}#stage #modesel .row>.btn{min-width:0}
  #stage #modesel .row>.btn{padding:8px 22px}#stage #modesel #mode-grid button{height:112px}#stage #modesel .level{padding:4px 11px;font-size:20px}#stage #modesel .level-note{font-size:17px}#stage #modesel .levels{gap:3px}
+}
+/* A very short phone still shows the note under the difficulty buttons. */
+@media(orientation:landscape) and (max-height:330px){
+ #stage #firstplay{gap:6px;padding:5px}#stage #firstplay h2{font-size:24px}.fp-hero img{height:31vh}#stage .fp-hero{padding:5px 6px}
 }
 /* The Night Market's sign at camp: lantern red, so it is neither a plain button nor Begin. */
 #stage #merchantvisit{display:flex;align-items:center;gap:16px;width:min(100%,760px);max-width:none;min-height:82px;padding:7px 18px 7px 12px;text-align:left;text-transform:none;white-space:normal;color:#ffe9bf;border:2px solid #a8553f;border-radius:8px;background:radial-gradient(circle at 42px 50%,#a8412f 0,#6b2434 24%,#3a1a38 62%,#281a3a);box-shadow:0 4px 0 #160b1b;flex:none}
@@ -4236,7 +4277,7 @@ body[data-mobile=true] #stage #soundroom .row .btn{padding:5px 9px;font-size:18p
     <div id="hud-tl"><img id="portrait" alt=""><div><div id="hpbar"><div id="hpfill"></div><span id="hptext"></span></div><div id="heroline"></div><div id="easy-hearts" role="img" hidden></div></div></div>
     <div id="statgain" role="status" aria-live="polite"></div><div id="weapon-rack" aria-hidden="true"></div><div id="weapon-name"></div><div id="newpages" role="status" aria-live="polite"></div>
     <div id="lesson-coach" role="status" aria-atomic="true" hidden></div>
-    <div id="hud-tc"><div id="waveline"></div><div id="phaseline"></div><div id="jobline" aria-label="Optional objective"></div></div>
+    <div id="hud-tc"><div id="waveline"></div><div id="phaseline"></div><div id="jobline" role="note" aria-label="Optional objective"></div></div>
     <div id="hud-tr"><div class="gold"><img id="goldicon" alt=""><span id="goldtext">0</span></div><div class="sm" id="killtext"></div><div class="sm" id="timetext"></div><div class="sm" id="musiccue" aria-live="off"></div></div>
     <div id="bossbar" class="hidden"><div id="bossname"></div><div class="bar"><div id="bossfill"></div><div id="bossmarks"></div></div><div id="bossintent"></div></div>
     <div id="slots"></div><div id="buffs"></div><div id="comps"></div>
@@ -4622,7 +4663,7 @@ body[data-mobile=true] #stage #soundroom .row .btn{padding:5px 9px;font-size:18p
   <div id="firstplay" class="screen hidden" role="region" tabindex="0" aria-label="Pick your hero"></div>
 
   <div id="mapsel" class="screen hidden" role="region" tabindex="0" aria-label="Map selection">
-    <h2 id="map-title">CHOOSE A MAP</h2>
+    <h2 id="map-title">Choose a map</h2>
     <div class="sub" id="mapmode"></div>
     <div id="maps" role="group" aria-label="Available maps"></div>
     <div id="journey-key" hidden>Visit 3 districts for 15 Gold. Earn more every 3 stops.</div>
@@ -4630,7 +4671,7 @@ body[data-mobile=true] #stage #soundroom .row .btn{padding:5px 9px;font-size:18p
   </div>
 
   <div id="charsel" class="screen hidden" role="region" tabindex="0" aria-label="Character selection">
-    <div class="row roster-head"><h2 id="charhead">CHOOSE YOUR DEFENDER</h2><button class="btn" id="guestlist" data-act="guestlist">Guests</button><button class="btn" id="travel-list" data-act="travel-list">Travelers</button><button class="btn" id="nightlist" data-act="nightlist">Nightfall</button></div>
+    <div class="row roster-head"><h2 id="charhead">Choose your defender</h2><button class="btn" id="guestlist" data-act="guestlist">Guests</button><button class="btn" id="travel-list" data-act="travel-list">Travelers</button><button class="btn" id="nightlist" data-act="nightlist">Nightfall</button></div>
     <div id="heroes"></div>
     <div id="pick-caption" role="status" aria-atomic="true"></div>
     <div class="sub" id="startsum"></div>
@@ -4650,7 +4691,7 @@ body[data-mobile=true] #stage #soundroom .row .btn{padding:5px 9px;font-size:18p
   </div>
 
   <div id="perm" class="screen hidden">
-    <div class="permtop"><div><h2>POWER UP</h2><div class="sub">Spend Gold on permanent upgrades for every run.</div></div>
+    <div class="permtop"><div><h2>Power up</h2><div class="sub">Spend Gold on permanent upgrades for every run.</div></div>
       <div id="permbank"><span id="permfunds">0</span><small>Gold</small></div></div>
     <div class="scroll-pane scroll-flow" data-reading role="region" tabindex="0" aria-label="Upgrade cards">
       <div id="permgrid"></div>
@@ -4660,7 +4701,7 @@ body[data-mobile=true] #stage #soundroom .row .btn{padding:5px 9px;font-size:18p
   </div>
 
   <div id="refund" class="screen hidden">
-    <div class="permtop"><div><h2>REFUND GOLD</h2><div class="sub">Return a purchased character, outfit or the latest rank of an upgrade. Achievements, Chronicle pages, endings, victories, map access and your lifetime earnings are kept. Skins earned from endings are free and stay yours.</div></div>
+    <div class="permtop"><div><h2>Refund Gold</h2><div class="sub">Return a purchased character, outfit or the latest rank of an upgrade. Achievements, Chronicle pages, endings, victories, map access and your lifetime earnings are kept. Skins earned from endings are free and stay yours.</div></div>
       <div id="rfbank" class="permbank"><span id="rffunds">0</span><small>Gold</small></div></div>
     <div class="scroll-pane scroll-flow" data-reading role="region" tabindex="0" aria-label="Purchases you can refund">
       <div id="rflist"></div>
@@ -4671,7 +4712,7 @@ body[data-mobile=true] #stage #soundroom .row .btn{padding:5px 9px;font-size:18p
 
   <div id="confirm" class="screen hidden" role="dialog" aria-modal="true" tabindex="0" aria-label="Refund confirmation">
     <div class="panel rfpanel">
-      <h2>REFUND THIS?</h2>
+      <h2>Refund this?</h2>
       <div class="sub" id="rfwhat"></div>
       <table class="rfmath"><tr><td>Gold now</td><td id="rfnow"></td></tr><tr><td>Refund</td><td id="rfamt"></td></tr><tr class="total"><td>After the refund</td><td id="rfafter"></td></tr></table>
       <ul id="rfeffects"></ul>
@@ -4680,7 +4721,7 @@ body[data-mobile=true] #stage #soundroom .row .btn{padding:5px 9px;font-size:18p
   </div>
 
   <div id="controls" class="screen hidden">
-    <h2 id="ctlheading">CONTROLS</h2>
+    <h2 id="ctlheading">Controls</h2>
     <div id="ctltabs" data-tabs class="row guide-tabs hidden"><button class="btn gold" aria-pressed="true" disabled>Controls</button><button class="btn" data-act="moveset">Moveset</button></div>
     <div class="scroll-pane scroll-flow" data-reading role="region" tabindex="0" aria-label="Control instructions">
       <div class="ctlwrap">
@@ -4702,40 +4743,46 @@ body[data-mobile=true] #stage #soundroom .row .btn{padding:5px 9px;font-size:18p
   </div>
 
   <div id="settings" class="screen hidden">
-    <h2>SETTINGS</h2>
+    <h2>Settings</h2>
     <div class="scroll-pane scroll-flow" data-reading role="region" tabindex="0" aria-label="Game settings">
       <div class="panel">
-        <div class="setrow"><span>Input</span><button type="button" class="btn" id="settings-controls" data-act="controls">Controls</button></div>
+        <h3 class="set-group">Game</h3>
         <div class="setrow"><span>Difficulty</span><button type="button" class="btn" id="opt-difficulty" data-act="difficulty">Medium</button></div>
         <div class="sub" id="difficulty-note"></div>
-        <div class="setrow"><span>Save profile</span><button type="button" class="btn" id="switch-profile" data-act="switch-profile">Switch profile</button></div>
-        <div class="setrow"><span>Graphics</span><button class="btn" data-act="visual" id="opt-visual">Cinematic</button></div>
         <div class="setrow"><span>Protect starting Gold</span><button class="btn" data-act="protectGold" id="opt-protectGold">On</button></div>
         <div class="sub">Keep your starting gold safe and spend only what you earn this run. Set before playing.</div>
-        <div class="setrow"><span>Performance mode</span><button class="btn" data-act="lite" id="opt-lite">Off</button></div>
-        <div class="setrow"><span>Depth of field</span><button class="btn" data-act="tilt" id="opt-focus">On</button></div>
+        <div class="setrow"><span>Combat hints</span><button class="btn" id="opt-tactics" data-act="tactics" aria-label="Show combat hints and boss strategies" aria-pressed="false">OFF</button></div>
+        <div class="setrow"><span>First-time tips</span><button class="btn" id="opt-tips" data-act="tips">ON</button></div>
+        <div class="setrow"><span>First wave guide</span><button class="btn" id="replay-tips" data-act="replay-tips">Replay tips</button></div>
+        <div class="setrow"><span>Controls at run start</span><button class="btn" id="opt-run-guide" data-act="run-guide">ON</button></div>
+        <h3 class="set-group">Controls</h3>
+        <div class="setrow"><span>Input</span><button type="button" class="btn" id="settings-controls" data-act="controls">Controls</button></div>
+        <div class="setrow"><span>Buttons and keys</span><button type="button" class="btn" id="settings-setup" data-act="ctl-setup">Change</button></div>
+        <div class="setrow"><span>Controller layout</span><button class="btn" data-act="pad-layout" id="opt-pad">Arcade</button></div>
+        <div class="sub">Arcade needs one stick. Your attacks find a nearby foe. Precision aims every attack with the right stick.</div>
+        <div class="setrow"><span>Mobile layout</span><button class="btn" data-act="mobile" id="opt-mobile">Auto</button></div>
+        <div class="setrow"><span>Mobile auto attack</span><button class="btn" data-act="mobileauto" id="opt-mobile-auto">On</button></div>
+        <div class="setrow"><span>Vibration on touch</span><button class="btn" data-act="vibrate" id="opt-vibrate">On</button></div>
+        <h3 class="set-group">Sound</h3>
         <div class="setrow"><label for="vol">Effects volume</label><span><input type="range" id="vol" min="0" max="100" step="5"> <span id="volv"></span></span></div>
         <div class="setrow"><label for="musicvol">Music volume</label><span><input type="range" id="musicvol" min="0" max="100" step="5"> <span id="musicvolv"></span></span></div>
         <div class="setrow"><label for="ambientvol">Ambience volume</label><span><input type="range" id="ambientvol" min="0" max="100" step="5"> <span id="ambientvolv"></span></span></div>
         <div class="setrow"><label for="voicevol">Voice volume</label><span><input type="range" id="voicevol" min="0" max="100" step="5"> <span id="voicevolv"></span></span></div>
-        <div class="setrow"><span>Controls at run start</span><button class="btn" id="opt-run-guide" data-act="run-guide">ON</button></div>
-      <div class="setrow"><span>Combat hints</span><button class="btn" id="opt-tactics" data-act="tactics" aria-label="Show combat hints and boss strategies" aria-pressed="false">OFF</button></div>
-      <div class="setrow"><span>First-time tips</span><button class="btn" id="opt-tips" data-act="tips">ON</button></div>
-        <div class="setrow"><span>First wave guide</span><button class="btn" id="replay-tips" data-act="replay-tips">Replay tips</button></div>
         <div class="setrow"><span>English subtitles</span><button class="btn" id="opt-subs" data-act="subtitles">ON</button></div>
-        <div class="setrow"><span>Controller layout</span><button class="btn" data-act="pad-layout" id="opt-pad">Arcade</button></div>
-        <div class="sub">Arcade needs one stick. Your attacks find a nearby foe. Precision aims every attack with the right stick.</div>
-        <div class="setrow"><span>Buttons and keys</span><button type="button" class="btn" id="settings-setup" data-act="ctl-setup">Change</button></div>
-        <div class="setrow"><span>Mobile layout</span><button class="btn" data-act="mobile" id="opt-mobile">Auto</button></div>
-        <div class="setrow"><span>Mobile auto attack</span><button class="btn" data-act="mobileauto" id="opt-mobile-auto">On</button></div>
-        <div class="setrow"><span>Vibration on touch</span><button class="btn" data-act="vibrate" id="opt-vibrate">On</button></div>
+        <h3 class="set-group">Comfort</h3>
         <div class="setrow"><span>Screen shake</span><button class="btn" data-act="shake" id="opt-shake">ON</button></div>
-        <div class="setrow"><span>Hit-stop</span><button class="btn" data-act="hitstop" id="opt-hitstop">ON</button></div>
-        <div class="setrow"><span>Idle demo after 60s</span><button class="btn" id="opt-attract" data-act="attract">ON</button></div>
-        <div class="setrow"><span>Damage numbers</span><button class="btn" data-act="nums" id="opt-nums">ON</button></div>
         <div class="setrow"><span>Screen flashes</span><button class="btn" data-act="flash" id="opt-flash">ON</button></div>
+        <div class="setrow"><span>Impact pause</span><button class="btn" data-act="hitstop" id="opt-hitstop">ON</button></div>
+        <div class="setrow"><span>Damage numbers</span><button class="btn" data-act="nums" id="opt-nums">ON</button></div>
+        <h3 class="set-group">Picture</h3>
+        <div class="setrow"><span>Graphics</span><button class="btn" data-act="visual" id="opt-visual">Cinematic</button></div>
+        <div class="setrow"><span>Performance mode</span><button class="btn" data-act="lite" id="opt-lite">Off</button></div>
+        <div class="setrow"><span>Background blur</span><button class="btn" data-act="tilt" id="opt-focus">On</button></div>
         <div class="setrow"><span>Evening and night lighting</span><button class="btn" data-act="light" id="opt-light">FULL</button></div>
         <div class="setrow"><span>Display</span><button class="btn" data-act="fullscreen">Toggle fullscreen</button></div>
+        <div class="setrow"><span>Idle demo after 60s</span><button class="btn" id="opt-attract" data-act="attract">ON</button></div>
+        <h3 class="set-group">Save</h3>
+        <div class="setrow"><span>Save profile</span><button type="button" class="btn" id="switch-profile" data-act="switch-profile">Switch profile</button></div>
       </div>
       <div class="recovery-actions" id="transfer-actions">
         <button class="btn" id="retry-save" data-act="retry-save" hidden>Retry save</button>
@@ -4753,7 +4800,7 @@ body[data-mobile=true] #stage #soundroom .row .btn{padding:5px 9px;font-size:18p
   </div>
 
   <div id="ctlsetup" class="screen hidden" aria-labelledby="cs-title">
-    <h2 id="cs-title">BUTTON SETUP</h2>
+    <h2 id="cs-title">Button setup</h2>
     <div class="row" data-tabs role="group" aria-label="Choose a device"><button type="button" class="btn" id="cs-tab-pad" data-act="ctl-tab" data-arg="pad">Controller</button><button type="button" class="btn" id="cs-tab-keys" data-act="ctl-tab" data-arg="keys">Keyboard</button></div>
     <div class="scroll-pane" id="cs-pane" data-reading role="region" tabindex="0" aria-label="Buttons and keys">
       <div class="cs-cols" id="cs-pad">
@@ -4797,7 +4844,7 @@ body[data-mobile=true] #stage #soundroom .row .btn{padding:5px 9px;font-size:18p
     <div class="row"><button class="btn" data-act="back">Back</button><button class="btn gold" data-act="opening-draft">Opening I · Watch</button><button class="btn" data-act="music-shuffle">Shuffle</button><button class="btn gold" data-act="music-toggle" id="music-toggle" data-focus="1">Pause</button></div>
   </div>
   <div id="credits" class="screen hidden" aria-labelledby="credits-title">
-    <h2 id="credits-title">CREDITS</h2>
+    <h2 id="credits-title">Credits</h2>
     <div class="scroll-pane" data-reading tabindex="0" role="region" aria-label="Game credits and font licenses" id="roll">
       <header><div>THE SIEGE OF MANILA · 1574</div><h3>John Villanueva</h3>Creative direction &amp; production</header>
       <section><h3>Design &amp; development</h3><p>Created with assistance from ChatGPT and Codex. The defenders, their costumes and the streets of Manila come to life through pixel art drawn in code.</p></section>
@@ -5089,7 +5136,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></section>
     <button class="btn" data-act="back" data-focus="1">Back</button>
   </div>
   <div id="notes" class="screen hidden">
-    <h2>HISTORICAL NOTES</h2>
+    <h2>Historical notes</h2>
     <div class="scroll-pane scroll-flow" data-reading role="region" tabindex="0" aria-label="Historical notes articles">
       <div class="cols">
         <div class="panel">
@@ -5111,7 +5158,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></section>
   </div>
 
   <div id="charm" class="screen hidden">
-    <h2>CHOOSE A PERK</h2>
+    <h2>Choose a perk</h2>
     <div class="sub" id="charmsub"></div><div class="scene-caption" id="charm-caption" role="status" aria-atomic="true"></div>
     <div class="scroll-pane scroll-flow" data-reading role="region" tabindex="0" aria-label="Perk choices">
       <div class="cards" id="charmcards"></div>
@@ -5120,7 +5167,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></section>
   </div>
 
   <div id="wardrobe" class="screen hidden">
-    <div class="wdtop"><h2>COSTUMES</h2><div id="wdtabs" data-tabs></div><div id="wdbank"><span id="wdfunds">0</span><small>Gold</small></div></div>
+    <div class="wdtop"><h2>Costumes</h2><div id="wdtabs" data-tabs></div><div id="wdbank"><span id="wdfunds">0</span><small>Gold</small></div></div>
     <div id="wdscroll" class="scroll-pane scroll-flow" data-reading role="region" tabindex="0" aria-label="Wardrobe cosmetics">
       <div id="wdgrid"></div>
     </div>
@@ -5129,7 +5176,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></section>
   </div>
 
   <div id="chars" class="screen hidden">
-    <div class="permtop"><div><h2>RECRUIT</h2><div class="sub">Spend Gold to unlock characters permanently. Mateo, Datu and Diego are always playable.</div></div>
+    <div class="permtop"><div><h2>Recruit</h2><div class="sub">Spend Gold to unlock characters permanently. Mateo, Datu and Diego are always playable.</div></div>
       <div class="permbank"><span id="chfunds">0</span><small>Gold</small></div></div>
     <div id="chscroll" class="scroll-pane scroll-flow" data-reading role="region" tabindex="0" aria-label="Characters"><div id="chgrid"></div></div>
     <div id="chmsg" role="status"></div>
@@ -5137,7 +5184,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></section>
   </div>
 
   <div id="codex" class="screen hidden">
-    <h2>CHRONICLE OF THE SIEGE</h2>
+    <h2>Chronicle of the Siege</h2>
     <div class="sub" id="cxhead"></div>
     <div class="cxwrap"><div id="cxlist" class="scroll-pane" role="region" tabindex="0" aria-label="Chronicle page list"></div><div id="cxbody" class="scroll-pane panel" data-reading role="region" tabindex="0" aria-label="Chronicle article"></div></div>
     <div class="scroll-pad-hint">D-pad: browse pages &middot; Triggers or right stick: scroll the article</div>
@@ -5158,7 +5205,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></section>
   </div>
 
   <div id="prepare" class="screen hidden">
-    <h2 id="preptitle">PREPARE FOR BATTLE</h2>
+    <h2 id="preptitle">Prepare for battle</h2>
     <div id="prepview"></div><div class="scene-caption" id="prepare-caption" role="status" aria-atomic="true"></div>
     <div id="campvoice" hidden><div id="voicecaption" role="status" aria-atomic="true"></div><button class="btn" data-act="replay-line" id="replay-line">Replay line</button></div>
     <div class="sub" id="prepsub"></div>
@@ -5205,7 +5252,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></section>
   </div>
 
   <div id="training" class="screen hidden">
-    <h2>Practice Mode</h2>
+    <h2>Practice mode</h2>
     <div class="sub">Practice as long as you like. Targets return and health refills on defeat. Pause to finish or change your setup.</div>
     <div id="drills"></div>
     <div class="row"><button class="btn" data-act="train-back">Back</button><button class="btn gold" data-act="train-start">Start practice</button></div>
@@ -5218,7 +5265,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></section>
     <div class="row"><button class="btn gold" data-act="restart" data-focus="1">Practice Again</button><button class="btn" data-act="train-change">Change Character</button><button class="btn" data-act="menu">Return to Menu</button></div>
   </div>
   <div id="pause" class="screen hidden">
-    <h2>PAUSED</h2>
+    <h2>Paused</h2>
     <section id="dc-pause" hidden aria-label="Blood Moon checkpoint">
       <div class="dc-info"><b id="dc-chapter"></b><span id="dc-location" role="status"></span></div>
       <button class="btn" data-act="dc-bookmark">Save</button>
@@ -5230,7 +5277,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</pre></section>
   </div>
 
   <div id="status" class="screen hidden" aria-label="Character status">
-    <h2>STATUS</h2>
+    <h2>Status</h2>
     <div class="scroll-pane panel" id="statusbody" data-reading role="region" tabindex="0" aria-label="Stats and equipment"></div>
     <button class="btn gold" data-act="back" data-focus="1">Back to Pause</button>
   </div>
@@ -5361,7 +5408,7 @@ const WinCard=(()=>{
  function summary(){return G.p.kills+' defeated     ·     Time '+fmtTime(G.runTime)}
  function travel(s){
    const k=TravelRewards.here,[name,outfit]=TravelRewards.worlds[k],h=TravelRewards.guide(k);
-   present('kingdom',s,'Arcade',name,s.firstClear&&h?'New defender   ◆   '+HEROES[h].name:s.repeatOutfit?'Stage cleared':'New outfit   ◆   '+outfit,summary())
+   present('kingdom',G.run,'Arcade',name,s.firstClear&&h?'New defender   ◆   '+HEROES[h].name:s.repeatOutfit?'Stage cleared':'New outfit   ◆   '+outfit,summary())
  }
  return {screen,travel,arm,next,get active(){return !!panel}}
 })();
@@ -6138,7 +6185,8 @@ const GameStorage={
  removeItem(k){
    if(KINGDOM||TEMP_PROFILE){(KINGDOM?expeditionSlots:kingdomSession).delete(this.key(k));return}
    // Resetting first-time tips must mask the old tip without deleting it.
-   if(k.startsWith('siege1574-tips-v1-'))this.setItem(k,'0')
+   if(k.startsWith('siege1574-tips-v1-'))this.setItem(k,'0');
+   else if(k.startsWith('siege1574-unfinished-v1-'))localStorage.removeItem(this.key(k))
  }
 };
 
@@ -9894,7 +9942,7 @@ const TravelRewards={
  names:['Manila','Intramuros','Bellweather Keep','Wild West','Jurassic Valley','Lunar Colony','Japanese Village','Shibuya Crossing','Ancient Athens','NYC Invasion'],
  native:{knight:'kingdom',cowboy:'frontier',rex:'valley',astronaut:'lunar',hunter:'village',ninja:'shibuya',hoplite:'athens',relay:'nyc'},
  guide(k){return TRAVELERS.find(h=>this.native[h]===k)},
- requirement(h){return TRAVELERS.includes(h)?'Win in ???':''},
+ requirement(h){return TRAVELERS.includes(h)?'Clear earlier stages first':''},
  clear(k){
    if(k==='manila')return !!Object.values(Save.data?.stats?.arcadeWins||{}).some(n=>n>0)||GameStorage.travelKey('manila')||GameStorage.earlierArcade();
    if(k==='intramuros')return GameStorage.travelKey(k);
@@ -11564,15 +11612,15 @@ function refundQuote(data, kind, id) {
     const [hero, skinId] = id.split(':'), receipt = data.paid.skins[id], amount = receipt ?? LEGACY_PRICES.skin[s.kind];
     const q = { kind, id, hero, skinId, name: s.name, label: `${s.name} (${HEROES[hero].name}, ${s.kind === 'costume' ? 'costume' : 'recolour'})`, amount, receipt: receipt !== undefined, effects: [] };
     q.effects.push(`${s.name} returns to the Wardrobe and can be bought again.`);
-    if (data.skins.worn[hero] === skinId) q.effects.push(`${HEROES[hero].name} is wearing it, so he changes back to his default outfit.`);
+    if (data.skins.worn[hero] === skinId) q.effects.push(`${HEROES[hero].name} is wearing it, so the default outfit goes back on.`);
     return q;
   }
   if (kind === 'hero') {                                           // 0.7.0: a bought hero
     const h = HEROES[id]; if (!h || !HERO_PRICE[id] || data.heroes.owned[id] !== true) return null;
     const receipt = data.paid.heroes[id], amount = receipt ?? HERO_PRICE[id];
     const q = { kind, id, name: h.name, label: `${h.name} (${h.title})`, amount, receipt: receipt !== undefined, effects: [] };
-    q.effects.push(`${h.name} is locked again and shows as a silhouette until he is bought again.`);
-    q.effects.push('His outfits, Chronicle pages, endings and victories are kept.');
+    q.effects.push(`${h.name} is locked again and shows as a silhouette until bought again.`);
+    q.effects.push('Outfits, Chronicle pages, endings and victories are kept.');
     return q;
   }
   return null;
@@ -13197,7 +13245,7 @@ const Beasts=(()=>{
 })();
 // Generated by production/studio-sounds.cjs. Do not edit by hand.
 const SOUND_BANKS={
- "core":{url:'assets/sfx/core.mp3',cuts:{"click":[[0.06,0.063,0.656]],"deny":[[0.183,0.142,0.354]],"buy":[[0.3854,0.745,1],[1.1902,0.595,0.545]],"coin":[[1.8448,0.48,0.318],[2.3848,0.339,0.348]],"xp":[[2.7834,0.68,0.179]],"level":[[3.523,1.344,0.487]],"wave":[[4.9274,1.189,0.391]],"warn":[[6.1765,0.253,0.501]],"readyA":[[6.4897,0.48,0.221],[7.0297,0.163,0.287]],"readyS":[[7.2529,0.484,0.498],[7.7967,0.409,0.488]],"victory":[[8.2653,2.459,0.387],[10.7841,2.374,0.511]],"death":[[13.2177,2.045,0.432]],"hurt":[[15.3223,0.198,0.711],[15.5807,0.173,0.49]],"dash":[[15.814,0.189,0.282],[16.0633,0.214,0.269]],"swing":[[16.3377,0.214,0.594],[16.6121,0.154,0.494]],"heavy":[[16.8264,0.278,0.383],[17.1647,0.218,0.383]],"shot":[[17.4429,0.595,0.615],[18.0974,0.314,0.899]],"arquebus":[[18.4713,0.748,0.954]],"boom":[[19.2791,1.059,0.608]],"arrow":[[20.3979,0.43,0.775],[20.8878,0.38,0.635]],"throw":[[21.3275,0.173,0.683],[21.5608,0.43,0.479]],"kill":[[22.0507,0.288,0.576]],"guard.clang":[[22.399,0.39,0.654],[22.8486,0.68,0.495]],"duel.ready":[[23.5888,0.689,0.629],[24.3376,0.339,0.562]],"duel.open":[[24.7365,0.454,0.614],[25.2502,0.489,0.581]],"duel.parry":[[25.799,0.464,0.483],[26.3233,0.339,0.733]],"heavy.lift":[[26.7222,0.8,0.515],[27.5822,0.438,0.564]],"heavy.land":[[28.0804,0.729,0.571],[28.8698,0.649,0.683]],"plate.break":[[29.579,0.549,0.521]],"phase":[[30.1882,1.522,0.567]],"smoke":[[31.7707,0.88,0.489]],"storm.charge":[[32.7107,1.018,0.676]],"item.crate":[[33.7891,0.63,0.74],[34.4787,0.419,0.465]],"item.food":[[34.9578,0.488,1],[35.5061,0.408,0.865]],"item.armor":[[35.9742,0.092,1],[36.1266,0.062,1]],"item.ward":[[36.2489,0.699,0.452]],"item.barrier":[[37.0076,1,0.383],[38.0676,1,0.383]],"spirit":[[39.1276,1.264,0.46]],"charge":[[40.4515,0.76,0.476],[41.2712,0.734,0.629]],"crescent":[[42.0649,0.61,0.444],[42.7345,0.66,0.395]],"claw":[[43.4541,0.208,0.571],[43.7225,0.238,0.463]],"contact.cut":[[44.021,0.415,0.499],[44.4958,0.35,0.386]],"contact.pierce":[[44.9055,0.224,0.519]],"contact.shot":[[45.189,0.173,0.489],[45.4223,0.213,0.55]],"contact.blunt":[[45.6957,0.43,0.323],[46.1856,0.435,0.538]],"contact.arcane":[[46.6805,0.48,0.421],[47.2205,0.48,0.388]],"contact.splash":[[47.7605,0.48,0.56],[48.3005,0.48,0.721]],"contact.fire":[[48.8405,0.329,0.383],[49.2291,0.329,0.365]],"contact.shock":[[49.6178,0.37,0.496],[50.0475,0.274,0.519]],"contact.heavy":[[50.381,0.425,0.325]],"contact.crit":[[50.8656,0.455,0.316]],"world.fire":[[51.3803,0.68,0.498]],"world.fuse":[[52.1205,0.8,0.597],[52.9805,0.73,0.562]],"world.rock":[[53.7704,0.995,0.4]],"world.station":[[54.8254,0.39,0.86],[55.275,0.52,0.483]],"world.cart":[[55.8549,1.28,0.634]],"world.lost":[[57.1949,0.617,1]],"world.secret":[[57.8723,1.295,0.383]],"world.shell":[[59.2272,0.208,1],[59.4956,0.198,1]],"world.stall":[[59.7539,0.924,0.467],[60.7377,0.964,0.552]],"world.hold":[[61.7616,0.149,0.707],[61.9709,0.138,1]],"world.release":[[62.1691,0.143,0.821],[62.3723,0.113,0.6]],"world.reroll":[[62.5454,0.76,0.502],[63.3654,0.569,0.924]],"world.replace":[[63.9948,0.46,0.581]],"thunder":[[64.5145,1.34,0.383]],"carabao.route":[[65.9145,1.36,0.532]],"spirit.bull":[[67.3345,1.174,0.383]],"pail.call":[[68.568,0.251,0.725]],"valor.crow":[[68.8795,1.36,0.383]],"life.gust":[[70.2995,2.103,0.459]],"rift.open":[[72.4626,1.47,0.383]],"rift.close":[[73.9925,0.855,0.383]],"veteran.break":[[74.9078,1.08,0.383]],"veteran.laugh":[[76.0477,1.868,0.383]],"life.cluck":[[77.9761,0.545,0.407],[78.581,0.394,0.383],[79.035,0.495,0.452]],"life.squawk":[[79.59,0.746,0.383],[80.3959,0.674,0.383]],"life.coo":[[81.1295,0.695,0.383],[81.8845,0.735,0.383]],"life.flutter":[[82.6794,1.148,0.507],[83.8875,1.026,0.522]],"life.goat":[[84.9733,0.772,0.383],[85.8051,0.859,0.383]],"life.duck":[[86.7237,0.46,0.383],[87.2434,1.151,0.383]],"life.meow":[[88.4543,0.802,0.383],[89.3165,0.728,0.383]],"life.bark":[[90.1045,0.559,0.383],[90.7232,0.18,0.383]],"life.rat":[[90.9632,0.935,0.383]]}},
+ "core":{url:'assets/sfx/core.mp3',cuts:{"click":[[0.06,0.063,0.656]],"deny":[[0.183,0.142,0.354]],"buy":[[0.3854,0.745,1],[1.1902,0.595,0.545]],"coin":[[1.8448,0.48,0.318],[2.3848,0.339,0.348]],"xp":[[2.7834,0.68,0.179]],"level":[[3.523,1.344,0.487]],"wave":[[4.9274,1.189,0.391]],"warn":[[6.1765,0.253,0.501]],"readyA":[[6.4897,0.48,0.221],[7.0297,0.163,0.287]],"readyS":[[7.2529,0.484,0.498],[7.7967,0.409,0.488]],"victory":[[8.2653,2.459,0.387],[10.7841,2.374,0.511]],"death":[[13.2177,2.045,0.432]],"hurt":[[15.3223,0.198,0.711],[15.5807,0.173,0.49]],"dash":[[15.814,0.189,0.282],[16.0633,0.214,0.269]],"swing":[[16.3377,0.214,0.594],[16.6121,0.154,0.494]],"heavy":[[16.8264,0.278,0.383],[17.1647,0.218,0.383]],"shot":[[17.4429,0.595,0.615],[18.0974,0.314,0.899]],"arquebus":[[18.4713,0.748,0.954]],"boom":[[19.2791,1.059,0.608]],"arrow":[[20.3979,0.43,0.775],[20.8878,0.38,0.635]],"throw":[[21.3275,0.173,0.683],[21.5608,0.43,0.479]],"kill":[[22.0507,0.288,0.576]],"guard.clang":[[22.399,0.39,0.654],[22.8486,0.68,0.495]],"duel.ready":[[23.5888,0.689,0.629],[24.3376,0.339,0.562]],"duel.open":[[24.7365,0.454,0.614],[25.2502,0.489,0.581]],"duel.parry":[[25.799,0.464,0.483],[26.3233,0.339,0.733]],"heavy.lift":[[26.7222,0.8,0.515],[27.5822,0.438,0.564]],"heavy.land":[[28.0804,0.729,0.571],[28.8698,0.649,0.683]],"plate.break":[[29.579,0.549,0.521]],"phase":[[30.1882,1.522,0.567]],"smoke":[[31.7707,0.88,0.489]],"storm.charge":[[32.7107,1.018,0.676]],"item.crate":[[33.7891,0.63,0.74],[34.4787,0.419,0.465]],"item.food":[[34.9578,0.488,1],[35.5061,0.408,0.865]],"item.armor":[[35.9742,0.092,1],[36.1266,0.062,1]],"item.ward":[[36.2489,0.699,0.452]],"item.barrier":[[37.0076,1,0.383],[38.0676,1,0.383]],"spirit":[[39.1276,1.264,0.46]],"charge":[[40.4515,0.76,0.476],[41.2712,0.734,0.629]],"crescent":[[42.0649,0.61,0.444],[42.7345,0.66,0.395]],"claw":[[43.4541,0.208,0.571],[43.7225,0.238,0.463]],"contact.cut":[[44.021,0.415,0.499],[44.4958,0.35,0.386]],"contact.pierce":[[44.9055,0.224,0.519]],"contact.shot":[[45.189,0.173,0.489],[45.4223,0.213,0.55]],"contact.blunt":[[45.6957,0.43,0.323],[46.1856,0.435,0.538]],"contact.arcane":[[46.6805,0.48,0.421],[47.2205,0.48,0.388]],"contact.splash":[[47.7605,0.48,0.56],[48.3005,0.48,0.721]],"contact.fire":[[48.8405,0.329,0.383],[49.2291,0.329,0.365]],"contact.shock":[[49.6178,0.37,0.496],[50.0475,0.274,0.519]],"contact.heavy":[[50.381,0.425,0.325]],"contact.crit":[[50.8656,0.455,0.316]],"world.fire":[[51.3803,0.68,0.498]],"world.fuse":[[52.1205,0.8,0.597],[52.9805,0.73,0.562]],"world.rock":[[53.7704,0.995,0.4]],"world.station":[[54.8254,0.39,0.86],[55.275,0.52,0.483]],"world.cart":[[55.8549,1.28,0.634]],"world.lost":[[57.1949,0.617,1]],"world.secret":[[57.8723,1.295,0.383]],"world.shell":[[59.2272,0.208,1],[59.4956,0.198,1]],"world.stall":[[59.7539,0.924,0.467],[60.7377,0.964,0.552]],"world.hold":[[61.7616,0.149,0.707],[61.9709,0.138,1]],"world.release":[[62.1691,0.143,0.821],[62.3723,0.113,0.6]],"world.reroll":[[62.5454,0.76,0.502],[63.3654,0.569,0.924]],"world.replace":[[63.9948,0.46,0.581]],"thunder":[[64.5145,1.34,0.383]],"carabao.route":[[65.9145,1.36,0.532]],"spirit.bull":[[67.3345,1.174,0.383]],"pail.call":[[68.568,0.251,0.725]],"valor.crow":[[68.8795,1.36,0.383]],"life.gust":[[70.2995,2.103,0.459]],"rift.open":[[72.4626,1.47,0.383]],"rift.close":[[73.9925,0.855,0.383]],"veteran.break":[[74.9078,1.08,0.383]],"veteran.laugh":[[76.0477,1.868,0.383]],"life.cluck":[[77.9761,0.545,0.407],[78.581,0.394,0.383],[79.035,0.495,0.452]],"life.squawk":[[79.59,0.746,0.383],[80.3959,0.674,0.383]],"life.coo":[[81.1295,0.695,0.383],[81.8845,0.735,0.383]],"life.flutter":[[82.6794,1.148,0.507],[83.8875,1.026,0.522]],"life.goat":[[84.9733,0.772,0.383],[85.8051,0.859,0.383]],"life.duck":[[86.7237,0.46,0.383],[87.2434,1.151,0.383]],"life.meow":[[88.4543,0.802,0.383],[89.3165,0.728,0.383]],"life.bark":[[90.1045,0.559,0.383],[90.7232,0.18,0.383]],"life.rat":[[90.9632,0.935,0.383]],"world.tideTell":[[91.9585,1.449,0.411],[93.4674,1.269,0.391]],"world.sprayTell":[[94.7959,0.974,0.511],[95.8299,1.023,0.545]]}},
  "manila":{url:'assets/sfx/manila.mp3',cuts:{"tell.bow":[[0.06,0.579,1]],"tell.match":[[0.6989,0.815,1]],"tell.shaft":[[1.5738,0.355,0.433],[1.9885,0.159,0.761]],"tell.blade":[[2.2078,0.48,0.465],[2.7478,0.479,0.543]],"tell.fuse":[[3.2868,0.88,0.383]],"tell.shield":[[4.2268,0.385,0.485],[4.6715,0.385,0.549]],"tell.cuts":[[5.1163,0.505,0.469],[5.6812,0.62,0.546]],"tell.rush":[[6.3613,0.268,0.605],[6.6896,0.213,0.717]],"tell.maul":[[6.9628,0.789,0.637],[7.8117,0.794,0.572]],"hurt.raider":[[8.6657,0.251,0.467],[8.9764,0.425,0.467]],"hurt.archer":[[9.4617,0.315,0.333],[9.8367,0.198,0.351],[10.0949,0.305,0.333],[10.4599,0.225,0.351]],"hurt.spearman":[[10.7449,0.305,0.408],[11.1095,0.359,0.351]],"hurt.swordsman":[[11.5282,0.435,0.467],[12.0228,0.36,0.467]],"hurt.martial":[[12.4424,0.255,0.333],[12.7573,0.388,0.333],[13.2054,0.255,0.333],[13.5203,0.436,0.333]],"hurt.gunner":[[14.0159,0.354,0.431],[14.4296,0.289,0.423]],"hurt.heavy":[[14.7782,0.44,0.333]],"hurt.vanguard":[[15.2778,0.244,0.508],[15.5823,0.254,0.455]],"hurt.drummer":[[15.8968,0.37,0.333],[16.3267,0.375,0.333],[16.7616,0.37,0.333],[17.1916,0.375,0.333]],"hurt.firebomb":[[17.6265,0.315,0.333],[18.0015,0.233,0.333],[18.2942,0.245,0.333],[18.5992,0.202,0.333]],"hurt.scout":[[18.8614,0.235,0.333],[19.1564,0.295,0.333],[19.5114,0.23,0.333],[19.8014,0.29,0.333]],"hurt.duelist":[[20.1513,0.48,0.388],[20.6913,0.48,0.508]],"hurt.captain":[[21.2313,0.68,0.386],[21.9716,0.68,0.413]],"hurt.commander":[[22.7118,0.635,0.417],[23.407,0.68,0.342]],"hurt.admiral":[[24.1472,0.308,0.496],[24.5156,0.389,0.61]],"hurt.engine":[[24.9642,0.68,0.364],[25.7044,0.64,0.459]],"hurt.iron":[[26.4046,0.515,0.356],[26.9795,0.425,0.333]],"hurt.crimson":[[27.4641,0.419,0.391]],"admiral.bell":[[27.9427,1.819,0.481]],"admiral.lock":[[29.8219,0.674,0.428],[30.5561,1,0.488]],"drum.beat":[[31.6161,0.6,0.383]],"drum.go":[[32.2761,0.984,0.383]],"scout.call":[[33.3201,0.619,0.383]],"pot.toss":[[33.9992,0.218,0.383]],"pot.break":[[34.2773,0.735,0.876],[35.0721,0.625,0.836]],"carabao.rush":[[35.7567,1.244,0.392]],"carabao.gallop":[[37.0606,0.68,0.434]],"carabao.hit":[[37.8009,0.463,0.4]],"chain.spark":[[38.3239,0.218,0.691],[38.6021,0.42,0.647]],"lantern":[[39.0818,1,0.62],[40.1418,1,0.707]],"diwata":[[41.2018,1.239,0.548]],"anito.block":[[42.5005,0.839,0.383]],"item.balete":[[43.3991,1.728,0.829]],"item.whet":[[45.187,0.588,0.801],[45.8351,0.643,0.722]],"crew.scaler":[[46.5382,0.5,0.435],[47.0983,0.578,0.4]],"crew.repeater":[[47.7363,0.691,0.383],[48.4872,0.715,0.383]],"crew.langxian":[[49.2621,0.834,0.383],[50.1564,0.908,0.383]],"crew.rattan":[[51.1246,0.67,0.396],[51.8546,0.67,0.395]],"crew.chainhook":[[52.5846,0.621,0.383],[53.2659,0.665,0.383]],"crew.bomber":[[53.9908,0.763,0.383],[54.8134,0.85,0.383]],"crew.kegman":[[55.7237,0.93,0.407],[56.7135,1,0.438]],"crew.sergeant":[[57.7735,0.675,0.383],[58.5081,0.711,0.383]],"crew.swivel":[[59.279,0.607,0.383],[59.9463,0.636,0.383]],"crew.changdao":[[60.6425,0.573,0.383],[61.2756,0.633,0.383]],"hurt.scaler":[[61.9686,0.194,0.333],[62.2223,0.212,0.333],[62.4943,0.175,0.333]],"hurt.repeater":[[62.7291,0.198,0.408],[62.9873,0.217,0.395]],"hurt.langxian":[[63.2648,0.275,0.542],[63.5997,0.29,0.504]],"hurt.rattan":[[63.9497,0.372,0.333],[64.3821,0.417,0.333]],"hurt.chainhook":[[64.8587,0.28,0.333],[65.1987,0.275,0.333]],"hurt.bomber":[[65.5336,0.247,0.333],[65.8404,0.266,0.333]],"hurt.kegman":[[66.1667,0.252,0.333],[66.4791,0.284,0.333]],"hurt.sergeant":[[66.8229,0.233,0.333],[67.1156,0.261,0.333]],"hurt.swivel":[[67.4364,0.22,0.333],[67.7164,0.247,0.333]],"hurt.changdao":[[68.0232,0.285,0.333],[68.3682,0.318,0.333]],"death.scaler":[[68.7467,0.46,0.392],[69.2666,0.46,0.383]],"death.repeater":[[69.7865,0.385,0.404],[70.2315,0.402,0.387]],"death.langxian":[[70.6939,0.76,0.627],[71.5135,0.869,0.595]],"death.rattan":[[72.4422,0.791,0.412],[73.2929,0.87,0.4]],"death.chainhook":[[74.2227,0.498,0.383],[74.781,0.549,0.383]],"death.bomber":[[75.3896,1.015,0.383],[76.4645,1.01,0.383]],"death.kegman":[[77.5343,0.64,0.415],[78.2342,0.649,0.394]],"death.sergeant":[[78.943,0.64,0.383],[79.643,0.635,0.383]],"death.swivel":[[80.3379,0.704,0.383],[81.1017,0.75,0.383]],"death.changdao":[[81.9115,0.843,0.383],[82.8147,0.919,0.383]],"sarimanok":[[83.7936,1.36,0.383]],"tikbalang":[[85.2136,1.17,0.542]],"fallen.captain":[[86.4432,1.578,0.477]],"fallen.commander":[[88.0812,1.454,0.383]],"fallen.admiral":[[89.595,1.714,0.48]],"fallen.engine":[[91.3693,0.826,0.462]],"fallen.iron":[[92.2557,0.571,0.524]],"fallen.crimson":[[92.8864,0.596,0.505]],"life.coconut":[[93.5422,1.117,0.881]],"life.cartwheels":[[94.7192,1.212,0.821]],"life.gamecock":[[95.9914,1.518,0.383]],"life.locusts":[[97.5693,1.738,0.383]],"life.handbell":[[99.3677,1.218,0.566]],"life.vendor":[[100.6459,2.463,0.468],[103.1691,2.368,0.383]],"storm.grunt":[[105.5971,0.35,0.383],[106.0071,0.355,0.383],[106.4221,0.31,0.383],[106.7921,0.295,0.383],[107.1471,0.355,0.383],[107.5621,0.23,0.383]],"storm.fall":[[107.852,0.67,0.383],[108.582,0.616,0.383],[109.258,0.744,0.383],[110.0616,0.25,0.383]],"storm.shout":[[110.3715,0.859,0.383],[111.2904,0.649,0.383],[111.9994,0.495,0.383]],"life.sparrow":[[112.5544,0.77,0.383],[113.3843,0.79,0.383]],"life.carabao":[[114.2343,1.585,0.383]],"life.heron":[[115.8793,0.707,0.394]]}},
  "moon":{url:'assets/sfx/moon.mp3',cuts:{"hurt.aswang":[[0.06,0.6,0.42]],"hurt.wisp":[[0.72,0.48,0.471],[1.26,0.138,0.585]],"hurt.horse":[[1.4582,0.68,0.429],[2.1985,0.68,0.428]],"hurt.siren":[[2.9387,0.53,0.333]],"hurt.wing":[[3.5285,0.6,0.419]],"hurt.giant":[[4.1885,0.604,0.333],[4.8529,0.67,0.333]],"hurt.lurker":[[5.5824,0.599,0.409]],"hurt.weaver":[[6.2414,0.484,0.488]],"hurt.sentinel":[[6.7851,0.6,0.554]],"hurt.stalker":[[7.4451,0.6,0.446]],"hurt.thrall":[[8.1051,0.495,0.374]],"hurt.warden":[[8.6599,0.6,0.387]],"hurt.lantern":[[9.3199,0.6,0.333]],"hurt.seamstress":[[9.9799,0.525,0.444]],"night.aswang":[[10.5647,0.82,0.503],[11.4443,0.844,0.494]],"night.horse":[[12.348,1.08,0.46]],"night.wing":[[13.488,1.244,0.383],[14.7919,1.245,0.383]],"night.giant":[[16.0969,0.878,0.383]],"night.siren":[[17.0349,1.36,0.383]],"night.wisp":[[18.4549,0.809,0.383]],"queen.wings":[[19.3235,0.453,0.49],[19.8362,0.384,0.438]],"queen.mark":[[20.2798,0.834,0.443]],"queen.land":[[21.1734,0.613,0.384],[21.8464,0.584,0.409]],"queen.cry":[[22.4902,1.272,0.436]],"queen.wave":[[23.8221,1.065,0.383]],"grove.breath":[[24.9466,1.245,0.383]],"grove.roots":[[26.2514,1.1,0.785]],"grove.break":[[27.411,0.584,0.651]],"grove.spirits":[[28.055,1.123,0.567]],"grove.spark":[[29.2385,0.535,0.589],[29.8334,0.56,0.742]],"rider.call":[[30.4534,1.36,0.383]],"rider.gallop":[[31.8734,0.955,0.633],[32.8883,0.709,0.491]],"rider.echo":[[33.6576,0.964,0.383],[34.6813,1.079,0.383]],"lagoon.rise":[[35.8203,1.519,0.383]],"lagoon.tide":[[37.3991,1.36,0.383]],"lagoon.break":[[38.8191,1.36,0.473]],"lagoon.snap":[[40.2391,0.779,0.509],[41.0779,0.744,0.646]],"eclipse.bite":[[41.8815,0.945,0.444],[42.8864,0.533,0.79]],"lagoon.dawn":[[43.4793,1.509,0.383]],"life.tuko":[[45.0482,2.395,0.383]],"life.paniki":[[47.5036,2.438,1]],"life.tiktilaok":[[50.0013,1.633,0.383]],"life.rug-roll":[[51.6944,0.355,0.568]],"life.cloche":[[52.1097,0.305,0.496]],"life.balut":[[52.4749,2.858,0.383],[55.3931,2.919,0.383]],"life.frog":[[58.3716,0.79,0.641],[59.2216,1.119,0.564]]}},
  "keep":{url:'assets/sfx/keep.mp3',cuts:{"keep.warn":[[0.06,0.518,0.567],[0.6385,0.475,0.567]],"keep-page":[[1.1734,0.374,0.383]],"keep-hound":[[1.607,0.575,0.567],[2.2422,0.52,0.567]],"keep-moth":[[2.8217,0.664,0.413]],"keep-cantor":[[3.5459,1,0.477]],"keep.warden":[[4.6059,1.134,0.506]],"keep.abbess":[[5.7996,1.315,0.383]],"keep.regent":[[7.1745,1.36,0.496]],"keep-warden.roar":[[8.5945,0.655,1]],"keep-abbess.roar":[[9.31,2.108,0.667],[11.4779,2.183,0.667]],"keep-regent.roar":[[13.7211,2.353,0.923],[16.1336,2.448,1]],"hurt.keep-page":[[18.6413,0.255,0.333],[18.9563,0.235,0.333],[19.2513,0.22,0.333],[19.5312,0.235,0.333]],"hurt.keep-hound":[[19.8262,0.48,0.418],[20.3662,0.384,0.369]],"hurt.keep-moth":[[20.81,0.48,0.672],[21.35,0.48,0.596]],"hurt.keep-cantor":[[21.89,0.48,0.333],[22.43,0.48,0.381]],"hurt.keep-warden":[[22.97,0.395,0.378],[23.4246,0.445,0.361]],"hurt.keep-abbess":[[23.9293,0.68,0.349],[24.6695,0.68,0.402]],"hurt.keep-regent":[[25.4098,0.679,0.445],[26.149,0.655,0.625]],"keep.bell":[[26.8642,2.144,0.387]],"keep.gate":[[29.0681,1.4,0.383]],"keep.chest":[[30.5276,0.743,0.902]],"keep.forge":[[31.331,1.28,0.481]],"windlass":[[32.671,0.908,0.526]],"ballista":[[33.6392,0.524,0.628]],"kettle":[[34.2231,0.273,0.494]],"scald":[[34.5558,1.36,0.563]],"life.catapult":[[35.9758,0.942,0.444]],"life.roots":[[36.9774,1.348,1]],"life.haycart":[[38.3849,1.874,0.545]],"life.sheep":[[40.3186,1.095,0.383],[41.4736,1.09,0.383]],"life.raven":[[42.6236,0.402,0.383],[43.0855,0.087,0.383]]}},
@@ -13205,7 +13253,7 @@ const SOUND_BANKS={
  "jurassic":{url:'assets/sfx/jurassic.mp3',cuts:{"jurassic.warn":[[0.06,0.68,0.405],[0.8002,0.565,0.357]],"jurassic.page":[[1.4252,0.68,0.526],[2.1655,0.529,0.469]],"jurassic.hound":[[2.7544,1.723,0.567],[4.5373,1.723,0.567]],"jurassic.moth":[[6.3203,0.88,0.438]],"jurassic.cantor":[[7.2603,0.829,0.778],[8.1492,0.724,0.76]],"jurassic.warden":[[8.9328,1.36,0.445]],"jurassic.abbess":[[10.3528,1.134,0.469]],"jurassic.regent":[[11.5473,1.485,0.383]],"jurassic-warden.roar":[[13.092,1.477,0.785]],"jurassic-abbess.roar":[[14.6294,2.107,0.724],[16.7963,2.297,0.782]],"jurassic-regent.roar":[[19.1537,2.157,0.667],[21.3708,2.152,0.733]],"hurt.jurassic-page":[[23.5829,0.495,0.476],[24.1379,0.745,0.467]],"hurt.jurassic-hound":[[24.9425,0.6,0.333]],"hurt.jurassic-moth":[[25.6025,0.6,0.452]],"hurt.jurassic-cantor":[[26.2625,0.6,0.413]],"hurt.jurassic-warden":[[26.9225,0.68,0.333],[27.6628,0.68,0.351]],"hurt.jurassic-abbess":[[28.403,0.68,0.388],[29.1433,0.68,0.383]],"hurt.jurassic-regent":[[29.8835,0.88,0.333],[30.8235,0.88,0.333]],"jurassic.herd":[[31.7635,2.275,0.567],[34.0984,2.255,0.567]],"jurassic.tree":[[36.4133,1.459,0.383]],"jurassic.vent":[[37.932,1.36,0.5]],"jurassic.gate":[[39.352,1.658,0.567]],"jurassic.chest":[[41.07,0.633,0.614],[41.7632,0.603,0.607]],"jurassic.bell":[[42.4263,1.6,0.383]],"life.tar":[[44.0863,1.378,0.426]],"life.footstep":[[45.5239,1.034,0.383]],"life.embers":[[46.6181,2.967,0.567]],"life.swoop":[[49.6446,0.726,0.383]],"life.longneck":[[50.4307,1.282,0.383]],"jurassic.life.coconut":[[51.7731,0.196,1]],"life.compy":[[52.0294,0.741,0.383],[52.8303,0.66,0.383]]}},
  "lunar":{url:'assets/sfx/lunar.mp3',cuts:{"lunar.warn":[[0.06,0.6,0.469]],"lunar.page":[[0.72,0.57,0.558],[1.35,0.52,0.481]],"lunar.hound":[[1.9299,0.785,0.383],[2.7744,0.865,0.453]],"lunar.moth":[[3.6991,0.88,0.442],[4.6391,0.874,0.466]],"lunar.cantor":[[5.5731,0.869,0.578]],"lunar.warden":[[6.502,1.033,0.489]],"lunar.abbess":[[7.5954,1.153,0.386]],"lunar.regent":[[8.8084,1.779,0.567]],"lunar-warden.roar":[[10.6473,2.019,0.716]],"lunar-abbess.roar":[[12.7259,2.825,0.926],[15.6105,2.623,0.838]],"lunar-regent.roar":[[18.2937,3.171,0.667]],"hurt.lunar-page":[[21.525,0.555,0.345]],"hurt.lunar-hound":[[22.1399,0.6,0.333]],"hurt.lunar-moth":[[22.7999,0.6,0.358]],"hurt.lunar-cantor":[[23.4599,0.6,0.852]],"hurt.lunar-warden":[[24.1199,0.68,0.415],[24.8602,0.68,0.363]],"hurt.lunar-abbess":[[25.6004,0.68,0.428],[26.3407,0.68,0.355]],"hurt.lunar-regent":[[27.0809,0.88,0.333],[28.0209,0.81,0.348]],"lunar.meteor":[[28.8907,1.6,0.4]],"lunar.pulse":[[30.5507,1,0.383]],"lunar.cargo":[[31.6106,1.035,0.425]],"lunar.gate":[[32.7055,1.46,0.502]],"lunar.chest":[[34.2251,0.619,0.441]],"lunar.bell":[[34.9041,0.367,0.383],[35.3315,0.312,0.383]],"life.rover-horn":[[35.7037,1.077,0.425]],"life.coolant":[[36.8406,1.9,0.809]],"life.flare":[[38.8004,1.871,0.383]],"life.crystal":[[40.7318,0.657,0.691]],"life.helmet-meow":[[41.4488,0.865,0.383]]}},
  "village":{url:'assets/sfx/village.mp3',cuts:{"village.warn":[[0.06,0.189,0.692]],"village.page":[[0.3091,0.555,0.75],[0.924,0.49,1]],"village.hound":[[1.4737,0.663,0.383],[2.1972,0.648,0.397]],"village.moth":[[2.9057,0.744,0.581]],"village.cantor":[[3.7093,0.88,0.821],[4.6493,0.749,1]],"village.warden":[[5.458,1.199,0.565]],"village.abbess":[[6.7168,0.868,0.383]],"village.regent":[[7.6447,1.6,0.383]],"village-warden.roar":[[9.3047,1.312,1]],"village-abbess.roar":[[10.6767,1.806,0.775],[12.5429,1.957,0.986]],"village-regent.roar":[[14.5596,2.544,0.7],[17.1635,2.349,1]],"hurt.village-page":[[19.5721,0.454,0.52]],"hurt.village-hound":[[20.0857,0.6,0.354]],"hurt.village-moth":[[20.7457,0.549,0.583]],"hurt.village-cantor":[[21.3546,0.6,0.347]],"hurt.village-warden":[[22.0146,0.409,0.886],[22.4832,0.614,0.597]],"hurt.village-abbess":[[23.1573,0.529,0.449],[23.7462,0.679,0.478]],"hurt.village-regent":[[24.4854,0.875,0.431],[25.4204,0.73,0.682]],"village.lantern":[[26.21,1,0.533]],"village.screen":[[27.27,0.869,0.672]],"village.parade":[[28.1987,1.694,0.383]],"village.gate":[[29.9526,1.404,0.399]],"village.chest":[[31.4161,0.362,1],[31.8385,0.89,1]],"village.bell":[[32.788,1.649,0.464]],"life.daruma":[[34.4968,1.578,0.813]],"life.rocket":[[36.1348,1.519,0.858]],"life.shoji":[[37.7137,1.19,0.449]],"life.brush":[[38.9636,0.602,1]],"life.charumera":[[39.6259,3.994,0.395]],"life.crane":[[43.6799,0.485,0.383]],"life.tanuki":[[44.2247,0.68,0.383]]}},
- "shibuya":{url:'assets/sfx/shibuya.mp3',cuts:{"shibuya.warn":[[0.06,0.6,0.577],[0.72,0.6,0.39]],"shibuya.page":[[1.38,0.68,0.383]],"shibuya.hound":[[2.1202,0.599,0.437],[2.7796,0.604,0.462]],"shibuya.moth":[[3.444,0.213,0.495]],"shibuya.cantor":[[3.7172,1,0.544],[4.7772,1,0.45]],"shibuya.warden":[[5.8372,1.135,0.383]],"shibuya.abbess":[[7.0318,1.575,0.383]],"shibuya.regent":[[8.6668,1.6,0.383]],"shibuya-warden.roar":[[10.3268,1.583,0.691]],"shibuya-abbess.roar":[[11.9694,1.606,1],[13.6352,1.596,0.737]],"shibuya-regent.roar":[[15.291,2.573,0.825],[17.924,2.198,0.744]],"hurt.shibuya-page":[[20.1822,0.6,0.335]],"hurt.shibuya-hound":[[20.8422,0.6,0.393]],"hurt.shibuya-moth":[[21.5022,0.34,0.333],[21.9022,0.39,0.333],[22.3521,0.34,0.333]],"hurt.shibuya-cantor":[[22.7521,0.6,0.528]],"hurt.shibuya-warden":[[23.4121,0.68,0.348],[24.1523,0.68,0.433]],"hurt.shibuya-abbess":[[24.8926,0.384,0.356],[25.3361,0.495,0.443]],"hurt.shibuya-regent":[[25.891,0.88,0.343]],"shibuya.signal":[[26.831,1,0.383],[27.891,1,0.383]],"shibuya.traffic":[[28.951,1.6,0.464]],"shibuya.robot":[[30.611,0.614,0.383],[31.2849,0.98,0.383]],"shibuya.blackout":[[32.3247,1.534,0.383]],"shibuya.power":[[33.9185,1.274,0.494]],"shibuya.gate":[[35.2525,1.08,0.846],[36.3925,1.08,0.383]],"shibuya.chest":[[37.5325,1.034,0.729],[38.6264,1.08,0.667]],"shibuya.bell":[[39.7664,1.334,0.383]],"life.trolleys":[[41.1608,2.884,0.473]],"life.neon":[[44.1045,1.657,0.505]],"life.gale":[[45.8216,1.999,0.42]],"life.bass":[[47.8806,1.36,0.383]],"life.hail":[[49.3006,2.112,1]],"life.vending":[[51.4726,2.408,0.958]],"life.dog":[[53.9402,0.515,0.424]]}},
+ "shibuya":{url:'assets/sfx/shibuya.mp3',cuts:{"shibuya.warn":[[0.06,0.6,0.577],[0.72,0.6,0.39]],"shibuya.page":[[1.38,0.68,0.383]],"shibuya.hound":[[2.1202,0.599,0.437],[2.7796,0.604,0.462]],"shibuya.moth":[[3.444,0.213,0.495]],"shibuya.cantor":[[3.7172,1,0.544],[4.7772,1,0.45]],"shibuya.warden":[[5.8372,1.135,0.383]],"shibuya.abbess":[[7.0318,1.575,0.383]],"shibuya.regent":[[8.6668,1.6,0.383]],"shibuya-warden.roar":[[10.3268,1.583,0.691]],"shibuya-abbess.roar":[[11.9694,1.606,1],[13.6352,1.596,0.737]],"shibuya-regent.roar":[[15.291,2.573,0.825],[17.924,2.198,0.744]],"hurt.shibuya-page":[[20.1822,0.6,0.335]],"hurt.shibuya-hound":[[20.8422,0.6,0.393]],"hurt.shibuya-moth":[[21.5022,0.34,0.333],[21.9022,0.39,0.333],[22.3521,0.34,0.333]],"hurt.shibuya-cantor":[[22.7521,0.6,0.528]],"hurt.shibuya-warden":[[23.4121,0.68,0.348],[24.1523,0.68,0.433]],"hurt.shibuya-abbess":[[24.8926,0.384,0.356],[25.3361,0.495,0.443]],"hurt.shibuya-regent":[[25.891,0.88,0.343]],"shibuya.signal":[[26.831,1,0.383],[27.891,1,0.383]],"shibuya.traffic":[[28.951,1.6,0.464]],"shibuya.robot":[[30.611,0.614,0.383],[31.2849,0.98,0.383]],"shibuya.blackout":[[32.3247,1.534,0.383]],"shibuya.power":[[33.9185,1.274,0.494]],"shibuya.gate":[[35.2525,1.08,0.846],[36.3925,1.08,0.383]],"shibuya.chest":[[37.5325,1.034,0.729],[38.6264,1.08,0.667]],"shibuya.bell":[[39.7664,1.334,0.383]],"life.trolleys":[[41.1608,2.884,0.473]],"life.neon":[[44.1045,1.657,0.505]],"life.gale":[[45.8216,1.999,0.42]],"life.bass":[[47.8806,1.36,0.383]],"life.hail":[[49.3006,2.112,1]],"life.vending":[[51.4726,2.408,0.958]],"life.dog":[[53.9402,0.515,0.424]],"world.walk":[[54.515,0.511,0.383]]}},
  "athens":{url:'assets/sfx/athens.mp3',cuts:{"athens.warn":[[0.06,0.415,0.433],[0.5346,0.54,0.39]],"athens.page":[[1.1346,0.449,0.429]],"athens.hound":[[1.6432,0.453,0.383],[2.1562,0.398,0.383]],"athens.moth":[[2.6141,0.88,0.54]],"athens.cantor":[[3.5541,1,0.393]],"athens.warden":[[4.6141,1.165,0.383]],"athens.abbess":[[5.8389,1.249,0.647]],"athens.regent":[[7.1476,1.594,0.383]],"athens-warden.roar":[[8.8016,2.082,0.667],[10.9435,2.017,0.667]],"athens-abbess.roar":[[13.0202,1.947,0.667],[15.0268,1.781,0.789]],"athens-regent.roar":[[16.868,2.418,0.667],[19.3457,2.373,0.685]],"hurt.athens-page":[[21.7783,0.358,0.368]],"hurt.athens-hound":[[22.1967,0.304,0.403]],"hurt.athens-moth":[[22.561,0.6,0.334]],"hurt.athens-cantor":[[23.221,0.499,0.392]],"hurt.athens-warden":[[23.7798,0.419,0.333]],"hurt.athens-abbess":[[24.2584,0.68,0.541],[24.9987,0.584,0.408]],"hurt.athens-regent":[[25.6427,0.88,0.333],[26.5827,0.859,0.333]],"athens.plate":[[27.5016,0.288,0.957]],"athens.rumble":[[27.85,1.964,0.383]],"athens.column":[[29.8744,0.857,1]],"athens.chest":[[30.7917,1.004,0.675]],"athens.bell":[[31.8556,0.674,0.383]],"athens.forge":[[32.5891,1.28,0.384]],"life.chariot":[[33.9291,2.543,0.464]],"life.jar-roll":[[36.532,2.669,0.7]],"life.sea-wind":[[39.2613,1.771,1]],"life.lyre":[[41.0925,3.002,0.383]],"life.zeus":[[44.1542,1.969,0.383]],"life.owl":[[46.1831,1.12,0.383]]}},
  "nyc":{url:'assets/sfx/nyc.mp3',cuts:{"nyc.warn":[[0.06,0.485,0.333]],"nyc.page":[[0.6047,0.61,0.495]],"nyc.pageAttack":[[1.2743,0.735,0.458]],"nyc.hound":[[2.0692,0.75,0.547]],"nyc.houndAttack":[[2.8789,0.88,0.556],[3.8189,0.88,0.533]],"nyc.moth":[[4.7589,0.88,0.513]],"nyc.mothAttack":[[5.6989,0.799,0.749],[6.5578,0.8,0.516]],"nyc.cantor":[[7.4178,1,0.562]],"nyc.cantorAttack":[[8.4778,1,0.575],[9.5378,1,0.455]],"nyc.warden":[[10.5978,0.847,0.657]],"nyc.wardenAttack":[[11.5051,0.819,0.555]],"nyc.abbess":[[12.3845,1.589,0.462]],"nyc.abbessAttack":[[14.0335,1.08,0.383]],"nyc.regent":[[15.1735,1.6,0.383]],"nyc.regentAttack":[[16.8335,1.28,0.481]],"nyc-warden.roar":[[18.1735,1.994,0.754]],"nyc-abbess.roar":[[20.227,2.558,0.872],[22.845,2.563,0.821]],"nyc-regent.roar":[[25.468,2.077,0.667],[27.6049,2.137,0.739]],"hurt.nyc-page":[[29.8019,0.355,0.34]],"hurt.nyc-hound":[[30.2166,0.349,0.536]],"hurt.nyc-moth":[[30.6253,0.48,0.758]],"hurt.nyc-cantor":[[31.1653,0.48,0.469]],"hurt.nyc-warden":[[31.7053,0.8,0.412],[32.5653,0.569,0.333]],"hurt.nyc-abbess":[[33.1948,0.8,0.431],[34.0548,0.8,0.434]],"hurt.nyc-regent":[[34.9148,0.624,0.333],[35.5992,0.705,0.333]],"nyc.beam":[[36.3638,1.28,0.468]],"nyc.steam":[[37.7038,1.08,0.554]],"nyc.power":[[38.8438,0.9,0.476]],"nyc.traffic":[[39.8036,1.28,0.599]],"nyc.debris":[[41.1436,1.594,0.699]],"nyc.landing":[[42.7976,1.6,0.401]],"nyc.cell":[[44.4576,0.388,0.383],[44.9056,0.323,0.402]],"nyc.relay":[[45.2885,1.28,0.383]],"nyc.gate":[[46.6285,1.08,0.56]],"nyc.chest":[[47.7685,0.949,0.731]],"nyc.bell":[[48.7774,1.08,0.383]],"life.hydrant":[[49.9174,2.619,0.874]],"life.scaffold":[[52.5965,0.741,0.515]],"life.balloon":[[53.3976,1.065,0.639]],"life.searchlight":[[54.5222,2.067,0.383]],"life.subway":[[56.6491,3,0.453]],"life.hotdog":[[59.7091,1.553,0.558]],"life.grumble":[[61.322,1,0.39]]}},
  "hero-mateo":{url:'assets/sfx/hero-mateo.mp3',cuts:{"mateo":[[0.06,1.556,0.567],[1.6763,1.706,0.567]],"hurt.mateo":[[3.4422,0.37,0.333]],"obsidian.primary":[[3.8719,0.409,0.451],[4.3405,0.454,0.383]],"sling":[[4.8541,0.179,0.696]],"shower":[[5.0934,1.08,1],[6.2334,1.08,0.734]],"glass.primary":[[7.3734,0.254,0.617],[7.6876,0.479,0.51]],"glass.split":[[8.2263,0.43,0.724]],"glass.special":[[8.7162,1.85,0.383]],"talons.primary":[[10.6261,0.555,0.383],[11.241,0.506,0.383]],"talons.special":[[11.8068,1.259,0.383]],"club.primary":[[13.1257,0.634,0.567],[13.82,0.634,0.567]],"club.special":[[14.5144,0.797,0.603]],"club.crack":[[15.3716,0.88,0.483]]}},
@@ -13272,9 +13320,17 @@ const StudioSound=(()=>{
   G.moon?'moon':'manila';
  // The sounds this run can need: the shared set, the place and the hero.
  const wanted=()=>['core',world(),'hero-'+(G.p?.hero||G.heroId)].filter(b=>banks[b]);
+ // Some places and heroes borrow a few cuts from another hero's file. Those
+ // come second, so they never slow down the sounds needed first.
+ const PLACES={manila:'kapre mateo',keep:'kapre',lunar:'mateo firefighter',moon:'sirena vampire',nyc:'kapre firefighter datu',shibuya:'firefighter datu',
+  jurassic:'sirena kapre',village:'kapre firefighter mateo',west:'datu',athens:'sirena knight firefighter'};
+ const HEROES_TOO={datu:'kapre',sirena:'datu'};
+ const borrowed=()=>((PLACES[world()]||'')+' '+(HEROES_TOO[G.p?.hero||G.heroId]||'')).trim().split(/ +/).map(h=>'hero-'+h).filter(b=>banks[b]);
  function warm(){
   if(!ready())return Promise.resolve();
-  return Promise.all(wanted().map(load));
+  const first=Promise.all(wanted().map(load));
+  first.then(async()=>{for(const b of borrowed())await load(b)});
+  return first;
  }
  // Browsers allow no sound before the first tap, but the files can already be
  // on their way, so the first fight starts with recordings instead of tones.
@@ -14455,7 +14511,10 @@ const MusicSys = {
         if(planned&&Math.abs(audio.duration-planned)>1)
           throw Error('Unexpected stage recording length '+key);
         this.buffers.set(key, audio);
-        while (this.buffers.size > 5) {
+        // Decoded sound is large, about 10 MB a minute, and phones have less room.
+        const room = (Mobile.enabled ? 150 : 330) * 1048576;
+        const used = () => [...this.buffers.values()].reduce((n, b) => n + (b.length || 0) * (b.numberOfChannels || 2) * 4, 0);
+        while (this.buffers.size > 5 || used() > room) {
           const removable = [...this.buffers.keys()].find(k => k !== key && k !== this.active?.key);
           if (!removable) break;
           this.buffers.delete(removable);
@@ -24564,6 +24623,52 @@ const Wallet={
     return true;
   }
 };
+/* A phone may close a hidden page without telling it, and then the run is never
+   settled. Going into the background writes down what quitting now would pay,
+   and the next start pays it, but only if the save has not moved on since. */
+const UnfinishedRun=(()=>{
+  const LOCK='siege1574-open-page',key=()=>'siege1574-unfinished-v1-'+GameStorage.profile();
+  const blocked=()=>KINGDOM||TEMP_PROFILE||Exhibition.active()||ErrorReport.stopped||Save.readBlocked||Save.conflict;
+  function clear(){try{GameStorage.removeItem(key())}catch{}}
+  function note(){
+    if(blocked()||G.moon||G.state==='menu'||!G.p||!(G.wave>0)||!G.run||G.run.done)return;
+    const data=Save.data,write=Save.write;
+    try{
+      Save.data=JSON.parse(JSON.stringify(data));Save.write=()=>true;
+      const paid=Save.settleRun(JSON.parse(JSON.stringify(G.run)),'quit',{time:G.runTime,kills:G.p.kills,level:G.p.level,wave:G.wave});
+      GameStorage.setItem(key(),JSON.stringify({before:Save.last,after:Save.data,total:paid.total}));
+    }catch{clear()}
+    finally{Save.data=data;Save.write=write}
+  }
+  function pay(){
+    let r;
+    try{r=JSON.parse(GameStorage.getItem(key())||'null')}catch{}
+    if(!r)return;
+    clear();
+    if(blocked()||r.before!==Save.last)return;
+    // Saving checks the whole record again, so a damaged note changes nothing.
+    try{if(!Save.commit(d=>{for(const k of Object.keys(d))delete d[k];Object.assign(d,r.after)}))return}catch{return}
+    UI.renderMenu();
+    const box=$('event-caption'),text='Your last run was saved'+(r.total?' · +'+r.total+' Gold':'');
+    box.textContent=text;setTimeout(()=>{if(box.textContent===text)box.textContent=''},7000);
+  }
+  // Another tab may still be holding that run, so only the first open page pays.
+  async function settle(){
+    if(KINGDOM||TEMP_PROFILE)return;
+    const locks=navigator.locks;
+    if(!locks?.query)return pay();
+    try{
+      const open=(await locks.query()).held.some(l=>l.name===LOCK);
+      let leave;
+      const hold=()=>locks.request(LOCK,{mode:'shared'},()=>new Promise(done=>{leave=done})).catch(()=>{});
+      hold();
+      window.addEventListener('pagehide',()=>leave?.());
+      window.addEventListener('pageshow',e=>{if(e.persisted)hold()});
+      if(!open)pay();
+    }catch{pay()}
+  }
+  return {note,clear,settle};
+})();
 const ProfileTools={
   temporary(){return KINGDOM||TEMP_PROFILE||Exhibition.active()},
   message(s){$('transfer-note').textContent=s},
@@ -24614,7 +24719,7 @@ const ProfileTools={
       return;
     }
     this.download(JSON.stringify(file),GameStorage.profileLabel()+'-save');
-    this.message('Saved your profile, settings, playtime, travel unlocks, Blood Moon and high scores. Export the other profile separately.');
+    this.message('Saved your profile, settings, playtime, travel unlocks, Blood Moon records and high scores. A Blood Moon campaign in progress stays in this browser. Export the other profile separately.');
   },
   legacy(){
     if(this.temporary())return;
@@ -33741,7 +33846,7 @@ const ShopView=(()=>{
      ${it.lore?`<div class="clore">${it.lore}</div>`:''}
      <div class="clvl">${status}</div>
      <div class="nm-actions">
-       <button class="btn buy${can?' gold':''}" data-act="buy" data-arg="${i}" aria-label="${quote((reason||cta)+' · '+it.name+' · '+cost+' Gold')}" aria-describedby="nm-benefit-${i}" aria-keyshortcuts="${i+1}"${can?'':lockAttrs(reason)}>${reason||cta+' · '+cost+'g'}</button>
+       <button class="btn buy${can?' gold':''}" data-act="buy" data-arg="${i}" aria-label="${quote(reason?reason+' · '+it.name+' · '+cost+' Gold':cta+' · '+cost+' Gold · '+it.name)}" aria-describedby="nm-benefit-${i}" aria-keyshortcuts="${i+1}"${can?'':lockAttrs(reason)}>${reason||cta+' · '+cost+' Gold'}</button>
        <button class="btn nm-hold" data-act="market-hold" data-arg="${i}" aria-pressed="${held}" aria-label="${quote((held?'Release ':'Hold ')+it.name)}" ${sold||maxed?lockAttrs(sold?'Already purchased.':'Already at its highest level.'):`title="${held?'Release this hold':'Keep this item through rerolls and future visits'}"`}><span aria-hidden="true"></span>${held?'Held':'Hold'}</button>
      </div>
    </div>`
@@ -33810,7 +33915,7 @@ const MarketStall=(()=>{
    const note=can.length?'You can afford '+can.length+' of '+items.length:
      Number.isFinite(least)?'Need '+(least-gold)+' more Gold':'Nothing left to buy';
    el.classList.toggle('ready',!!can.length);el.classList.toggle('call',!!can.length&&!seen);
-   el.setAttribute('aria-label','Night Market. Spend Gold on upgrades. '+gold+' Gold. '+note+'.');
+   el.removeAttribute('aria-label');
    el.innerHTML='<img class="ms-lamp" alt="" src="'+ShopArt.lantern()+'">'+
      '<span class="ms-words"><strong>Night Market'+(fresh&&can.length?'<em>Shop here</em>':'')+'</strong><span>Spend Gold on upgrades</span></span>'+
      '<span class="ms-stock" aria-hidden="true">'+items.map(it=>'<img alt="" class="'+(can.includes(it)?'':'dear')+'" src="'+(it.slot==='relic'?ShopArt.icon(it):iconURL(iconFor(it)))+'">').join('')+'</span>'+
@@ -34019,7 +34124,7 @@ const UI = {
     $('hud').classList.toggle('hidden', !['hud', 'prepare', 'pause', 'gameover', 'charm'].includes(name));
     this.clearFocus();
     if (previous !== name) this.focusScreen = null;
-    if (name === 'hud') Input.calm = null;
+    if (name === 'hud') { Input.calm = null; if (G.state === 'playing') Input.heldMoves?.(); }
     else if (previous === 'hud' && name !== 'pause') Input.settle(['gameover', 'victory', 'kingdom', 'trainresult'].includes(name) ? 800 : 500);     // the last press of a fight is not an answer
     if (Input.device === 'pad' && name !== 'hud') this.navMove(0, 0);
     else if (Input.device === 'kbm' && (this.family(name) === 'select' || (name === 'menu' && previous === 'modesel'))) {
@@ -34060,7 +34165,7 @@ const UI = {
       if(!label)continue;
       const value=button.textContent;
       const toggle=/^(on|off)$/i.test(value)&&button.id!=='opt-light'&&button.id!=='opt-mobile';
-      button.setAttribute('aria-label',toggle?label:label+' · '+value);
+      button.setAttribute('aria-label',label+' · '+value);
       if(toggle)button.setAttribute('aria-pressed',String(value.toLowerCase()==='on'));
       else button.removeAttribute('aria-pressed');
     }
@@ -34278,6 +34383,22 @@ const UI = {
     }
     if (to) { this.setFocus(to.el, list); sfx('click'); }
   },
+  // Arrow keys share the controller's route. The keyboard's own focus is what moves,
+  // so Tab, Enter and Space carry on from the same place.
+  keyMove(dx, dy) {
+    if (this.current === 'hud' || !$(this.current)) return false;
+    const at = document.activeElement, list = this.focusables();
+    if (at?.matches('input[type=range]') && dx || at?.matches('input:not([type=range]),textarea,select')) return false;
+    if (list.includes(at)) this.focus = at;
+    else if (!this.focus?.classList.contains('navfocus')) this.clearFocus();
+    this.navMove(dx, dy);
+    const el = this.focus; if (!el) return true;
+    if (this.reading(el) && !el.hasAttribute('tabindex')) el.tabIndex = -1;
+    el.focus({ preventScroll: true });
+    if (document.activeElement === el) el.classList.remove('navfocus');
+    else at?.blur?.();          // a switched-off control can be read here but never pressed
+    return true;
+  },
   // Shoulder buttons step through the row marked data-tabs on the current screen.
   strip() { return [...$(this.current)?.querySelectorAll('[data-tabs]') || []].find(el => el.offsetParent !== null) || null; },
   tabs() {
@@ -34378,7 +34499,7 @@ const UI = {
      ['Endless','Survive the siege. Set a new record.','watches','mode','endless'],
      ['Practice','Try weapons and paths at your own pace.','fort','train-open'],
      ['Tutorial','Choose a defender or take the Scene Tour.','grove','tutorial'],
-     ['Keep Arena',open?'Defend the keep against waves of invaders.':TravelRewards.open('intramuros')?'Win in Intramuros to unlock.':'Win in ??? to unlock.','gate','rift-open','',!open,'mode-arena']
+     ['Keep Arena',open?'Defend the keep against waves of invaders.':TravelRewards.open('intramuros')?'Win in Intramuros to unlock.':'Clear earlier stages first.','gate','rift-open','',!open,'mode-arena']
     ];
     $('mode-grid').innerHTML=modes.map(([name,detail,art,a,arg,closed,id],i)=>
       '<button type="button" class="mode-tile" style="--plate:var(--scene-'+art+')" data-act="'+a+'"'+(arg?' data-arg="'+arg+'"':'')+(id?' id="'+id+'"':'')+(closed?lockAttrs(detail):'')+(i===0?' data-focus="1"':'')+'><span aria-hidden="true">0'+(i+1)+'</span><strong>'+name+'</strong><small>'+detail+'</small></button>').join('');
@@ -34653,7 +34774,7 @@ const UI = {
   gameOver() {
     const p = G.p, h = p.h, run = G.run, res = run.result, cleared = run.cleared, best = res ? res.best : {};
     const powers = p.companions.map(c => `${SHOP_BY_ID[c.id].name} LV${c.lvl}`).concat(p.active ? [`${SHOP_BY_ID[p.active.id].name} LV${p.active.lvl}`] : [], pk('anting') ? [`Orasyon of Warding LV${pk('anting')}`] : []);
-    $('gotitle').textContent = run.mode === 'endless' && cleared >= WAVES.length ? 'A LEGEND OF MANILA' : 'THE DEFENDER FALLS';
+    $('gotitle').textContent = run.mode === 'endless' && cleared >= WAVES.length ? 'A Legend of Manila' : 'The Defender Falls';
     $('gosub').textContent = `${MODES[run.mode].name} mode: ${h.name} fell during wave ${G.wave}.${LastLaugh.line ? ' ' + LastLaugh.line : ''}`;
     $('gostats').innerHTML = this.statsHTML([['Hero', `${h.name}, ${h.title}`], ['Wave reached', G.wave + (cleared ? ` (${cleared} cleared)` : ''), best.wave], ['Survival time', fmtTime(G.runTime), run.mode === 'endless' && best.time], ['Enemies defeated', p.kills],
       ['Bosses defeated', run.bosses.captain + run.bosses.commander + (run.bosses.admiral||0) + (run.bosses.engine||0) + (run.bosses.iron||0) + (run.bosses.crimson||0)], ['Final level', p.level], ['Gold earned', res?.total??p.goldEarned], ['Powers', powers.join(', ') || 'none']]);
@@ -34922,7 +35043,7 @@ Object.assign(UI, {
   wdHero: 'mateo', wdMsg: '',
   renderWardrobe() {
     $('wdgrid').dataset.hero=this.wdHero;
-    const h = this.wdHero, worn = Save.wornSkin(h), list = [{ id: 'default', name: h==='sirena'?'Daughter of the Bay':h==='lola'?'Sunday Best':'As He Came', note: `${HEROES[h].name} as ${['sirena','lola'].includes(h)?'she':'he'} appears in the story.`, kind: 'default', cost: 0 }, Milestones.reward(h)].concat(SKINS[h].filter(s => s !== Milestones.reward(h)));
+    const h = this.wdHero, worn = Save.wornSkin(h), list = [{ id: 'default', name: h==='sirena'?'Daughter of the Bay':h==='lola'?'Sunday Best':['relay','hunter','astronaut'].includes(h)?'Original Look':'As He Came', note: `The look ${HEROES[h].name} wears in the story.`, kind: 'default', cost: 0 }, Milestones.reward(h)].concat(SKINS[h].filter(s => s !== Milestones.reward(h)));
     const own = SKINS[h].filter(s => Save.hasSkin(h, s.id)).length;
     $('wdfunds').textContent = Save.data.funds;
     const worn1 = '<button class="btn" data-focus="1"'+lockAttrs('Already wearing this.')+'>Wearing</button>';
@@ -34939,7 +35060,7 @@ Object.assign(UI, {
           ${wardrobeActor(SKINSPR[h][s.id])}
           <div class="wdname px" id="wd-${s.id}">${s.name}</div>
           <div class="wdkind px reward">${state} &middot; ${s.world?'Time Machine':s.after?'After Dawn':s.feat?'Special outfit':'Ending reward'}</div>
-          <div class="wdhint">${s.world?'Win in '+(TravelRewards.open(s.world)?TravelRewards.worlds[s.world][0]:'???')+' as '+HEROES[h].name+'.':s.after?AfterDawn.hint(s.after):s.feat?Milestones.hint(h):h==='taho'?'Win Arcade as the Taho Vendor.':ending.name+'<br>'+ending.how}</div>${!has&&s===Milestones.reward(h)?Milestones.card(h):''}
+          <div class="wdhint">${s.world?'Win in '+(TravelRewards.open(s.world)?TravelRewards.worlds[s.world][0]:'a later stage')+' as '+HEROES[h].name+'.':s.after?AfterDawn.hint(s.after):s.feat?Milestones.hint(h):h==='taho'?'Win Arcade as the Taho Vendor.':ending.name+'<br>'+ending.how}</div>${!has&&s===Milestones.reward(h)?Milestones.card(h):''}
           <div class="wdnote">${s.world&&!TravelRewards.open(s.world)?'A keepsake from ???.':s.note}</div>${btn}</div>`;
       }
       const btn = on ? worn1 : has ? `<button class="btn" data-act="skin" data-arg="${s.id}">Wear</button>` : `<button class="btn gold" data-act="skin" data-arg="${s.id}" ${Save.data.funds < s.cost ? lockAttrs('You need '+(s.cost-Save.data.funds)+' more Gold.') : ''}>Permanent Unlock &middot; ${s.cost} Gold</button>`;
@@ -35432,7 +35553,7 @@ const SoundRoom=(()=>{
    if(k==='menu_echoes_2')return TravelRewards.open('kingdom')?'':'Clear Intramuros';
    if(k==='mode_bloodmoon')return BloodMoon.unlocked()?'':'Unlock Blood Moon';
    if(/_(cemetery|mansion)$/.test(k)&&LEVEL_SONGS[k])return AfterDawn.route()[k.split('_')[1]].open?'':'Play Blood Moon';
-   if((STAGE_SCORES[k]||LEVEL_SONGS[k])&&!TravelRewards.open(k.slice(k.indexOf('_')+1)))return 'Win in ???';
+   if((STAGE_SCORES[k]||LEVEL_SONGS[k])&&!TravelRewards.open(k.slice(k.indexOf('_')+1)))return 'Clear earlier stages first';
    return ''
  }
  const openKeys=()=>keys.filter(k=>!requirement(k));
@@ -39631,20 +39752,20 @@ const ArsenalUI=(()=>{
     const challenger=!KINGDOM&&!ids.length&&!practice&&def.boss&&BossRotation.offer(next);
     $('prepare').classList.toggle('boss-pair',!!challenger);
     UI.luIds=ids.map(t=>t.id);
-    $('preptitle').textContent=ids.length?'CHOOSE YOUR PATH':practice?'TAHO PRACTICE':G.wave?'WAVE '+G.wave+' SURVIVED':'PREPARE FOR BATTLE';
+    $('preptitle').textContent=ids.length?'Choose your path':practice?'Taho practice':G.wave?'Wave '+G.wave+' survived':'Prepare for battle';
     $('prepsub').textContent=ids.length?p.h.name+' · '+p.h.weapon+' · Choose once for this run.':'Wave '+next+' · '+def.title+(tactics()&&def.tip?' · '+def.tip:'');
     if(!ids.length&&!practice&&!G.moon&&(next===4||G.mode==='endless'&&next%10===4)){
       $('prepsub').textContent+=' · Burning District'+(tactics()?' · Cross blue barrels to douse fire.':'');
-      if(G.guardianPractice)$('preptitle').textContent='BURNING DISTRICT · PRACTICE';
+      if(G.guardianPractice)$('preptitle').textContent='Burning district · Practice';
     }
     if(!ids.length&&!practice&&!G.moon&&(next===7||G.mode==='endless'&&next%10===7)){
       $('prepsub').textContent+=' · Defend the Neighborhood'+(tactics()?' · Save parcels for armor.':'');
-      if(G.neighborhoodPractice)$('preptitle').textContent='DEFEND THE NEIGHBORHOOD';
+      if(G.neighborhoodPractice)$('preptitle').textContent='Defend the neighborhood';
     }
     if(!ids.length&&!practice&&tactics()&&next===10)
       $('prepsub').textContent+=' · When his squad lands, other raiders briefly stop arriving.';
     if(challenger){
-      $('preptitle').textContent='WAVE '+next+' · CHOOSE A BOSS';
+      $('preptitle').textContent='Wave '+next+' · Choose a boss';
       $('prepsub').textContent=p.h.name+' · Level '+p.level+' · '+Math.ceil(p.hp)+' / '+p.maxHp+' HP · '+MAPS[G.mapId].name;
       $('prepview').innerHTML=bossCard(challenger)+bossCard(def.boss);
     }else $('prepview').innerHTML=ids.length?'':UI.runView();
@@ -39993,7 +40114,7 @@ const Training=(()=>{
     else if(!G.run.done)finishRun('quit');
     opponent=null;
     document.body.dataset.training='true';
-    $('run-restart').textContent='Retry';
+    $('run-restart').textContent='Try Again';
     Save.data=Save.defaults();
     Save.data.heroes.owned.vampire=Save.data.heroes.owned.lola=Save.data.heroes.owned.kapre=Save.data.heroes.owned.firefighter=Save.data.heroes.owned.steve=Save.data.heroes.owned.sirena=Save.data.heroes.owned.taho=true;
     Save.data.stats.arcadeWins.mateo=1;
@@ -42096,7 +42217,7 @@ const Rift=(()=>{
   show('<div class="rkicker">BELLWEATHER KEEP &nbsp; · &nbsp; WAVE '+b.wave+'</div><h2>'+points(b.score)+' points</h2>'+
    '<p>'+b.down+' sentries &nbsp; · &nbsp; '+b.collected+' shards &nbsp; · &nbsp; '+b.perfect+' perfect '+(b.perfect===1?'wave':'waves')+'</p><div class="rmeta">'+recordText()+'</div>'+
    '<p>'+(!s.storage?'Local saving is unavailable. Your score will last for this session.':'This exhibition keeps its own record. Campaign progress is unchanged.')+'</p>'+
-   '<div class="raction">'+button('exit','Time Machine')+button('home','Travelers')+button('start','Retry','','gold','data-focus="1"')+'</div>','start')
+   '<div class="raction">'+button('exit','Time Machine')+button('home','Choose defender')+button('start','Try Again','','gold','data-focus="1"')+'</div>','start')
  }
  function back(){
   if(s.mode==='home'||s.mode==='lost'){clean();s.b=null;s.mode='off';if(s.fromModes)UI.show('modesel');else TimeMachine.open();return}
@@ -42129,7 +42250,7 @@ const Rift=(()=>{
     const hint=$('rpanel').querySelector?.('.rcall');
     if(hint){
      hint.setAttribute('aria-live','polite');
-     hint.textContent='??? · Locked. '+TravelRewards.requirement(arg)+' Selected traveler · '+HEROES[s.hero].name
+     hint.textContent='??? · Locked. '+TravelRewards.requirement(arg)+' Selected defender · '+HEROES[s.hero].name
     }
    }
   }
@@ -43276,7 +43397,7 @@ const Records=(()=>{
     const score=(value,label)=>'<div><strong>'+value.toLocaleString('en-US')+'</strong>'+label+'</div>';
     return '<div class="rec-totals">'+score(duration(total),'Tracked time')+score(s.kills,'Kills')+score(s.bossKills,'Bosses defeated')+'</div>'+
       '<h3>Played <small>Share of active time by defender</small></h3>'+
-      '<p class="rec-note">Hero time starts with 2.9U and excludes Practice and Tutorial. Times show hours, minutes and seconds.'+
+      '<p class="rec-note">Practice and Tutorial are not counted. Times show hours, minutes and seconds.'+
       (rows.some(r=>!r.open&&r.n)?' Locked defenders still count toward the total.':'')+'</p>'+
       '<ol class="rec-played">'+rows.map(({id,n,open},index)=>{
         if(!open)return '<li class="rec-locked">???</li>';
@@ -57991,8 +58112,8 @@ const StageSelect=(()=>{
    body.innerHTML='<section><header><div><small>'+MODES[mode].name+(mode==='arcade'?' &nbsp; / &nbsp; '+done+' OF '+titles.length+' CLEARED':'')+'</small><h2>Choose a stage</h2></div></header>'+
     '<div class="routes '+mode+'">'+titles.map((name,i)=>{
      const k=R.route[i],ok=available(i),won=!night(i)&&R.clear(k);
-     if(finale(i))return '<button class="final-stage" data-act="route" data-arg="'+i+'" aria-pressed="'+(stage===i)+'" '+(ok?'':'aria-disabled="true"')+'><canvas width="120" height="60" aria-hidden="true"></canvas><i>11</i><b>'+(ok?'Blood Moon':'???')+'</b><span class="final-label">ARCADE FINALE</span><small>'+(complete?'◆ Cleared':ok?'The Final Night':available(i-1)?'Win in NYC Invasion':'Win in ???')+'</small></button>';
-     return '<button data-act="route" data-arg="'+i+'" aria-pressed="'+(stage===i)+'" '+(!ok?'aria-disabled="true"':'')+'><canvas width="120" height="60"></canvas><i>'+String(i+1).padStart(2,'0')+'</i>'+(ok?'':'<span class="route-lock">Locked</span>')+'<b>'+(ok?name:'???')+'</b>'+(mode==='arcade'&&ok?Difficulty.medal(k):'')+'<small>'+(night(i)?(ok?'One life · Boss every third wave':'Earn a Dawn Seal'):mode==='endless'&&ok?'Endless':won?'◆ Cleared':ok?(i<2?'Arcade':'Three chapters'):'Win in '+(available(i-1)?R.names[i-1]:'???'))+'</small></button>'
+     if(finale(i))return '<button class="final-stage" data-act="route" data-arg="'+i+'" aria-pressed="'+(stage===i)+'" '+(ok?'':'aria-disabled="true"')+'><canvas width="120" height="60" aria-hidden="true"></canvas><i>11</i><b>'+(ok?'Blood Moon':'???')+'</b><span class="final-label">ARCADE FINALE</span><small>'+(complete?'◆ Cleared':ok?'The Final Night':available(i-1)?'Win in NYC Invasion':'Clear the stage before this')+'</small></button>';
+     return '<button data-act="route" data-arg="'+i+'" aria-pressed="'+(stage===i)+'" '+(!ok?'aria-disabled="true"':'')+'><canvas width="120" height="60"></canvas><i>'+String(i+1).padStart(2,'0')+'</i>'+(ok?'':'<span class="route-lock">Locked</span>')+'<b>'+(ok?name:'???')+'</b>'+(mode==='arcade'&&ok?Difficulty.medal(k):'')+'<small>'+(night(i)?(ok?'One life · Boss every third wave':'Earn a Dawn Seal'):mode==='endless'&&ok?'Endless':won?'◆ Cleared':ok?(i<2?'Arcade':'Three chapters'):(available(i-1)?'Win in '+R.names[i-1]:'Clear the stage before this'))+'</small></button>'
     }).join('')+'</div><div class="route-info" aria-live="polite"><div><b>'+titles[stage]+'</b>'+(finale(stage)?RiftStory.finale.short:night(stage)?'Face two waves of spirits, then a boss. Start at level 10 and grow to level 15.':mode==='endless'?(tactics()?'Survive wave after wave. Choose a boss every fifth wave.':'Survive as many waves as you can.'):tactics()?blurbs[stage]:goals[stage])+'</div><div>'+(finale(stage)?'9 districts · Saved progress':guest?(heroUnlocked(guest)?'◆ '+R.worlds[k][1]+' outfit per hero':'Recruit ???'):night(stage)?'Separate best per defender':mode==='endless'?'No wave limit':tactics()?'10 waves · 2 bosses':'10 waves')+'</div></div>'+
     '<footer><button class="btn" data-act="back">Back</button><div class="route-options">'+(mode==='arcade'&&stage===5?'<button class="btn" data-act="grip">'+(grip?'Normal gravity':'Low gravity')+'</button>':'')+'</div><button class="btn gold" data-focus="1" data-act="route-go">'+(finale(stage)?'Enter the finale ›':'Choose character ›')+'</button></footer></section>';
    body.querySelectorAll('canvas').forEach(landscape)
@@ -58021,7 +58142,7 @@ const StageSelect=(()=>{
    if(a==='route'&&(!Number.isInteger(+v)||!names()[+v]))return true;
    if(a==='route'&&!available(+v)){
      const info=$('stages').querySelector('.route-info');
-     info.innerHTML='<div><b>Locked stage</b>'+(night(+v)?'Complete Blood Moon to earn a Dawn Seal.':'Win in '+(available(+v-1)?R.names[+v-1]:'???')+' to unlock this stage.')+'</div><div>Selected · '+names()[stage]+'</div>';
+     info.innerHTML='<div><b>Locked stage</b>'+(night(+v)?'Complete Blood Moon to earn a Dawn Seal.':(available(+v-1)?'Win in '+R.names[+v-1]+' to unlock this stage.':'Clear the stage before this.'))+'</div><div>Selected · '+names()[stage]+'</div>';
      sfx('deny');
      return true
    }
@@ -70884,13 +71005,13 @@ const KingdomLobby=(()=>{
     <p><b>Prepare for battle</b>${tactics()?'Choose a weapon path at camp. Hunt five bounty targets for extra Gold. Spend it before you leave.':'Three chapters with camp breaks. Gold lasts for this expedition.'}</p>
     <p><b>Optional · Lost mail</b>${tactics()?'Recover three courier letters. The crown would like its correspondence back.':'Find three '+find+'.'}</p>
    </div>
-   <div class="kg-label" aria-live="polite">Traveler <b>${HEROES[s.hero].name} · ${HEROES[s.hero].weapon}</b><span id="kg-caption" role="status"></span></div>
+   <div class="kg-label" aria-live="polite">Defender <b>${HEROES[s.hero].name} · ${HEROES[s.hero].weapon}</b><span id="kg-caption" role="status"></span></div>
    <div class="kg-settings">
     <div role="group" aria-label="Movement">${LUNAR?option('grip','toggle',s.grip?'Normal controls':'Low gravity',s.grip):''}</div>
 
    </div>
    <div class="kg-keys">${s.count>1?action('look','Outfit · '+s.costume):''} <div class="kg-binds">${controls()}</div></div>
-   <footer>${action('exit','Stages')}${action('reselect','Change defender')}${action('start','Enter the realm')}</footer>
+   <footer>${action('exit','Choose stage')}${action('reselect','Change defender')}${action('start','Enter the realm')}</footer>
   </section>`;
  }
  function athensRecap(s){
@@ -70913,7 +71034,7 @@ const KingdomLobby=(()=>{
   return `<section class="kg-sheet kg-end">
    ${header(won?'The realm stands':'The watch has fallen','Bellweather Kingdoms · '+HEROES[s.hero].name,s.best)}
    ${won?'<p>'+(s.firstClear&&TravelRewards.guide(TravelRewards.here)?'New defender · '+HEROES[TravelRewards.guide(TravelRewards.here)].name+(TravelRewards.here==='nyc'?' &nbsp; · &nbsp; Finale · Blood Moon':' &nbsp; · &nbsp; Next stage · '+TravelRewards.names[TravelRewards.route.indexOf(TravelRewards.here)+1])+' &nbsp; ◆ &nbsp; ':'')+(s.repeatOutfit?'Outfit owned · ':'Outfit earned · ')+TravelRewards.worlds[TravelRewards.here][1]+'</p>'+RiftStory.ending(TravelRewards.here):NYC?cityRecap(s):ATHENS?athensRecap(s):''}<dl>${stats.map(([name,value])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')}</dl>
-   <footer>${action('exit','Stages')}${action('home','Choose traveler')}${action('start',won?'Play again':'Retry')}</footer>
+   <footer>${action('exit','Choose stage')}${action('home','Choose defender')}${action('start',won?'Play again':'Try Again')}</footer>
   </section>`;
  }
  function frontier(html){
@@ -78038,7 +78159,6 @@ function makeKingdom(query=readRoute(),pin=2){
   {name:'The hollow choir',posts:['crypt','dungeon','cathedral'],boss:'abbess',goal:'Silence the three bells.',order:'Silence the bells. Follow the gold markers.'},
   {name:'The last hour',posts:['rampart','courtyard','throne'],boss:'regent',goal:'Break the three seals.',order:'Break three seals to call the Clock Regent.'}
  ];
- const names=['8-bit','16-bit','Cinematic','Low-poly'];
  const dist=(a,b=G.p)=>Math.hypot(a.x-b.x,a.y-b.y);
  const letterCount=()=>s.relics.filter(a=>a.taken).length;
  const gate=()=>sites.bridge.y+64;
@@ -78111,45 +78231,38 @@ function makeKingdom(query=readRoute(),pin=2){
    if(coached)$('camptip').textContent=['Find the drawbridge. Stand by the bars to raise them. Blue stripes warn of incoming bolts.',
     'The bells call sentries. Dodge the burning lanes and interrupt the choir.',
     'The Regent strikes along the clock hands. Move between the lines, then attack.'][G.wave];
-   $('prepbegin').textContent=G.wave?'Return to the road':'Leave Mill Village';
    if(coached)$('luhint').textContent='Gold lasts until you leave the realm. Walk over letters and chests to collect them.';
+   $('prepbegin').textContent='Begin chapter '+(G.wave+1);
    if(NYC){
     if(coached)$('camptip').textContent=['Follow the arrow to a gold cell. Carry it to either blue lift. A quick delivery earns extra Gold.','Duck between the cables. Keep clear of the glowing debris and run out of the tractor beam.','Leave the landing circles. When the ship fires, cross the spent lines.'][G.wave];
-    $('prepbegin').textContent=G.wave?'Return to the streets':'Leave Battery Park';
     if(coached)$('luhint').textContent='Collect three radio signals for a barrier. Shop at Night Market or take armor at Motor Pool.';
    }
    if(ATHENS){
     if(coached)$('camptip').textContent=['Follow the gold arrow. Step on 1, then 2. The striped doorway is about to collapse.','Red stripes on the road? Stand clear of the falling stones. The Agora sells weapons.','The Colossus attacks in waves. Dodge the footprints and strike when it rests.'][G.wave];
-    $('prepbegin').textContent=G.wave?'Back to the city':'Leave Potters’ Quarter';
     if(coached)$('luhint').textContent='Find three owl seals for a barrier. Shop in the Agora and collect armor at the Bronze Works.';
    }
    if(SHIBUYA){
     if(coached)$('camptip').textContent=['Cross on WALK. Leave the striped lanes when the lights blink. Reach the second box within two cycles for a bonus.','Delivery robots follow pink arrows. Lure enemies into their path, then step aside.','Blackouts dim the signs. Watch the bright rails, then strike when the train stops.'][G.wave];
-    $('prepbegin').textContent=G.wave?'Back to the crossing':'Leave Hachi Plaza';
     if(coached)$('luhint').textContent='Collect three tickets for a barrier. Trade at Record Row and get armor at Neon Workshop.';
    }
    if(VILLAGE){
     if(coached)$('camptip').textContent=['Stand near the bridge gate to open it. Follow the light from lantern to lantern to repel the procession.','The screens slide open by themselves. Step off the ink marks before they burst.','Stay between the lines of sound. Take cover in a lit circle when the spirits march.'][G.wave];
-    $('prepbegin').textContent=G.wave?'Back to the lanterns':'Leave Firefly Inn';
     if(coached)$('luhint').textContent='Gather three wishes for a barrier. Trade at Night Market and visit Lantern Forge for armor.'
    }
    if(LUNAR){
     if(coached)$('camptip').textContent=['Hold each relay circle. Move inside the spinning tool or shoot the service robot.','Stand in each mirror ring. Dodge across the striped cargo lane.','When the drill lights up, step into the gaps. Strike while the core cools.'][G.wave];
-    $('prepbegin').textContent=G.wave?'Back to the surface':'Leave Eagle Landing';
     if(coached)$('luhint').textContent='Recover three lost signals for a barrier. Trade at Relay Bazaar and suit up at Alloy Forge.';
    }
    if(JURASSIC){
     if(coached)$('camptip').textContent=['Stay near the eggs to rescue them. Arrows mark a herd’s path. Escape across the arrows.',
       'Stay near each nest. The ground bubbles before a geyser erupts. Dodge to the rim.',
       'Follow the tracks. A fallen trunk blocks a path for a few seconds. Sidestep the Tyrant’s bite.'][G.wave];
-    $('prepbegin').textContent=G.wave?'Return to the wild':'Leave Lost Camp';
     if(coached)$('luhint').textContent='Find three fossils for a barrier. Trade at Fossil Market or get armor at Bone Forge.'
    }
    if(WEST){
     if(coached)$('camptip').textContent=['Collect both bags inside the gold rings. Whistle? Leave the rails. Hoofbeats? Dodge up or down.',
       'Stand near the edge of each ring. The blast spreads out from the fuse.',
       'Flip the switches. The Baron fires in parallel lanes. Dodge into a gap.'][G.wave];
-    $('prepbegin').textContent=G.wave?'Ride out':'Leave Dry Gulch';
     if(coached)$('luhint').textContent='Find three stolen papers for a barrier. Visit the Saloon for supplies.'
    }
  }
@@ -78167,7 +78280,7 @@ function makeKingdom(query=readRoute(),pin=2){
    s.bazaar=false;G.state='playing';CombatClock.reset();G.p.iframes=Math.max(1.6,G.p.iframes);
    G.keys={};G.pressed={};G.mouse.l=G.mouse.r=false;UI.show('hud')
  }
- function heading(){return (NYC?'NYC  ':ATHENS?'ATHENS  ':SHIBUYA?'SHIBUYA  ':VILLAGE?'VILLAGE  ':LUNAR?'MOON  ':JURASSIC?'VALLEY  ':WEST?'WEST  ':'KEEP  ')+Math.max(1,G.wave)+' / 3  ·  '+names[s.era]}
+ function heading(){return (NYC?'NYC  ':ATHENS?'ATHENS  ':SHIBUYA?'SHIBUYA  ':VILLAGE?'VILLAGE  ':LUNAR?'MOON  ':JURASSIC?'VALLEY  ':WEST?'WEST  ':'KEEP  ')+Math.max(1,G.wave)+' / 3'}
  // The simulation retains its full intent so coaching can change during a fight.
  // Show the attack or phase, including direction when two patterns share a name.
  const labels={
@@ -78625,7 +78738,7 @@ const Roster=(()=>{
    else if(Input.device!=='touch')next.focus({preventScroll:true})
   }
  }
- let messageDir=1;
+ let messageDir=1,offer={id:'',at:0};
  function render(options={}){
   if(MenuPolish.armory){
    context={armory:true,mode:'Collection',stage:'Weapons & lore'};equipment=true;
@@ -78693,8 +78806,17 @@ const Roster=(()=>{
    const c=WeaponUnlocks.BY_WEAPON[arg];
    if(!c||c.hero!==preview||!heroUnlocked(preview))return true;
    inspected=arg;
+   const now=performance.now();
+   if(!WeaponUnlocks.unlocked(arg)&&Save.data.funds>=WeaponUnlocks.price(arg)&&G.state==='menu'&&!(offer.id===arg&&now-offer.at<6000&&now-offer.at>350)){
+    // Weapons cannot be refunded, so the first press only shows what it is.
+    if(offer.id!==arg||now-offer.at>=6000)offer={id:arg,at:now};
+    sfx('click');paint((Input.device==='touch'?'Tap':'Press')+' again to buy the '+Arsenal.byId[arg].name+' for '+WeaponUnlocks.price(arg)+' Gold.','gear');
+    return true
+   }
+   if(offer.bought===arg&&now-offer.at<600)return true;      // the tail of a double tap never takes it off again
    if(!WeaponUnlocks.unlocked(arg)){  // 2.7: the Armory. Buy once with shared Gold, keep forever.
     const r=WeaponUnlocks.buy(arg),w=Arsenal.byId[arg];
+    offer={id:'',bought:r==='ok'?arg:'',at:now};
     if(r==='ok')paint(w.name+' unlocked.'+(WeaponUnlocks.loadout(preview).includes(arg)?' Equipped for your next run.':' Remove a weapon to equip it.'),'gear');
     else{sfx('deny');paint(r==='storage'?'Could not save. Your Gold was not spent.':r==='gold'?'You need '+(WeaponUnlocks.price(arg)-Save.data.funds)+' more Gold for the '+w.name+'.':'Buy weapons between runs.','gear')}
     return true
@@ -80394,11 +80516,12 @@ const Difficulty=(()=>{
  const says={mateo:'Close range',datu:'Medium range',diego:'Long range',steve:'Close range'};
  function first(){
    $('firstplay').innerHTML='<h2>Choose your defender</h2>'+
-     '<div class="fp-heroes">'+faces().map((h,i)=>'<button class="fp-hero" data-act="fp-go" data-arg="'+h+'" aria-label="Play as '+HEROES[h].name+'"'+(i?'':' data-focus="1"')+'><img alt="" src="'+iconURL(SPR[h].portrait||SPR[h].r[0])+'"><strong>'+HEROES[h].name+'</strong><small>'+(says[h]||HEROES[h].role)+'</small></button>').join('')+'</div>'+
+     '<div class="fp-heroes">'+faces().map((h,i)=>'<button class="fp-hero" data-act="fp-go" data-arg="'+h+'"'+(i?'':' data-focus="1"')+'><img alt="" src="'+iconURL(SPR[h].portrait||SPR[h].r[0])+'"><strong>'+HEROES[h].name+'</strong><small>'+(says[h]||HEROES[h].role)+'</small></button>').join('')+'</div>'+
      '<div class="fp-foot"><button class="btn" data-act="back">Back</button>'+picker()+'<button class="btn" data-act="fp-more">More modes</button></div>';
  }
  function open(){
    first();UI.show('firstplay');
+   if(Input.device==='kbm')$('firstplay').querySelector('[data-focus="1"]')?.focus({preventScroll:true});
  }
  function go(hero){
    if(!heroUnlocked(hero))return;
@@ -80431,10 +80554,9 @@ const Difficulty=(()=>{
    if(name==='victory'){
      if(run.mapOpened)list.push(card('next-world','','<i class="next-art" aria-hidden="true">★</i>','Next stage',run.mapOpened));
    }else{
-     list.push(card('restart','','<img alt="" src="'+iconURL(SPR[G.p.hero].portrait||SPR[G.p.hero].r[0])+'">','Try again',HEROES[G.p.hero].name).replace('next-card','next-card gold'));
      const all=WAVES.length,done=Math.min(all,run.cleared);
      const manila=G.mapId!=='intramuros',opened=GameStorage.travelKey(G.mapId);
-     if(!opened)list.push('<div class="next-card next-road"><i class="next-art" aria-hidden="true">?</i><span>'+(manila?'Win to open the next stage':'Win to open the travel worlds')+'<small class="next-pips" role="img" aria-label="'+done+' of '+all+' waves cleared">'+Array.from({length:all},(_,i)=>'<i'+(i<done?' class="on"':'')+'></i>').join('')+'</small></span></div>');
+     if(!opened)list.push('<div class="next-road"><span>'+(manila?'Win to open the next stage':'Win to open the travel worlds')+'</span><small class="next-pips" role="img" aria-label="'+done+' of '+all+' waves cleared">'+Array.from({length:all},(_,i)=>'<i'+(i<done?' class="on"':'')+'></i>').join('')+'</small></div>');
      if(chosen()!=='easy'&&newcomer())list.push(card('next-easy','','<i class="next-art next-heart" aria-hidden="true">♥</i>','Try Easy','Three second chances'));
    }
    const h=another();
@@ -80707,7 +80829,7 @@ function boot() {
       if(!Save.matches()){Save.conflict=true;Save.status(false);if(UI.current==='settings')ProfileTools.show()}
     }catch{Save.status(false)}
   });
-  window.addEventListener('pagehide',event=>Wallet.leave(event.persisted));
+  window.addEventListener('pagehide',event=>{Wallet.leave(event.persisted);if(!event.persisted)UnfinishedRun.clear()});
   window.addEventListener('pageshow',event=>{
     if(!event.persisted||ErrorReport.stopped||KINGDOM||TEMP_PROFILE||Exhibition.active()||Save.readBlocked)return;
     CombatClock.reset();
@@ -80735,6 +80857,12 @@ function boot() {
     if(UI.current==='kingdom'&&e.code==='Escape'){e.preventDefault();Kingdom.back();return}
     if (Rift.key(e))return;
     if (MenuScroll.key(e)) { Input.setDevice('kbm'); return; }
+    const arrow = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.code];
+    if (arrow && G.state !== 'playing' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+      AudioSys.init(); Input.setDevice('kbm');
+      if (UI.keyMove(...arrow)) e.preventDefault();
+      return;
+    }
     if (e.repeat) {
       const selectMenu = UI.current === 'menu' || UI.family(UI.current) === 'select' || UI.current === 'refund' || UI.current === 'confirm' ||   // 0.5.6: a held key never repeats a refund step
         ['prepare', 'shop', 'charm'].includes(G.state);                                                                 // 0.6: nor a skip, a Begin or a Continue
@@ -80746,6 +80874,7 @@ function boot() {
     if (c === 'Escape' || c === 'KeyP') { UI.goBack(); e.preventDefault(); return; }
     const active = document.activeElement;
     const keyActivates = c === 'Enter' || c === 'Space';
+    if (st !== 'playing' && keyActivates && UI.focus?.disabled && UI.focus.classList.contains('navfocus')) { e.preventDefault(); return; }
     if (st !== 'playing' && keyActivates && active?.closest('.screen')?.id === UI.current) {
       if (active.matches('[role="button"][data-act]')) {
         e.preventDefault();
@@ -80767,6 +80896,8 @@ function boot() {
   const downKeys = new Set();
   window.addEventListener('keydown', e => downKeys.add(e.code), true);
   window.addEventListener('blur', () => downKeys.clear());
+  // A move key held through a pause or a menu still counts when the fight returns.
+  Input.heldMoves = () => { for (const c of downKeys) { const act = KeyBinds.map(c); if (/^(Key[WASD]|Arrow\w+)$/.test(act || '')) G.keys[act] = true; } };
   window.addEventListener('keyup', e => {
     downKeys.delete(e.code);
     const act = KeyBinds.map(e.code);
@@ -80804,7 +80935,8 @@ function boot() {
   window.addEventListener('mouseup', e => { if (e.button === 0) G.mouse.l = false; else if (e.button === 2) G.mouse.r = false; });
   stage.addEventListener('contextmenu', e => e.preventDefault());
   window.addEventListener('blur', () => { G.keys = {}; G.mouse.l = G.mouse.r = false; if (G.state === 'playing') UI.pause(); });   // 0.6: a countdown pauses too
-  document.addEventListener('visibilitychange', () => { if(document.hidden){Wallet.flush();CampVoice.stop();Ambience.stop()} if (document.hidden && (G.state === 'playing')) UI.pause();
+  document.addEventListener('visibilitychange', () => { if(document.hidden){Wallet.flush();UnfinishedRun.note();CampVoice.stop();Ambience.stop()} if (document.hidden && (G.state === 'playing')) UI.pause();
+    if (!document.hidden) UnfinishedRun.clear();
     MusicSys.sync(); });   // the frame loop sleeps on a hidden page, so the song is silenced here
   window.addEventListener('online', () => MusicSys.reconnect());
   window.addEventListener('gamepadconnected', () => { });        // polling does the work; the listener makes some browsers expose the pad sooner
@@ -80816,6 +80948,7 @@ function boot() {
   else if(route.get('stages')==='1'){StageSelect.open(false,'arcade',route);if(route.get('roster')==='1')StageSelect.action('route-go')}
   else if(/[?&]machine=1(?:&|$)/.test(location.search))UI.act('machine');
   else if(TEMP_PROFILE||/[?&]choose=1(?:&|$)/.test(location.search))UI.show('modesel');
+  UnfinishedRun.settle();
   requestAnimationFrame(frame);
   StudioSound.prefetch();
 }
