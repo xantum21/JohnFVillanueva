@@ -4,6 +4,9 @@ An Android app that runs the game in `play/coin-drop`. Each build copies the gam
 that folder, so change the game there and rebuild. Everything works offline except the
 Mexico, China and Taiwan stops, whose photos load from those central banks' websites.
 
+The Starburner Studios startup in `intro/` plays before the title screen. It is only in
+the app, not on the website.
+
 ## Build a release
 
 You need JDK 17 or newer and the Android SDK (platform 36). Create

@@ -26,6 +26,8 @@ public class MainActivity extends Activity {
 
     /** Steps back one screen by pressing the game's own button. False on the title screen. */
     private static final String GO_BACK = "(function(){"
+            + "var i=document.getElementById('intro');"
+            + "if(i){i.click();return true;}"
             + "var d=document.querySelector('dialog[open]');"
             + "if(d){d.close();return true;}"
             + "var s=document.querySelector('.screen.on');"
@@ -35,6 +37,8 @@ public class MainActivity extends Activity {
             + ":s.querySelector('.top-bar .back-btn');"
             + "if(!b)return false;"
             + "b.click();return true;})()";
+
+    private static int pageCrashes;
 
     private WebView web;
 
@@ -68,7 +72,7 @@ public class MainActivity extends Activity {
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true); // passport stamps, high score, sound settings
-        settings.setMediaPlaybackRequiresUserGesture(false); // music resumes after switching apps
+        settings.setMediaPlaybackRequiresUserGesture(false); // the studio intro plays by itself
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
 
@@ -135,7 +139,11 @@ public class MainActivity extends Activity {
         /** Android may kill the page's process to free memory. Start over instead of crashing. */
         @Override
         public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
-            recreate();
+            if (++pageCrashes > 3) {
+                finish(); // It keeps failing, so stop instead of restarting forever.
+            } else {
+                recreate();
+            }
             return true;
         }
     }

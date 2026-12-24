@@ -35,16 +35,16 @@ final class GameAssets {
         }
         String file = path.substring(1);
         try {
-            return file.endsWith(".mp3")
-                    ? audio(assets, file, request.getRequestHeaders())
+            return file.endsWith(".mp3") || file.endsWith(".mp4")
+                    ? media(assets, file, request.getRequestHeaders())
                     : new WebResourceResponse(mimeType(file), encoding(file), assets.open(file));
         } catch (IOException e) {
             return notFound();
         }
     }
 
-    /** The audio player asks for byte ranges, which it needs to loop and restart a track. */
-    private static WebResourceResponse audio(AssetManager assets, String file,
+    /** The media player asks for byte ranges, which it needs to loop and restart a track. */
+    private static WebResourceResponse media(AssetManager assets, String file,
             Map<String, String> requestHeaders) throws IOException {
         long size;
         try (AssetFileDescriptor info = assets.openFd(file)) {
@@ -71,7 +71,7 @@ final class GameAssets {
         headers.put("Accept-Ranges", "bytes");
         if (start > end) {
             headers.put("Content-Range", "bytes */" + size);
-            return new WebResourceResponse("audio/mpeg", null, 416, "Range Not Satisfiable",
+            return new WebResourceResponse(mimeType(file), null, 416, "Range Not Satisfiable",
                     headers, new ByteArrayInputStream(new byte[0]));
         }
         headers.put("Content-Length", String.valueOf(end - start + 1));
@@ -87,7 +87,7 @@ final class GameAssets {
             }
             left -= skipped;
         }
-        return new WebResourceResponse("audio/mpeg", null, partial ? 206 : 200,
+        return new WebResourceResponse(mimeType(file), null, partial ? 206 : 200,
                 partial ? "Partial Content" : "OK", headers, new Limited(body, end - start + 1));
     }
 
@@ -112,6 +112,8 @@ final class GameAssets {
             case "webp": return "image/webp";
             case "gif": return "image/gif";
             case "svg": return "image/svg+xml";
+            case "mp3": return "audio/mpeg";
+            case "mp4": return "video/mp4";
             case "ttf": return "font/ttf";
             default: return "application/octet-stream";
         }

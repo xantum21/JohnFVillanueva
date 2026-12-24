@@ -12,6 +12,10 @@ def syncGame = tasks.register('syncGame', Sync) {
         exclude '*.test.cjs'
         exclude 'images/cover.webp' // only used by the website's arcade page
     }
+    from(rootProject.file('intro')) {
+        include '*.mp4'
+    }
+    inputs.file(rootProject.file('intro/intro.html'))
     into gameAssets.map { it.dir('game') }
     doLast {
         // Drop the parts of the page that only make sense on the website.
@@ -28,6 +32,12 @@ def syncGame = tasks.register('syncGame', Sync) {
             }
             html = trimmed
         }
+        // The studio startup plays over the title screen, in the app only.
+        def intro = rootProject.file('intro/intro.html').getText('UTF-8')
+        if (!html.contains('<body>')) {
+            throw new GradleException('index.html has no plain <body> tag; update syncGame')
+        }
+        html = html.replace('<body>', '<body>\n' + intro)
         page.setText(html, 'UTF-8')
     }
 }
