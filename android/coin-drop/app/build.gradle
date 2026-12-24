@@ -1,0 +1,86 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The game itself lives in play/coin-drop. Every build copies it from there,
+// so the app and the website always share one set of files.
+def gameDir = rootProject.file('../../play/coin-drop')
+def gameAssets = layout.buildDirectory.dir('generated/gameAssets')
+
+def syncGame = tasks.register('syncGame', Sync) {
+    from(gameDir) {
+        exclude '*.test.cjs'
+        exclude 'images/cover.webp' // only used by the website's arcade page
+    }
+    into gameAssets.map { it.dir('game') }
+    doLast {
+        // Drop the parts of the page that only make sense on the website.
+        def page = new File(destinationDir, 'index.html')
+        def html = page.getText('UTF-8')
+        [
+            /<a class="exit-arcade"[^>]*>[^<]*<\/a>/,
+            /<link rel="canonical"[^>]*>\s*/,
+            /<link rel="icon"[^>]*>\s*/
+        ].each { pattern ->
+            def trimmed = html.replaceFirst(pattern, '')
+            if (trimmed == html) {
+                throw new GradleException("index.html no longer matches ${pattern}; update syncGame")
+            }
+            html = trimmed
+        }
+        page.setText(html, 'UTF-8')
+    }
+}
+
+// Signing details stay out of git. See README.md.
+def signingFile = rootProject.file('keystore.properties')
+def signing = new Properties()
+if (signingFile.exists()) {
+    signingFile.withInputStream { signing.load(it) }
+}
+
+android {
+    namespace 'com.johnfvillanueva.coindrop'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.johnfvillanueva.coindrop'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    sourceSets {
+        main.assets.srcDir gameAssets
+    }
+
+    signingConfigs {
+        if (signingFile.exists()) {
+            release {
+                storeFile rootProject.file(signing.getProperty('storeFile'))
+                storePassword signing.getProperty('storePassword')
+                keyAlias signing.getProperty('keyAlias')
+                keyPassword signing.getProperty('keyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (signingFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.named('preBuild') { dependsOn syncGame }

@@ -1,0 +1,23 @@
+# Coin Drop for Android
+
+An Android app that runs the game in `play/coin-drop`. Each build copies the game from
+that folder, so change the game there and rebuild. Everything works offline except the
+Mexico, China and Taiwan stops, whose photos load from those central banks' websites.
+
+## Build a release
+
+You need JDK 17 or newer and the Android SDK (platform 36). Create
+`keystore.properties` in this folder. Git ignores it:
+
+    storeFile=/path/to/coin-drop-release.jks
+    storePassword=...
+    keyAlias=coindrop
+    keyPassword=...
+
+Then run:
+
+    ./gradlew assembleRelease   # app/build/outputs/apk/release/app-release.apk
+    ./gradlew bundleRelease     # app/build/outputs/bundle/release/app-release.aab (Google Play)
+
+Raise `versionCode` and `versionName` in `app/build.gradle` for every release, and always
+sign with the same key. Android refuses an update signed with a different one.
