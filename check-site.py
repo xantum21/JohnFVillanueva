@@ -52,7 +52,7 @@ def exists(ref, page):
 
 NEW_DESIGN = {"index.html", "work.html", "life.html", "timeline.html", "contact.html", "about.html", "projects.html",
               "resume.html", "stanford-certificate.html", "berkeley-certificate.html", "play/index.html",
-              "play/chasing-tomorrow/index.html", "play/john-cade/index.html", "play/study-hall/index.html", "dino-racers/index.html"}
+              "play/chasing-tomorrow/index.html", "play/ekkyo/index.html", "play/john-cade/index.html", "play/study-hall/index.html", "dino-racers/index.html"}
 pages = list(html_files())
 for page in pages:
     text = open(page, encoding="utf-8", errors="ignore").read()
@@ -79,20 +79,20 @@ for page in NEW_DESIGN - {"404.html"}:
     if url not in sitemap:
         problems.append(f"sitemap.xml is missing {url}")
 
-# Every song on the album page needs its MP3 and lyric times that only go forward.
-def check_album():
-    room = "play/chasing-tomorrow/"
+# Every song on an album page needs its MP3 and lyric times that only go forward.
+def check_album(room):
     with open(room + "songs.json", encoding="utf-8") as f:
         album = json.load(f)
     for chapter in album["chapters"]:
         for song in chapter["songs"]:
             if not os.path.isfile(room + "audio/" + song["file"]):
-                problems.append(f"Chasing Tomorrow: missing MP3 {song['file']}")
+                problems.append(f"{room}: missing MP3 {song['file']}")
             times = [line[0] for verse in song["lyrics"] for line in verse]
             if times != sorted(times) or (times and times[-1] >= song["seconds"]):
-                problems.append(f"Chasing Tomorrow: lyric times out of order in {song['title']}")
+                problems.append(f"{room}: lyric times out of order in {song['title']}")
 
-check_album()
+check_album("play/chasing-tomorrow/")
+check_album("play/ekkyo/")
 
 # December 2026 decisions
 for path in glob.glob("**/*", recursive=True):

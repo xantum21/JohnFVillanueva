@@ -1,10 +1,12 @@
-// Chasing Tomorrow: plays the MP3s in audio/ and follows the lyric times in songs.json.
+// Album player, shared by /play/chasing-tomorrow/ and /play/ekkyo/. Plays the MP3s in the
+// page's own audio/ folder and follows the lyric times in its songs.json. A song can carry an
+// English title in "en", and a lyric line an English translation after its text.
 (async () => {
   'use strict';
   const $ = id => document.getElementById(id);
   const audio = $('audio');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const SAVED = 'chasingTomorrow';
+  const SAVED = document.body.dataset.album || 'chasingTomorrow';
   const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   const el = (tag, cls, text) => {
     const node = document.createElement(tag);
@@ -12,6 +14,13 @@
     if (text != null) node.textContent = text;
     return node;
   };
+  const markJapanese = node => {
+    if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(node.textContent)) node.lang = 'ja';
+    return node;
+  };
+  const fullTitle = song => (song.en ? `${song.title} (${song.en})` : song.title);
+  // A title, with its English name beneath when there is one.
+  const titleNodes = song => [markJapanese(el('span', 'title-main', song.title)), ...(song.en ? [el('span', 'title-en', song.en)] : [])];
   const icon = name => {
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
@@ -72,13 +81,15 @@
   const total = songs.reduce((sum, song) => sum + song.seconds, 0);
   $('facts').textContent = `${songs.length} songs, ${Math.round(total / 60)} minutes`;
   for (const chapter of album.chapters) {
-    const link = el('a', '', chapter.title);
+    const link = el('a');
+    link.append(...titleNodes(chapter));
     link.href = '#' + chapter.id;
     $('chapters-nav').append(link);
 
     const section = el('section', 'chapter');
     section.id = chapter.id;
-    const heading = el('h2', '', chapter.title);
+    const heading = el('h2');
+    heading.append(...titleNodes(chapter));
     heading.id = chapter.id + '-title';
     section.setAttribute('aria-labelledby', heading.id);
     const list = el('ol', 'songs');
@@ -89,11 +100,14 @@
       play.type = 'button';
       const mark = el('span', 'song-mark');
       mark.append(el('span', '', i + 1), icon('play'));
-      play.append(mark, el('span', 'song-title', song.title), el('span', 'song-time', clock(song.seconds)));
+      const title = el('span', 'song-title');
+      title.append(...titleNodes(song));
+      if (song.blend) title.append(el('span', 'song-blend', song.blend));
+      play.append(mark, title, el('span', 'song-time', clock(song.seconds)));
       play.addEventListener('click', () => (i === current ? togglePlay() : playSong(i)));
       const read = el('button', 'song-lyrics', 'Lyrics');
       read.type = 'button';
-      read.setAttribute('aria-label', 'Lyrics for ' + song.title);
+      read.setAttribute('aria-label', 'Lyrics for ' + fullTitle(song));
       read.addEventListener('click', () => openLyrics(i));
       row.append(play, read);
       list.append(row);
@@ -146,7 +160,7 @@
     $('player').hidden = false;
     $('lyrics').classList.remove('no-player');
     $('resume').hidden = true;
-    $('now-title').textContent = song.title;
+    $('now-title').textContent = fullTitle(song);
     $('now-line').textContent = album.artist;
     $('prev').disabled = i === 0;
     $('next').disabled = i === songs.length - 1;
@@ -155,7 +169,7 @@
     setScene(song.chapter.scene);
     if ('mediaSession' in navigator && 'MediaMetadata' in window) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: song.title, artist: album.artist, album: album.title,
+        title: fullTitle(song), artist: album.artist, album: album.title,
         artwork: [{ src: new URL('art/cover-512.jpg', location.href).href, sizes: '512x512', type: 'image/jpeg' }]
       });
     }
@@ -181,7 +195,7 @@
       const button = row.firstChild;
       const on = playing && i === current;
       setIcon(button, on ? 'pause' : 'play');
-      button.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} ${songs[i].title}, ${clock(songs[i].seconds)}`);
+      button.setAttribute('aria-label', `${on ? 'Pause' : 'Play'} ${fullTitle(songs[i])}, ${clock(songs[i].seconds)}`);
     });
     if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : current < 0 ? 'none' : 'paused';
     paintLyricsButtons();
@@ -250,7 +264,7 @@
     const saved = JSON.parse(localStorage.getItem(SAVED));
     const i = songs.findIndex(song => song.file === saved?.file);
     if (i >= 0 && (i > 0 || saved.at > 5)) {
-      $('resume').textContent = `Continue ${songs[i].title}`;
+      $('resume').textContent = `Continue ${songs[i].en || songs[i].title}`;
       $('resume').hidden = false;
       $('resume').addEventListener('click', () => playSong(i, saved.at));
     }
@@ -261,14 +275,15 @@
     shown = i;
     following = true;
     const song = songs[i];
-    $('lyrics-title').textContent = song.title;
+    $('lyrics-title').replaceChildren(...titleNodes(song));
     lineNodes = [];
     $('lyrics-scroll').replaceChildren(...song.lyrics.map(verse => {
       const block = el('div', 'verse');
-      for (const [at, text] of verse) {
-        const line = el('button', 'lyric', text);
+      for (const [at, text, english] of verse) {
+        const line = el('button', 'lyric');
         line.type = 'button';
-        if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(text)) line.lang = 'ja';
+        line.append(markJapanese(el('span', '', text)));
+        if (english) line.append(el('span', 'lyric-en', english));
         line.title = 'Play from here';
         line.addEventListener('click', () => {
           following = true;
@@ -310,7 +325,26 @@
     $('player-lyrics').setAttribute('aria-pressed', String(open && shown === current));
     if (shown < 0) return;
     $('lyrics-play').hidden = shown === current;
-    $('lyrics-play').textContent = 'Play ' + songs[shown].title;
+    $('lyrics-play').textContent = 'Play ' + (songs[shown].en || songs[shown].title);
+  }
+
+  // Pages with translated lyrics have a button to hide the English.
+  const english = $('english');
+  if (english) {
+    const show = on => {
+      english.setAttribute('aria-pressed', String(on));
+      $('lyrics').classList.toggle('no-english', !on);
+    };
+    let on = true;
+    try { on = localStorage.getItem(SAVED + 'English') !== 'off'; } catch { /* storage is off */ }
+    english.hidden = false;
+    show(on);
+    english.addEventListener('click', () => {
+      on = !on;
+      show(on);
+      try { localStorage.setItem(SAVED + 'English', on ? 'on' : 'off'); } catch { /* storage is off */ }
+      markLine(true);
+    });
   }
 
   let opener = null;

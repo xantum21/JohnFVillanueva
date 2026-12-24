@@ -1,0 +1,84 @@
+/* EKKYO album page. Loads after ../chasing-tomorrow/album.css, which holds the layout;
+   this file changes the look. Colours come from the cover: ink black, torn cream paper
+   and one red brushstroke. */
+@font-face { font-family: "Yuji Syuku"; src: url("fonts/yuji-syuku-titles.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Zen Kaku Gothic New"; src: url("fonts/zen-kaku-gothic-new-lyrics-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Zen Kaku Gothic New"; src: url("fonts/zen-kaku-gothic-new-lyrics-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --night: #0b080a;
+  --panel: linear-gradient(90deg, rgba(11, 8, 10, .7), rgba(11, 8, 10, .92) 12% 88%, rgba(11, 8, 10, .7));
+  --raised: rgba(242, 228, 207, .08);
+  --line: rgba(242, 228, 207, .17);
+  --ink: #f6ead8;
+  --soft: #c9b8a8;
+  --red: #e0222e;
+  --pink: #ff5560;
+  --gold: #ff6a62;
+  --body: "Montserrat", "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+  --brush: "Yuji Syuku", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+/* ---------- scenery ---------- */
+.scenes { background: #0b080a; }
+.scenes picture[data-scene="gate"] { opacity: 1; }
+[data-scene="crossing"] .scenes [data-scene="crossing"].ready,
+[data-scene="after"] .scenes [data-scene="after"].ready { opacity: 1; }
+.petals i { background: linear-gradient(135deg, #ff5b63, #a30f1c); }
+
+/* ---------- panel ---------- */
+.page { box-shadow: none; }
+h1 { display: grid; gap: 14px; }
+h1 [lang] { font-size: clamp(76px, 9vw, 132px); line-height: 1; }
+h1 .roman { font: italic 700 clamp(24px, 2.500vw, 36px)/1 var(--body); letter-spacing: .3em; }
+/* The brushstroke that crosses the title on the cover. */
+h1 .roman::after { content: ""; display: block; height: 9px; width: min(100%, 290px); margin-top: 16px; background: var(--red); clip-path: polygon(0 62%, 12% 30%, 45% 12%, 100% 0, 78% 38%, 97% 46%, 60% 66%, 30% 100%, 4% 92%); }
+.artist { color: var(--ink); }
+.main-button, #toggle { background: var(--red); color: #fff; }
+.main-button:hover, #toggle:hover { background: #ee3540; filter: none; }
+.quiet-button:hover, .quiet-button[aria-pressed="true"] { background: rgba(224, 34, 46, .34); }
+
+/* ---------- track list ---------- */
+.chapters-nav { background: #150e10; }
+.chapters-nav a { display: grid; gap: 3px; padding: 12px 8px; }
+.chapters-nav a[aria-current] { box-shadow: inset 0 -3px 0 var(--red); }
+.chapters-nav .title-main { font: 400 23px/1.1 var(--brush); }
+.chapters-nav .title-en { font-size: 14px; }
+.chapter h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: 52px; }
+.chapter h2 .title-en { font: 600 20px/1.2 var(--body); }
+.song-play { min-height: 82px; }
+.song-title { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 2px 14px; }
+.song-title .title-main { font: 400 25px/1.25 var(--brush); }
+.song-title .title-en { font-size: 15px; font-weight: 600; }
+.song-blend { grid-column: 1 / -1; font-size: 14px; font-weight: 500; color: var(--soft); }
+.song.current { background: linear-gradient(90deg, rgba(224, 34, 46, .3), transparent); }
+footer p:first-child { font: italic 700 22px/1.3 var(--body); }
+
+/* ---------- player and lyrics ---------- */
+.player { background: #1b1013; }
+#lyrics { background: linear-gradient(#0f0a0c, #1c0d11 60%, #3d0d15); }
+.lyrics-head h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.lyrics-head h2 .title-en { font: 600 18px/1.2 var(--body); color: var(--soft); }
+#lyrics-close:hover { background: rgba(224, 34, 46, .4); }
+.lyric { color: var(--ink); font-weight: 700; }
+.lyric > span { display: block; }
+.lyric-en { margin-top: 3px; font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--soft); }
+.no-english .lyric-en { display: none; }
+.live .lyric { color: #a89a8d; }
+.live .lyric .lyric-en { color: #9a8c80; }
+.live .lyric.sung { color: #d3c4b2; }
+.live .lyric.now { color: #fff; text-shadow: 0 0 26px rgba(255, 60, 70, .75); }
+.live .lyric.now .lyric-en { color: #ffb0ae; }
+
+@media (max-width: 760px) {
+  .page { background: linear-gradient(rgba(11, 8, 10, .12), rgba(11, 8, 10, .35) 250px, rgba(11, 8, 10, .92) 560px); }
+  .top { text-shadow: 0 1px 8px #0b080a; }
+  h1 { justify-items: center; }
+  h1 [lang] { font-size: 84px; }
+  h1 .roman { font-size: 26px; padding-left: .3em; }
+  .chapters-nav .title-main { font-size: 21px; }
+  .song-title { grid-template-columns: minmax(0, 1fr); gap: 1px; }
+  .song-title .title-main { font-size: 23px; }
+  .song-play { padding-block: 12px; }
+  .lyric-en { font-size: 15px; }
+}

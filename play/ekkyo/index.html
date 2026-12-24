@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>越境 EKKYO by STARBURNER | John F. Villanueva</title>
+<meta name="description" content="Play all ten songs from 越境 EKKYO by STARBURNER: Japanese hip-hop crossed with flamenco, bluegrass, waltz and dub techno, with lyrics in Japanese and English.">
+<link rel="canonical" href="https://johnfvillanueva.com/play/ekkyo/">
+<meta property="og:type" content="music.album">
+<meta property="og:title" content="越境 EKKYO by STARBURNER">
+<meta property="og:description" content="Ten songs that take Japanese hip-hop across every border they can find. Press play and follow the lyrics in Japanese and English.">
+<meta property="og:url" content="https://johnfvillanueva.com/play/ekkyo/">
+<meta property="og:image" content="https://johnfvillanueva.com/play/ekkyo/art/social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EKKYO album art between a lantern-lit station and a red night train">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b080a">
+<link rel="icon" href="art/cover-small.webp" type="image/webp">
+<link rel="apple-touch-icon" href="art/cover-512.jpg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/yuji-syuku-titles.woff2" crossorigin>
+<link rel="stylesheet" href="../chasing-tomorrow/album.css">
+<link rel="stylesheet" href="ekkyo.css">
+<script defer src="../chasing-tomorrow/album.js"></script>
+</head>
+<body data-scene="gate" data-album="ekkyo">
+<a class="skip" href="#album">Skip to the album</a>
+
+<!-- The other half of the album art: a station, a road and the morning after. -->
+<div class="scenes" aria-hidden="true">
+  <picture data-scene="gate"><source media="(max-width: 760px)" srcset="art/gate-phone.webp"><img src="art/gate.webp" alt="" fetchpriority="high"></picture>
+  <picture data-scene="crossing"></picture>
+  <picture data-scene="after"></picture>
+  <div class="petals"></div>
+</div>
+
+<div class="page">
+  <nav class="top" aria-label="Site">
+    <a href="/">John F. Villanueva</a>
+    <a href="/play/#play--music">More music</a>
+  </nav>
+
+  <main id="album">
+    <header class="profile">
+      <img class="cover" src="art/cover.webp" width="960" height="960" alt="EKKYO album cover: 越境 in brushstrokes under a red moon and torii gate, with a banjo, a violin, a shamisen and neon Tokyo around it">
+      <div class="about">
+        <h1><span lang="ja">越境</span> <span class="roman">EKKYO</span></h1>
+        <p class="artist">STARBURNER</p>
+        <p class="facts" id="facts">10 songs</p>
+        <p class="summary">Ekkyo means crossing a border. Each song takes Japanese hip-hop somewhere it isn’t supposed to go.</p>
+        <div class="buttons">
+          <button type="button" class="main-button" id="play-album"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Play the album</span></button>
+          <button type="button" class="quiet-button" id="resume" hidden></button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="chapters-nav" id="chapters-nav" aria-label="Parts of the album"></nav>
+    <p class="notice" id="notice" role="status">Loading the songs…</p>
+    <div id="chapters"></div>
+
+    <footer>
+      <p>Music without borders.</p>
+      <p><a href="https://suno.com/album/ba536bff-4cc2-46e2-b521-eae85437e033" target="_blank" rel="noopener noreferrer">Listen on Suno</a> <a href="/play/#play--music">More music</a> <a href="#album">Back to the top</a></p>
+      <p class="small">An AI-assisted music project by John F. Villanueva, sung with my own voice reference and made with Suno.</p>
+    </footer>
+  </main>
+</div>
+
+<section class="player" id="player" aria-label="Player" hidden>
+  <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Position in the song">
+  <div class="player-row">
+    <button type="button" class="player-song" id="player-song" aria-label="Show this song in the track list">
+      <img src="art/cover-small.webp" width="52" height="52" alt="">
+      <span><strong id="now-title"></strong><span id="now-line"></span></span>
+    </button>
+    <div class="transport">
+      <button type="button" id="prev" aria-label="Previous song"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button type="button" id="toggle" aria-label="Play"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+      <button type="button" id="next" aria-label="Next song"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+    <div class="player-end">
+      <span class="time" id="time">0:00</span>
+      <button type="button" class="quiet-button" id="player-lyrics" aria-pressed="false">Lyrics</button>
+    </div>
+  </div>
+</section>
+
+<dialog id="lyrics" aria-labelledby="lyrics-title">
+  <div class="lyrics-head">
+    <div>
+      <h2 id="lyrics-title"></h2>
+    </div>
+    <button type="button" id="lyrics-close" aria-label="Close lyrics"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="lyrics-scroll" id="lyrics-scroll" tabindex="0" aria-label="Lyrics"></div>
+  <div class="lyrics-foot">
+    <button type="button" class="main-button" id="lyrics-play"></button>
+    <button type="button" class="quiet-button" id="english" aria-pressed="true" hidden>English</button>
+    <button type="button" class="quiet-button" id="follow" hidden>Back to the current line</button>
+  </div>
+</dialog>
+
+<audio id="audio" preload="none"></audio>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.500 5h4v14h-4z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5h2.500v14H5zM19.500 5v14L9 12z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M16.500 5H19v14h-2.500zM4.500 5v14L15 12z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.400 5 12 10.600 17.600 5 19 6.400 13.400 12l5.600 5.600-1.400 1.400L12 13.400 6.400 19 5 17.600 10.600 12 5 6.400z"/></symbol>
+</svg>
+<noscript><p class="notice">The player needs JavaScript. You can also <a href="https://suno.com/album/ba536bff-4cc2-46e2-b521-eae85437e033">listen on Suno</a>.</p></noscript>
+</body>
+</html>
