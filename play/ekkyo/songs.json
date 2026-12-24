@@ -1,0 +1,1195 @@
+{
+ "title": "越境 — EKKYO",
+ "artist": "STARBURNER",
+ "chapters": [
+  {
+   "id": "gate",
+   "title": "改札",
+   "en": "The gate",
+   "line": "Last trains, borrowed windows, and the word nobody says until it is too late.",
+   "scene": "gate",
+   "songs": [
+    {
+     "title": "改札の向こう",
+     "en": "Beyond the Gate",
+     "blend": "Rap and muted shamisen",
+     "file": "01-beyond-the-gate.mp3",
+     "seconds": 177.4,
+     "suno": "51f740d4-38cf-468a-9bff-f8c012491909",
+     "lyrics": [
+      [
+       [8.76, "あと一歩", "One more step"],
+       [11.0, "あと一秒", "One more second"],
+       [13.24, "まだ言ってないこと", "There's something I still haven't said"]
+      ],
+      [
+       [26.67, "発車時刻まで残り三分", "Three minutes left until departure"],
+       [28.93, "平気なふりで交わす冗談", "Trading jokes, pretending we're fine"],
+       [31.06, "言いたいことほど言葉にならず", "The more I want to say it, the less the words will come"],
+       [33.3, "くだらない話で時間をつぶす", "So we kill the time with silly talk"]
+      ],
+      [
+       [35.57, "人の流れに押されて前へ", "Pushed ahead by the flow of the crowd"],
+       [37.65, "君は笑って「また連絡して」", "You smile and say, \"Text me again\""],
+       [40.01, "ポケット探って切符を出して", "I dig through my pocket and pull out my ticket"],
+       [42.23, "通れるはずが音に止められ", "I should get through, but a sound stops me"]
+      ],
+      [
+       [44.43, "ピッ、ピッ、開かない扉", "Beep, beep, the gate won't open"],
+       [46.38, "振り向いた先、見慣れた姿", "I turn around, and there you are, that familiar figure"],
+       [48.63, "たった一秒、されど一秒", "Only one second, and yet, one whole second"],
+       [50.89, "予定になかった最後の猶予", "One last reprieve that was never in the plan"]
+      ],
+      [
+       [53.66, "あと一秒だけ", "Just one more second—"],
+       [55.92, "ここにいさせて", "let me stay here"],
+       [58.13, "改札の向こう", "beyond the ticket gate"],
+       [60.15, "君が見えなくなる前に", "before you disappear"]
+      ],
+      [
+       [62.62, "言えなかったこと", "The things I couldn't say—"],
+       [64.61, "今なら言えるかな", "perhaps I can say them now?"],
+       [67.04, "次の電車でもいい", "I can take the next train"],
+       [69.35, "まだ帰りたくない", "I don't want to go home yet"],
+       [78.37, "まだ帰りたくない", "I don't want to go home yet"]
+      ],
+      [
+       [89.53, "正しい切符に取り替えて", "I swap it for the right ticket"],
+       [91.48, "今度は何も間違えないで", "No mistakes this time around"],
+       [93.93, "それでも足が進まないのは", "And if my feet still won't move forward"],
+       [95.76, "機械じゃなくて心の問題", "It's not the machine, it's my heart"]
+      ],
+      [
+       [98.09, "別に永遠の別れじゃない", "It's not like this is goodbye forever"],
+       [100.4, "来月会えるかもしれない", "We might see each other next month"],
+       [102.54, "なのに胸の奥、落ち着かない", "And still, deep in my chest, I can't settle down"],
+       [104.8, "理由をうまく説明できない", "I can't quite explain the reason why"]
+      ],
+      [
+       [106.93, "「元気でね」じゃ少し足りない", "\"Take care\" doesn't quite cover it"],
+       [109.18, "「またね」だけじゃ伝わらない", "\"See you\" alone won't get it across"],
+       [111.3, "握った手をそっと離して", "I gently let go of the hand I held"],
+       [113.31, "今度こそ一言だけ残して", "And this time, I leave you just one thing"]
+      ],
+      [
+       [115.64, "会えてよかった", "I'm so glad I met you"]
+      ],
+      [
+       [117.58, "あと一秒だけ", "Just one more second—"],
+       [119.84, "ここにいさせて", "let me stay here"],
+       [122.05, "改札の向こう", "beyond the ticket gate"],
+       [124.08, "君が見えなくなる前に", "before you disappear"]
+      ],
+      [
+       [126.54, "言えなかったこと", "The things I couldn't say—"],
+       [128.47, "ちゃんと届いたかな", "did they really reach you?"],
+       [131.02, "次の電車でもいい", "I can take the next train"],
+       [133.28, "まだ帰りたくない", "I don't want to go home yet"]
+      ],
+      [
+       [140.01, "遅れた分だけ増えた記憶", "As late as I was, that's how much more I have to remember"],
+       [142.03, "忘れないよ、その一秒", "I won't forget it, that one second"],
+       [144.7, "予定通りじゃなかった今日", "Today didn't go according to plan"],
+       [146.56, "だからこそ覚えていよう", "And that's exactly why I'll remember it"]
+      ],
+      [
+       [148.99, "あと一秒だけ", "Just one more second—"],
+       [151.13, "それでもう行くね", "and then I'll be on my way"],
+       [153.47, "改札の向こう", "beyond the ticket gate"],
+       [155.68, "君に手を振る", "I wave goodbye to you"]
+      ],
+      [
+       [166.91, "あと一歩", "One more step"],
+       [175.87, "あと一秒", "One more second"]
+      ]
+     ]
+    },
+    {
+     "title": "七つ目の窓",
+     "en": "Seventh Window",
+     "blend": "Broken beats in 7/8 and marimba",
+     "file": "02-seventh-window.mp3",
+     "seconds": 176.4,
+     "suno": "30336a8c-7be1-4e9f-aece-97595f768d8b",
+     "lyrics": [
+      [
+       [5.76, "ひとつ", "One"],
+       [6.49, "ふたつ", "Two"],
+       [9.2, "数えていく", "I keep on counting"]
+      ],
+      [
+       [27.0, "一つ目の窓", "The first window"],
+       [27.93, "湯気が立つ", "Steam is rising"],
+       [28.66, "二つ目の窓", "The second window"],
+       [29.55, "テレビがつく", "A TV flicks on"]
+      ],
+      [
+       [30.39, "三つ目の窓", "The third window"],
+       [31.41, "誰かが笑う", "Someone's laughing"],
+       [32.1, "四つ目の窓", "The fourth window"],
+       [32.93, "カーテンが舞う", "A curtain dances"]
+      ],
+      [
+       [33.73, "五つ目の窓", "The fifth window"],
+       [34.66, "本を読む", "Someone's reading a book"],
+       [35.26, "六つ目の窓", "The sixth window"],
+       [36.04, "明かりが消える", "The light goes out"]
+      ],
+      [
+       [36.96, "七つ目の窓", "The seventh window"],
+       [37.77, "何も見えない", "I can't see a thing"],
+       [38.55, "なのに想像は止まらない", "And yet my imagination won't stop"]
+      ],
+      [
+       [40.46, "どんな仕事？", "What kind of job?"],
+       [41.32, "どんな昨日？", "What kind of yesterday?"],
+       [42.07, "誰を待つの？", "Who are you waiting for?"],
+       [42.78, "何を願うの？", "What are you wishing for?"]
+      ],
+      [
+       [43.62, "勝手に描く", "I sketch as I please"],
+       [44.41, "知らない暮らし", "Lives I don't know"],
+       [45.19, "答えのないまま", "With no answers given"],
+       [46.11, "電車は走る", "The train runs on"]
+      ],
+      [
+       [47.22, "Everybody's going somewhere"]
+      ],
+      [
+       [49.39, "知らない誰かの帰り道", "A stranger's way back home"],
+       [52.84, "僕の知らない物語", "A story I don't know"],
+       [56.19, "窓の数だけ続く日々", "As many days go on as there are windows"],
+       [59.14, "同じ夜を生きている", "All of us living the same night"]
+      ],
+      [
+       [62.32, "Everybody's going somewhere"]
+      ],
+      [
+       [68.97, "Everybody's going somewhere"]
+      ],
+      [
+       [77.29, "隣の席で", "In the seat beside me"],
+       [78.18, "眠る学生", "A student sleeping"],
+       [78.95, "向かいの人は", "The person across from me"],
+       [79.64, "仕事の電話", "On a work call"]
+      ],
+      [
+       [80.53, "手には花束", "A bouquet in hand"],
+       [81.39, "膝には鞄", "A bag on their knees"],
+       [82.08, "それぞれ違う", "Each one different"],
+       [83.02, "今日の終わり", "The end of today"]
+      ],
+      [
+       [83.85, "画面を閉じて", "I close my screen"],
+       [84.79, "窓を見る", "And look at the window"],
+       [85.58, "映った顔は", "The face reflected there"],
+       [86.41, "僕自身", "Is my own"]
+      ],
+      [
+       [87.24, "あっちの窓から", "From the window over there"],
+       [88.05, "見たなら僕も", "If you looked, then I too"],
+       [88.85, "通り過ぎていく", "Would be passing by"],
+       [89.61, "知らない誰か", "A stranger to you"]
+      ],
+      [
+       [90.73, "何を選ぶ？", "What will you choose?"],
+       [91.62, "どこへ向かう？", "Where are you headed?"],
+       [92.47, "誰と出会う？", "Who will you meet?"],
+       [93.11, "何を手放す？", "What will you let go?"]
+      ],
+      [
+       [93.79, "見えるものだけ", "The things we can see"],
+       [94.53, "すべてじゃない", "Aren't everything"],
+       [95.33, "見えない先にも", "Even beyond what we can't see"],
+       [96.24, "暮らしがある", "There are lives being lived"]
+      ],
+      [
+       [97.47, "Everybody's going somewhere"]
+      ],
+      [
+       [99.64, "知らない誰かの帰り道", "A stranger's way back home"],
+       [103.08, "僕の知らない物語", "A story I don't know"],
+       [106.51, "窓の数だけ続く日々", "As many days go on as there are windows"],
+       [109.46, "同じ夜を生きている", "All of us living the same night"]
+      ],
+      [
+       [112.59, "Everybody's going somewhere"]
+      ],
+      [
+       [119.86, "Everybody's going somewhere"]
+      ],
+      [
+       [125.77, "七つ目の窓", "The seventh window"],
+       [127.23, "何も見えない", "I can't see a thing"]
+      ],
+      [
+       [128.9, "だけどそこにも", "But even there"],
+       [130.71, "朝は来る", "Morning will come"]
+      ],
+      [
+       [135.71, "Everybody's going somewhere"]
+      ],
+      [
+       [137.87, "知らない誰かとすれ違い", "Passing by someone I don't know"],
+       [141.5, "名前も知らずに別れていく", "We part without even learning names"],
+       [144.84, "それでも同じこの世界", "And still, in this same world"],
+       [147.46, "それぞれの明日を迎えにいく", "We each go out to meet our own tomorrow"]
+      ],
+      [
+       [150.65, "Everybody's going somewhere"]
+      ]
+     ]
+    },
+    {
+     "title": "さよならの先",
+     "en": "Beyond Goodbye",
+     "blend": "A chamber waltz for two voices",
+     "file": "03-beyond-goodbye.mp3",
+     "seconds": 224.3,
+     "suno": "836e1ffd-3140-45ee-b290-e543fc5b0385",
+     "lyrics": [
+      [
+       [8.35, "雨上がりの街を", "Through the town after the rain"],
+       [10.08, "ひとり歩いていた", "I was walking all alone"],
+       [11.85, "君と見ていた空は", "The sky I used to watch with you"],
+       [13.94, "今も変わらないまま", "Is still the same as ever"]
+      ],
+      [
+       [15.94, "窓に映る僕は", "The me reflected in the window"],
+       [18.07, "少し大人になった", "Has grown up just a little"],
+       [19.77, "言えなかった言葉だけ", "Only the words I couldn't say"],
+       [21.94, "あの日に残してきた", "Were left behind on that day"]
+      ],
+      [
+       [24.54, "もしも時間が戻るなら", "If time could ever turn back"],
+       [28.25, "何を伝えられるだろう", "What would I be able to tell you?"],
+       [32.43, "答えのない夜の中", "In a night that held no answers"],
+       [35.88, "君の名前を呼んだ", "I called out your name"]
+      ],
+      [
+       [39.99, "さよならの向こう側", "On the other side of goodbye"],
+       [43.64, "君は笑っていますか", "Are you smiling now?"],
+       [47.72, "僕の知らない明日を", "Through tomorrows I'll never know"],
+       [51.87, "誰かと歩いていますか", "Are you walking with someone?"]
+      ],
+      [
+       [55.7, "忘れなくてもいいかな", "Is it okay if I don't forget?"],
+       [59.37, "もう会えなくてもいいかな", "Is it okay if we never meet again?"],
+       [63.57, "君がくれた優しさが", "The kindness that you gave me"],
+       [67.07, "今も僕を照らしている", "Still shines its light on me"]
+      ],
+      [
+       [86.67, "読みかけの本の中", "Inside a book I left half-read"],
+       [88.82, "挟んだままの写真", "A photo still between the pages"],
+       [90.58, "何気ないあの笑顔が", "That easy, unassuming smile"],
+       [92.51, "今も胸に残っている", "Still stays here in my heart"]
+      ],
+      [
+       [94.76, "季節が変わるたびに", "Every time the seasons change"],
+       [96.63, "遠くなるはずなのに", "You should be growing distant"],
+       [98.5, "懐かしい歌を聴けば", "But when I hear a song from back then"],
+       [100.52, "君がそばにいるようで", "It feels like you're beside me"]
+      ],
+      [
+       [103.01, "もしも偶然会えたなら", "If we ever met by chance"],
+       [106.66, "何を話せばいいのかな", "What should I talk about, I wonder?"],
+       [110.76, "あの頃の私たちには", "To the way we were back then"],
+       [114.08, "もう戻れないけれど", "We can't go back anymore, but"]
+      ],
+      [
+       [118.47, "さよならの向こう側", "On the other side of goodbye"],
+       [122.13, "君は笑っていますか", "Are you smiling now?"],
+       [125.93, "叶わなかった夢さえ", "Even the dreams that never came true"],
+       [129.89, "今では愛しく思える", "Feel dear to me now"]
+      ],
+      [
+       [134.19, "忘れなくてもいいんだね", "So it's okay not to forget"],
+       [137.93, "もう会えなくてもいいんだね", "So it's okay if we never meet again"],
+       [141.88, "同じ空の下で今日も", "Under the same sky, again today"],
+       [145.28, "それぞれの道を歩いてく", "We go on walking our own roads"]
+      ],
+      [
+       [151.33, "君に出会えてよかった", "I'm so glad I got to meet you"],
+       [153.22, "私もそう思っていた", "I was thinking the same thing too"],
+       [155.18, "もう一度だけ願うなら", "If I could make just one more wish"],
+       [157.09, "どうか幸せでいてね", "Please, be happy"]
+      ],
+      [
+       [166.71, "さよならの向こう側", "On the other side of goodbye"],
+       [170.88, "いつか笑い合えるかな", "Will we laugh together someday?"],
+       [174.44, "過ぎてしまった日々さえ", "Even the days that have gone by"],
+       [178.21, "僕らの一部だから", "Are still a part of us"]
+      ],
+      [
+       [182.58, "忘れなくてもいいんだね", "So it's okay not to forget"],
+       [186.25, "もう会えなくてもいいんだね", "So it's okay if we never meet again"],
+       [190.25, "君と過ごしたあの時間は", "The time that I spent with you"],
+       [194.03, "今も心に生きている", "Is still alive in my heart"]
+      ],
+      [
+       [200.46, "ありがとう", "Thank you"],
+       [202.28, "さようなら", "Goodbye"],
+       [204.28, "またどこかで", "See you again somewhere"]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "crossing",
+   "title": "越境",
+   "en": "The crossing",
+   "line": "Flamenco, bluegrass and swing, all on the same road out of town.",
+   "scene": "crossing",
+   "songs": [
+    {
+     "title": "砂時計",
+     "en": "Hourglass",
+     "blend": "Rap and flamenco guitar",
+     "file": "04-hourglass.mp3",
+     "seconds": 209.9,
+     "suno": "dbe6bb37-e133-4149-91b3-cc6275601738",
+     "lyrics": [
+      [
+       [6.05, "もう少し", "A little longer"],
+       [9.62, "ここにいよう", "Let's stay here"]
+      ],
+      [
+       [12.32, "あと何分？", "How many minutes left?"]
+      ],
+      [
+       [21.85, "テーブルの上、砂時計", "On the table, an hourglass"],
+       [23.97, "落ちてく砂を横目で追って", "I follow the falling sand from the corner of my eye"],
+       [25.92, "冷めてく紅茶、消えない焦り", "Tea going cold, a restlessness that won't fade"],
+       [28.02, "予定の隙間に押し込む休み", "Rest crammed into the gaps in my schedule"]
+      ],
+      [
+       [30.29, "来年までに、何歳までに", "By next year, by such-and-such an age"],
+       [32.53, "頭の中では締め切りばかり", "Nothing but deadlines inside my head"],
+       [34.74, "やりたいことを書き出すたび", "Each time I write down what I want to do"],
+       [36.92, "やらなきゃいけないことに変わり", "It turns into what I have to do"]
+      ],
+      [
+       [38.86, "昨日の自分に追いつきたくて", "Wanting to catch up to yesterday's me"],
+       [40.98, "明日の自分に追い越されたくなくて", "Not wanting tomorrow's me to pass me by"],
+       [43.74, "一分一秒、無駄にしないように", "Trying not to waste a minute or a second"],
+       [46.14, "気づけば今日だけ置き去りに", "Before I knew it, only today was left behind"]
+      ],
+      [
+       [48.04, "君が笑ってカップを置いた", "You smiled and set down your cup"],
+       [50.0, "「そんなに急いでどこに行くの？」", "\"Where are you going in such a hurry?\""],
+       [52.2, "答えを探して口を開いた", "I opened my mouth, searching for an answer"],
+       [54.31, "でも行き先すら決まってなかった", "But I hadn't even decided where I was going"]
+      ],
+      [
+       [56.81, "まだ温かいよ", "It's still warm"],
+       [58.93, "飲み終わってないよ", "We haven't finished our drinks"],
+       [61.15, "時計を見るのは", "Looking at the clock"],
+       [63.51, "少しやめてみよう", "Let's try to stop for a while"]
+      ],
+      [
+       [65.48, "もう少し、もう少し", "A little longer, a little longer"],
+       [67.7, "ここにいてもいいでしょう", "It's all right to stay here, isn't it?"]
+      ],
+      [
+       [69.86, "何にもならない時間でも", "Even if this time amounts to nothing"],
+       [71.71, "君となら悪くないでしょう", "With you, it's not so bad, is it?"]
+      ],
+      [
+       [74.17, "砂が落ちきったそのあとも", "Even after all the sand has fallen"],
+       [76.11, "帰る理由はないでしょう", "There's no reason to go home, is there?"]
+      ],
+      [
+       [78.49, "今日という日を急がずに", "Without rushing through this day"],
+       [80.44, "もう少し、ここにいよう", "Let's stay here a little longer"]
+      ],
+      [
+       [91.92, "誰かは昇進、誰かは結婚", "Someone's promoted, someone's married"],
+       [93.82, "画面を開けば届く近況", "I open my screen and the updates arrive"],
+       [96.03, "おめでとうって送ったあと", "After sending my congratulations"],
+       [97.61, "なぜか自分の残高を確認", "For some reason I check my own balance"]
+      ],
+      [
+       [99.86, "比べるものが違うと知って", "I know they're not things to compare"],
+       [101.88, "それでも勝手に数字を並べ", "Still I line the numbers up on my own"],
+       [103.96, "年齢、肩書き、経験、年収", "Age, job title, experience, income"],
+       [106.06, "人生全部を採点してる", "I'm grading my entire life"]
+      ],
+      [
+       [108.47, "十年先のための今日", "A today that's for ten years from now"],
+       [110.32, "今日を犠牲に作る理想", "An ideal built by sacrificing today"],
+       [112.72, "それが悪いとは思わない", "I don't think that's a bad thing"],
+       [114.4, "でも今日の僕はいつ笑うの？", "But when does today's me get to smile?"]
+      ],
+      [
+       [117.09, "君は答えを教えなかった", "You didn't tell me the answer"],
+       [118.94, "ただ砂時計をひっくり返した", "You just turned the hourglass over"],
+       [121.14, "同じ砂がまた落ち始めた", "The same sand began to fall again"],
+       [123.11, "それだけで少し肩の力が抜けた", "That alone eased my shoulders a little"]
+      ],
+      [
+       [126.53, "まだ話したいよ", "I still want to talk"],
+       [128.66, "聞いていたいよ", "I want to keep listening"],
+       [130.81, "次の予定まで", "Until the next thing on the schedule"],
+       [132.49, "余白を残しておこう", "Let's leave some blank space"]
+      ],
+      [
+       [135.17, "もう少し、もう少し", "A little longer, a little longer"],
+       [137.38, "ここにいてもいいでしょう", "It's all right to stay here, isn't it?"]
+      ],
+      [
+       [139.53, "何にもならない時間でも", "Even if this time amounts to nothing"],
+       [141.37, "君となら悪くないでしょう", "With you, it's not so bad, is it?"]
+      ],
+      [
+       [143.77, "砂が落ちきったそのあとも", "Even after all the sand has fallen"],
+       [145.78, "帰る理由はないでしょう", "There's no reason to go home, is there?"]
+      ],
+      [
+       [148.16, "今日という日を急がずに", "Without rushing through this day"],
+       [150.1, "もう少し、ここにいよう", "Let's stay here a little longer"]
+      ],
+      [
+       [152.89, "急いでいるのは時計じゃなくて", "Maybe it's not the clock that's in a hurry"],
+       [155.06, "君の心のほうかもね", "Maybe it's your heart instead"]
+      ],
+      [
+       [157.2, "遠くへ行くため走ってきた", "I've been running to get somewhere far"],
+       [159.13, "たまには座って空を見よう", "Let's sit and watch the sky sometimes"]
+      ],
+      [
+       [161.53, "何も残らない一日でも", "Even on a day that leaves nothing behind"],
+       [163.54, "覚えていたいことはある", "There are things I want to remember"]
+      ],
+      [
+       [165.59, "じゃあ、あと一杯だけ", "Then, just one more cup"],
+       [167.59, "うん、もう一杯だけ", "Yeah, just one more cup"]
+      ],
+      [
+       [169.89, "もう少し、もう少し", "A little longer, a little longer"],
+       [172.1, "ここにいてもいいでしょう", "It's all right to stay here, isn't it?"]
+      ],
+      [
+       [173.95, "予定にない時間も", "The time that wasn't on the schedule"],
+       [175.39, "僕らの時間だろう", "Is our time too, isn't it?"]
+      ],
+      [
+       [178.49, "砂が落ちきったそのあとも", "Even after all the sand has fallen"],
+       [180.43, "帰る理由はないでしょう", "There's no reason to go home, is there?"]
+      ],
+      [
+       [182.8, "今日という日を急がずに", "Without rushing through this day"],
+       [184.75, "もう少し、ここにいよう", "Let's stay here a little longer"]
+      ],
+      [
+       [190.13, "あと何分？", "How many minutes left?"],
+       [193.39, "数えなくていいよ", "You don't have to count"]
+      ]
+     ]
+    },
+    {
+     "title": "まだ見ぬ道",
+     "en": "Miles to Go",
+     "blend": "Bluegrass banjo and deep house",
+     "file": "05-miles-to-go.mp3",
+     "seconds": 208.2,
+     "suno": "f3c53dff-63c4-4fa3-9e26-d69453419deb",
+     "lyrics": [
+      [
+       [4.64, "Yeah"],
+       [6.36, "まだ見ぬ道", "A road not yet seen"],
+       [9.84, "終わらない旅", "A journey without end"]
+      ],
+      [
+       [11.53, "行こう", "Let's go"]
+      ],
+      [
+       [26.24, "朝焼け染まる街を抜け", "Out through a city dyed in sunrise"],
+       [28.2, "昨日の迷いは置いてけ", "Leave yesterday's doubts behind"],
+       [29.9, "地図にはない道を選んで", "Choose the road that's on no map"],
+       [31.72, "風の向くまま走り出せ", "Start running where the wind blows"]
+      ],
+      [
+       [33.57, "正解なんて誰が決める？", "Who gets to decide what's right?"],
+       [35.41, "限界なんて自分で決める", "I'm the one who sets my limits"],
+       [37.24, "失敗だって笑い飛ばせ", "Even failure, laugh it off"],
+       [38.94, "一度の人生、好きに描け", "You live once, draw it how you like"]
+      ],
+      [
+       [40.75, "窓の向こうに広がる世界", "A world spreading out beyond the window"],
+       [42.31, "知らない街で見つける未来", "A future found in unknown towns"],
+       [44.22, "出会いと別れ、重ねる時代", "Meetings and partings, eras stacking up"],
+       [46.1, "振り返るより今を生きたい", "I'd rather live now than look back"]
+      ],
+      [
+       [48.05, "荷物は軽く、夢ならでかく", "Pack light, but dream big"],
+       [49.98, "心のコンパス、信じて進む", "Trust the heart's compass and move on"],
+       [51.81, "遠回りでも構わない", "I don't mind the long way round"],
+       [53.56, "この旅だけは終わらない", "This journey alone will never end"]
+      ],
+      [
+       [55.69, "どこまで行けるかなんて", "Just how far we can go"],
+       [57.62, "今はまだ知らなくていい", "We don't need to know that yet"],
+       [59.25, "風に乗せたこのメロディー", "This melody set upon the wind"],
+       [61.19, "明日へ続く道しるべ", "Is a signpost leading to tomorrow"]
+      ],
+      [
+       [63.26, "まだまだ先へ", "Further, further on"],
+       [64.83, "風を追いかけ", "Chasing the wind"],
+       [66.55, "知らない街へ", "To towns unknown"],
+       [68.31, "心のままで", "Just as my heart is"]
+      ],
+      [
+       [70.31, "まだまだ行ける", "We can still go further"],
+       [71.4, "夢は続いてる", "The dream goes on"],
+       [72.66, "この空の下", "Underneath this sky"],
+       [73.68, "自由を歌う", "We sing of freedom"]
+      ],
+      [
+       [74.68, "終わらない旅", "A journey without end"],
+       [76.47, "まだ見ぬ道", "A road not yet seen"],
+       [77.64, "明日を迎えに", "Off to meet tomorrow"],
+       [79.4, "走り続ける", "We keep on running"]
+      ],
+      [
+       [84.07, "まだまだ先へ", "Further, further on"],
+       [86.34, "Hey, hey"],
+       [87.74, "まだ見ぬ道へ", "To a road not yet seen"]
+      ],
+      [
+       [95.88, "東京の夜、光るネオン", "Tokyo night, neon glowing"],
+       [97.76, "海を越えれば違う言語", "Cross the sea, a different language"],
+       [99.61, "言葉がなくても伝わる鼓動", "A heartbeat that carries without words"],
+       [101.44, "音に合わせて広がる心", "Hearts opening in time with the sound"]
+      ],
+      [
+       [103.16, "写真に残した夕焼けの色", "The sunset's color, kept in a photo"],
+       [105.01, "今でも覚えてるあの日の音", "The sound of that day, I still remember"],
+       [106.87, "思い出は増える、減らないもの", "Memories grow, they never run down"],
+       [108.52, "金じゃ買えない自分の宝物", "My own treasure no money can buy"]
+      ],
+      [
+       [110.44, "時計の針は止まらない", "The hands of the clock won't stop"],
+       [112.32, "だから後悔はしたくない", "So I don't want any regrets"],
+       [114.11, "誰かのルールに縛られない", "Not tied down by someone else's rules"],
+       [115.89, "自分のリズムで歩けばいい", "Just walk to your own rhythm"]
+      ],
+      [
+       [117.77, "山を越えて、海を渡って", "Over the mountains, across the sea"],
+       [119.41, "知らない誰かと笑い合って", "Sharing laughs with someone unknown"],
+       [121.28, "人生なんて未完成", "Life is a work unfinished"],
+       [123.05, "次のページへ、また挑戦", "On to the next page, another challenge"]
+      ],
+      [
+       [124.97, "どこまで行けるかなんて", "Just how far we can go"],
+       [126.87, "今はまだ知らなくていい", "We don't need to know that yet"],
+       [128.56, "風に乗せたこのメロディー", "This melody set upon the wind"],
+       [130.44, "明日へ続く道しるべ", "Is a signpost leading to tomorrow"]
+      ],
+      [
+       [132.4, "まだまだ先へ", "Further, further on"],
+       [133.97, "風を追いかけ", "Chasing the wind"],
+       [135.74, "知らない街へ", "To towns unknown"],
+       [137.44, "心のままで", "Just as my heart is"]
+      ],
+      [
+       [139.43, "まだまだ行ける", "We can still go further"],
+       [140.52, "夢は続いてる", "The dream goes on"],
+       [141.77, "この空の下", "Underneath this sky"],
+       [142.81, "自由を歌う", "We sing of freedom"]
+      ],
+      [
+       [143.73, "終わらない旅", "A journey without end"],
+       [145.58, "まだ見ぬ道", "A road not yet seen"],
+       [146.69, "明日を迎えに", "Off to meet tomorrow"],
+       [148.45, "走り続ける", "We keep on running"]
+      ],
+      [
+       [151.32, "いつか歳を重ねても", "Even as the years pile up someday"],
+       [153.02, "あの日の夢を忘れずに", "Never forgetting the dream of that day"],
+       [154.57, "世界はまだ広いから", "Because the world is still so wide"],
+       [156.24, "新しい朝を迎えに", "Off to meet a brand new morning"]
+      ],
+      [
+       [158.02, "まだ終わらない", "It's not over yet"],
+       [159.81, "まだ止まらない", "Not stopping yet"],
+       [161.58, "まだ知らない", "Still unknown to us"],
+       [163.36, "世界が待ってる", "A world is waiting"]
+      ],
+      [
+       [165.03, "まだまだ先へ", "Further, further on"],
+       [166.53, "風を追いかけ", "Chasing the wind"],
+       [168.31, "知らない街へ", "To towns unknown"],
+       [169.99, "心のままで", "Just as my heart is"]
+      ],
+      [
+       [171.99, "まだまだ行ける", "We can still go further"],
+       [173.08, "夢は続いてる", "The dream goes on"],
+       [174.28, "この空の下", "Underneath this sky"],
+       [175.28, "自由を歌う", "We sing of freedom"]
+      ],
+      [
+       [176.28, "終わらない旅", "A journey without end"],
+       [178.07, "まだ見ぬ道", "A road not yet seen"],
+       [179.25, "明日を迎えに", "Off to meet tomorrow"],
+       [180.99, "走り続ける", "We keep on running"]
+      ],
+      [
+       [189.12, "まだ見ぬ道", "A road not yet seen"],
+       [190.27, "終わらない旅", "A journey without end"]
+      ],
+      [
+       [197.24, "行こう", "Let's go"]
+      ]
+     ]
+    },
+    {
+     "title": "消えない火",
+     "en": "Unextinguished Flame",
+     "blend": "Low rap and a soaring duet",
+     "file": "06-unextinguished-flame.mp3",
+     "seconds": 272.7,
+     "suno": "4d908d8a-983e-43d6-b6c7-7c0386ae0857",
+     "lyrics": [
+      [
+       [11.15, "消えない火が", "A flame that won't go out"],
+       [13.54, "胸の奥で揺れている", "Is flickering deep in my chest"],
+       [16.27, "離れたいのに", "Though I want to leave"],
+       [18.31, "まだ君を探している", "I'm still searching for you"]
+      ],
+      [
+       [22.3, "また同じ夜、また同じ喧嘩", "The same night again, the same fight again"],
+       [24.97, "言葉を選べず重ねた失敗", "Couldn't choose my words, mistakes piled up"],
+       [27.73, "伝えたいことは山ほどあるのに", "There's a mountain of things I want to say"],
+       [30.32, "口を開けば傷つけるばかり", "But when I open my mouth, I only hurt you"]
+      ],
+      [
+       [32.82, "強がることで守ったプライド", "The pride I guarded by acting tough"],
+       [35.53, "気づけば二人の距離だけが倍増", "Before I knew, only our distance had doubled"],
+       [38.48, "君の涙に気づかないふり", "Pretending not to notice your tears"],
+       [40.74, "本当は怖かった、一人になる日", "Truth is I feared the day I'd be alone"]
+      ],
+      [
+       [43.83, "あの日の写真、笑ってる二人", "That day's photo, the two of us smiling"],
+       [45.96, "戻れない時間、増えていく痛み", "Time we can't return to, pain that keeps growing"],
+       [48.62, "愛してるなんて簡単な言葉", "Words as simple as \"I love you\""],
+       [51.34, "言えないままで迎えた朝", "Still unsaid when the morning came"]
+      ],
+      [
+       [53.72, "自分の弱さを隠すため", "Just to hide my own weakness"],
+       [56.08, "君の優しさに甘えてたね", "I leaned on your kindness, didn't I"],
+       [58.71, "謝れば済むと思っていた", "I thought saying sorry would settle it"],
+       [61.24, "そのたび君を遠ざけていた", "And each time I pushed you further away"]
+      ],
+      [
+       [64.43, "何度も信じようとした", "Time and again I tried to believe"],
+       [67.0, "何度も手を伸ばしていた", "Time and again I reached out my hand"],
+       [69.25, "だけど君のその沈黙が", "But that silence of yours"],
+       [71.74, "私の心を遠ざけた", "Pushed my heart far away"]
+      ],
+      [
+       [75.08, "消えない火が胸を照らす", "A flame that won't go out lights my chest"],
+       [77.59, "君の名前をまだ呼んでいる", "I'm still calling out your name"],
+       [80.29, "抱きしめた記憶も", "The memories I held tight"],
+       [82.99, "こぼれ落ちた涙も", "And the tears that spilled down"],
+       [85.24, "すべてが今も残っている", "All of it still remains even now"]
+      ],
+      [
+       [90.69, "愛してるだけじゃ足りなくて", "Just loving you isn't enough"],
+       [93.43, "それでも忘れられなくて", "And still I can't forget"],
+       [95.8, "二人で描いた未来が", "Before the future we drew together"],
+       [98.26, "灰になるその前に", "Turns into ashes"]
+      ],
+      [
+       [101.22, "もう一度だけ", "Just one more time"],
+       [103.82, "本当の声を聞かせて", "Let me hear your true voice"]
+      ],
+      [
+       [106.32, "分かってる、言い訳ばかり", "I know, it's nothing but excuses"],
+       [108.37, "変わると言って変われない毎日", "Days of saying I'll change and never changing"],
+       [111.03, "過去の傷を盾にして", "Using old wounds as a shield"],
+       [113.11, "君の気持ちを置き去りにして", "Leaving your feelings behind"]
+      ],
+      [
+       [115.89, "勝ち負けなんて意味がないのに", "Though winning or losing means nothing"],
+       [118.41, "正しさばかり求めてたのに", "Though all I ever sought was being right"],
+       [120.91, "最後に残った静かな部屋", "What was left at the end, a quiet room"],
+       [123.48, "そこで初めて気づいた答え", "There I first noticed the answer"]
+      ],
+      [
+       [125.92, "君が欲しかったのは完璧じゃない", "What you wanted wasn't perfection"],
+       [128.64, "高価な物でも約束じゃない", "Not expensive things, not promises"],
+       [131.39, "疲れた夜に隣にいること", "But being beside you on weary nights"],
+       [133.97, "逃げずに心を伝えること", "And sharing my heart without running away"]
+      ],
+      [
+       [136.44, "時間を戻せるわけじゃない", "It's not as if I can turn back time"],
+       [139.01, "消したい記憶も消せやしない", "Memories I'd erase won't be erased"],
+       [141.51, "だから今度は言葉じゃなく", "So this time, not with words"],
+       [143.78, "小さな一歩で示していく", "I'll show you with one small step"]
+      ],
+      [
+       [146.93, "でも君がもう戻らないなら", "But if you're not coming back anymore"],
+       [149.31, "その選択も受け止めるから", "I'll accept that choice as well"],
+       [152.07, "愛することが自由なら", "If loving is a freedom"],
+       [154.56, "君の明日を縛りたくないから", "I don't want to tie down your tomorrow"]
+      ],
+      [
+       [158.28, "優しい言葉が欲しかった", "I wanted gentle words"],
+       [160.76, "ただ隣で笑いたかった", "I just wanted to laugh beside you"],
+       [163.18, "失くしたものを数えるより", "Rather than counting what I've lost"],
+       [165.52, "今の君を信じたかった", "I wanted to believe in who you are now"]
+      ],
+      [
+       [168.98, "消えない火が胸を照らす", "A flame that won't go out lights my chest"],
+       [171.52, "君の名前をまだ呼んでいる", "I'm still calling out your name"],
+       [174.21, "抱きしめた記憶も", "The memories I held tight"],
+       [176.91, "こぼれ落ちた涙も", "And the tears that spilled down"],
+       [179.15, "すべてが今も残っている", "All of it still remains even now"]
+      ],
+      [
+       [184.55, "愛してるだけじゃ足りなくて", "Just loving you isn't enough"],
+       [187.36, "それでも忘れられなくて", "And still I can't forget"],
+       [189.73, "二人で描いた未来が", "Before the future we drew together"],
+       [192.19, "灰になるその前に", "Turns into ashes"]
+      ],
+      [
+       [194.72, "傷つけたことは消せない", "I can't erase the hurt I caused"],
+       [196.66, "昨日の自分には戻れない", "I can't go back to yesterday's me"],
+       [199.1, "もう悲しい嘘はいらない", "I don't need sad lies anymore"],
+       [202.28, "本当の君を知りたい", "I want to know the real you"]
+      ],
+      [
+       [204.92, "約束だけじゃ意味がない", "Promises alone mean nothing"],
+       [206.93, "変わるなら今しかない", "If I'm to change, it's now or never"],
+       [209.17, "愛することが苦しいなら", "If loving is painful"],
+       [211.46, "離れる勇気も必要だから", "We need the courage to part as well"]
+      ],
+      [
+       [214.88, "それでも伝えたい、この気持ち", "Still I want to tell you how I feel"],
+       [217.19, "それでも忘れない、あの日", "Still I won't forget that day"],
+       [219.8, "失くした時間を越えて", "Going beyond the time we lost"],
+       [221.77, "新しい朝を迎えて", "Greeting a brand new morning"]
+      ],
+      [
+       [226.28, "消えない火が胸を照らす", "A flame that won't go out lights my chest"],
+       [228.88, "君の名前をまだ呼んでいる", "I'm still calling out your name"],
+       [231.03, "もう逃げない、もう隠さない", "I won't run anymore, won't hide anymore"],
+       [233.15, "過去の自分に負けたくない", "I don't want to lose to my past self"]
+      ],
+      [
+       [235.57, "抱きしめた記憶も", "The memories I held tight"],
+       [237.61, "こぼれ落ちた涙も", "And the tears that spilled down"],
+       [239.63, "いつか優しさに変わるように", "May they turn into kindness someday"]
+      ],
+      [
+       [241.67, "君の未来を奪いたくない", "I don't want to steal your future"],
+       [243.91, "愛した日々を嘘にしたくない", "I don't want to make our days of love a lie"],
+       [246.23, "たとえ違う道を選んでも", "Even if we choose different roads"],
+       [249.5, "あの日の愛は消えないから", "The love of that day won't go out"]
+      ],
+      [
+       [252.43, "消えない火を抱きしめて", "Holding tight the flame that won't go out"],
+       [255.1, "それぞれの明日へ", "On to our separate tomorrows"]
+      ],
+      [
+       [257.7, "消えない火が", "A flame that won't go out"],
+       [259.06, "胸の奥で揺れている", "Is flickering deep in my chest"]
+      ],
+      [
+       [262.17, "さよならじゃなく", "Not goodbye"],
+       [266.48, "ありがとう", "But thank you"]
+      ]
+     ]
+    },
+    {
+     "title": "道化師",
+     "en": "The Jester",
+     "blend": "Jazz hip-hop and electro-swing",
+     "file": "07-the-jester.mp3",
+     "seconds": 197.3,
+     "suno": "6f933266-0263-43ca-a712-4a8fb3687421",
+     "lyrics": [
+      [
+       [2.4, "Ladies and gentlemen"],
+       [4.61, "種も仕掛けもございません", "No tricks up my sleeve, nothing to hide"],
+       [6.06, "ほんとに？", "Really?"]
+      ],
+      [
+       [14.87, "右手にジョーク、左手に嘘", "A joke in my right hand, a lie in my left"],
+       [16.68, "拍手があれば上出来でしょう", "If there's applause, I'd call that a success"],
+       [18.6, "転んだふりして笑いを取って", "I pretend to trip and get my laugh"],
+       [20.43, "都合の悪い話は放っといて", "And leave the awkward subjects alone"]
+      ],
+      [
+       [22.57, "深刻な顔は似合わない", "A serious face doesn't suit me"],
+       [24.31, "真面目な質問、答えたくない", "Serious questions, I'd rather not answer"],
+       [26.09, "悲劇も喜劇に早変わり", "Tragedy turns to comedy in a flash"],
+       [27.8, "笑ってしまえばこっちの勝ち", "Once you laugh, I've already won"]
+      ],
+      [
+       [29.92, "一枚、二枚、重ねる仮面", "One mask, two masks, layer on layer"],
+       [31.75, "客席からじゃ見えない場面", "A scene you can't see from the seats"],
+       [33.65, "本音は楽屋にしまったまま", "My real feelings stay locked in the dressing room"],
+       [35.31, "今夜も満員、さあ幕開けだ", "Full house again tonight, now raise the curtain"]
+      ],
+      [
+       [37.8, "はいはい、見事な話術ですね", "Yes, yes, what a way with words"],
+       [39.91, "でも肝心なことは言わないね", "But you never say the part that matters"],
+       [41.63, "右手のジョークも左手の嘘も", "The joke in your right hand, the lie in your left"],
+       [43.48, "隠したつもりで全部見えてるよ", "You think they're hidden, but I see it all"]
+      ],
+      [
+       [45.43, "笑わせるのは得意なくせに", "You're so good at making people laugh"],
+       [47.26, "笑われるのは苦手なんだね", "But you can't stand being laughed at"],
+       [49.11, "台本通りじゃつまらない", "Sticking to the script is boring"],
+       [50.75, "一度くらい素顔を見せなさい", "Show me your real face, just for once"]
+      ],
+      [
+       [52.79, "拍手の数で測る価値", "Measuring your worth by the applause"],
+       [54.42, "そんな計算、もうおしまい", "That kind of math ends here"],
+       [56.26, "観客が帰ったそのあとで", "After the audience has all gone home"],
+       [58.07, "君は誰に笑いかけるの？", "Who is it that you smile for?"]
+      ],
+      [
+       [61.68, "種も仕掛けもない夜に", "On a night with no tricks and nothing to hide"],
+       [64.7, "仮面を外して踊りましょう", "Let's take off our masks and dance"],
+       [68.02, "そんな簡単に言うなよ", "Don't say it like it's that easy"]
+      ],
+      [
+       [69.62, "上手に笑えなくてもいい", "It's okay if you can't smile that well"],
+       [71.25, "間違えたステップも音になる", "Even a wrong step becomes music"],
+       [73.09, "じゃあ次は君の番だろう？", "Then it must be your turn next, right?"],
+       [75.03, "さあ、踊ろう", "Come on, let's dance"]
+      ],
+      [
+       [91.76, "君だってなかなかの役者じゃない？", "Aren't you quite the actor yourself?"],
+       [93.67, "おっと、話をそらさない", "Whoa, don't change the subject"],
+       [95.46, "笑顔の裏まで読めるのかい？", "So you can read what's behind a smile?"],
+       [97.31, "君ほど分かりやすくはない", "I'm not as easy to read as you"]
+      ],
+      [
+       [99.12, "人生なんて即興劇", "Life is just an improvised play"],
+       [100.63, "なら台本なんて必要ない", "Then there's no need for a script"],
+       [102.45, "失敗したら？", "And if I fail?"],
+       [103.25, "笑えばいい", "Then just laugh"]
+      ],
+      [
+       [104.08, "それじゃ僕と変わらない", "Then you're no different from me"],
+       [105.63, "違うよ、笑って逃げるんじゃない", "No, I don't mean laughing to run away"]
+      ],
+      [
+       [110.33, "最後の客が席を立つ", "The last guest rises from their seat"],
+       [111.97, "足音だけが廊下に響く", "Only footsteps echo down the hall"],
+       [113.81, "幕が下りたら何を話そう", "What shall we talk about once the curtain falls?"],
+       [115.64, "もう笑わせなくてもいいのかな", "Is it okay not to make them laugh anymore?"]
+      ],
+      [
+       [117.9, "何も演じなくていい", "You don't have to play a part"],
+       [119.43, "何も証明しなくていい", "You don't have to prove a thing"],
+       [121.09, "拍手の聞こえない場所で", "In a place where no applause can reach"],
+       [123.02, "君の話を聞かせて", "Let me hear your story"]
+      ],
+      [
+       [128.49, "種も仕掛けもない夜に", "On a night with no tricks and nothing to hide"],
+       [131.43, "仮面を外して踊りましょう", "Let's take off our masks and dance"],
+       [134.69, "今夜は台本なしで行こう", "Tonight, let's go without a script"]
+      ],
+      [
+       [136.33, "上手に笑えなくてもいい", "It's okay if you can't smile that well"],
+       [137.9, "間違えたステップも音になる", "Even a wrong step becomes music"],
+       [139.89, "さあ、踊ろう", "Come on, let's dance"]
+      ],
+      [
+       [158.0, "種も仕掛けもございません", "No tricks up my sleeve, nothing to hide"],
+       [161.87, "今度は信じてあげる", "This time, I'll believe you"]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "title": "余韻",
+   "en": "What stays",
+   "line": "A voicemail, a blank margin and a photo that came out blurry.",
+   "scene": "after",
+   "songs": [
+    {
+     "title": "留守電",
+     "en": "After the Tone",
+     "blend": "Dub techno and prepared piano",
+     "file": "08-after-the-tone.mp3",
+     "seconds": 185.8,
+     "suno": "cafb7096-f463-419a-b036-8684efbc64c7",
+     "lyrics": [
+      [
+       [3.38, "もしもし", "Hello?"],
+       [7.44, "今、少しいいかな", "Do you have a minute right now?"]
+      ],
+      [
+       [27.86, "別に怒ってるわけじゃない", "It's not that I'm angry or anything"],
+       [29.71, "ただ少し納得できてない", "I just can't quite make sense of it"],
+       [31.69, "あの時君が言った言葉", "The words you said to me back then"],
+       [33.73, "僕にはうまく分からなかった", "I couldn't really understand them"]
+      ],
+      [
+       [35.96, "こっちの気持ちも考えて", "\"Think about how I feel, too\""],
+       [37.68, "なんて言うつもりはなかったね", "I never meant to say a thing like that"],
+       [39.67, "いや、違うな、そうじゃない", "No, that's wrong, that isn't it"],
+       [41.28, "また言い訳から始めてる", "I'm starting with excuses again"]
+      ],
+      [
+       [43.97, "いつからこんなに難しく", "Since when did it get this hard"],
+       [45.8, "普通に話せなくなったんだろう", "When did we lose the way we used to talk?"],
+       [47.92, "伝えたいことの半分も", "Not even half of what I want to say"],
+       [49.71, "伝わる前に消してしまおう", "I'll erase it before it reaches you"]
+      ],
+      [
+       [52.63, "何度も録って", "Recording again and again"],
+       [54.64, "何度も消して", "Erasing again and again"],
+       [56.69, "言葉が増えるほど", "The more the words pile up"],
+       [58.62, "遠くなっていく", "The further away you get"]
+      ],
+      [
+       [60.63, "本当はきっと", "The truth is, I'm sure"],
+       [62.92, "短い言葉で", "Just a few short words"],
+       [64.47, "伝えられること", "Could say it all"],
+       [66.48, "分かっているのに", "Even though I know that"]
+      ],
+      [
+       [84.36, "もしもし、さっきのは忘れて", "Hello? Forget that last message"],
+       [86.3, "今度はちゃんと最後まで", "This time I'll get to the end"],
+       [88.1, "責めたいわけじゃなかったんだ", "I never wanted to blame you"],
+       [90.03, "ただ話を聞いてほしかった", "I only wanted you to listen"]
+      ],
+      [
+       [92.29, "忙しいのも分かってる", "I know that you're busy"],
+       [93.94, "それぞれ事情もあるって知ってる", "I know we all have our own things going on"],
+       [96.06, "なのに返事が来ない夜", "And yet on nights with no reply"],
+       [97.7, "勝手な想像ばかりしてる", "I just let my imagination run wild"]
+      ],
+      [
+       [100.31, "自分でも面倒だと思う", "Even I think I'm a lot to deal with"],
+       [104.19, "言わなくていいことまで言う", "I say even the things I don't need to say"],
+       [107.88, "残しておきたい言葉だけ", "If I choose only the words"],
+       [111.1, "選んでみたら何が残る？", "I want to keep, what will remain?"]
+      ],
+      [
+       [117.12, "何度も録って", "Recording again and again"],
+       [119.19, "何度も消して", "Erasing again and again"],
+       [121.17, "言葉が減るほど", "The more the words fall away"],
+       [123.1, "近づいていく", "The closer I get"]
+      ],
+      [
+       [125.18, "本当はきっと", "The truth is, I'm sure"],
+       [127.41, "短い言葉で", "Just a few short words"],
+       [129.04, "伝えられること", "Could say it all"],
+       [130.97, "分かっているから", "Because I know that"]
+      ],
+      [
+       [148.68, "会いたかった", "I wanted to see you"],
+       [150.14, "それだけだった", "That was all it was"],
+       [152.11, "声が聞きたかった", "I wanted to hear your voice"],
+       [154.14, "それだけだった", "That was all it was"]
+      ],
+      [
+       [156.01, "もう返事はいらない", "\"You don't have to reply anymore\""],
+       [158.24, "なんて嘘だった", "That was a lie"],
+       [160.43, "でも無理に答えてほしい", "But it's not as if I wanted"],
+       [162.29, "わけじゃなかった", "To force an answer out of you"]
+      ],
+      [
+       [166.28, "久しぶり", "It's been a while"],
+       [170.08, "元気にしてる？", "Have you been well?"],
+       [174.35, "会いたいな", "I want to see you"],
+       [182.89, "またね", "See you"]
+      ]
+     ]
+    },
+    {
+     "title": "余白",
+     "en": "Room in the Margin",
+     "blend": "A soul waltz with vibraphone",
+     "file": "09-room-in-the-margin.mp3",
+     "seconds": 181.4,
+     "suno": "cbacb8fb-afa5-41eb-8d78-b21ab657cd96",
+     "lyrics": [
+      [
+       [10.52, "余白に", "In the margin"],
+       [12.39, "ひとこと", "Just one word"]
+      ],
+      [
+       [22.83, "借りた本の最後のページ", "The last page of the book I borrowed"],
+       [25.85, "返せないまま過ぎた季節", "Seasons went by and I never gave it back"],
+       [29.63, "読み終えたのはずっと前", "I finished reading it long ago"],
+       [32.75, "返す理由を探してばかり", "I just keep looking for a reason to return it"]
+      ],
+      [
+       [37.16, "あの日の喧嘩、些細なきっかけ", "Our fight that day, over something so small"],
+       [39.38, "謝るはずが増えてく言い訳", "I meant to say sorry, but the excuses piled up"],
+       [41.74, "正しさだけを並べた結果", "All I did was line up why I was right"],
+       [44.03, "大事な言葉が行方不明だ", "And the words that mattered went missing"]
+      ],
+      [
+       [51.43, "鉛筆握って書いては消して", "Gripping a pencil, I write and erase"],
+       [53.92, "消した跡だけ濃くなって", "Only the erased marks keep getting darker"],
+       [55.91, "きれいな文章はいらないね", "It doesn't need to be beautiful writing"],
+       [58.86, "余白に残した「ごめんね」", "I left an \"I'm sorry\" in the margin"]
+      ],
+      [
+       [66.36, "言葉にならない気持ちなら", "If a feeling won't turn into words"],
+       [70.43, "無理に埋めなくてもいい", "You don't have to force it to fill the space"],
+       [74.17, "書きかけのままの余白に", "If in this margin, still half-written"],
+       [77.53, "まだ続きがあるのなら", "There's still more to come"]
+      ],
+      [
+       [81.32, "答えを急がなくていい", "You don't have to rush an answer"],
+       [84.94, "静かな時間も言葉になる", "Quiet time can turn into words too"],
+       [88.94, "最後のページを閉じる前に", "Before you close the final page"],
+       [93.02, "少しだけ場所を残して", "Leave just a little room"]
+      ],
+      [
+       [97.41, "返した本がまた戻ってきた", "The book I returned came back to me again"],
+       [99.63, "知らない付箋が一枚増えた", "With one new sticky note I'd never seen"],
+       [101.94, "書いた言葉のすぐ隣には", "Right beside the words I'd written"],
+       [104.26, "君の文字で「読んだよ」とあった", "In your handwriting, it said \"I read it\""]
+      ],
+      [
+       [107.47, "許すとか許さないとか", "To forgive or not to forgive"],
+       [109.37, "簡単に決める話じゃないか", "I guess that's not so easily decided"],
+       [111.61, "だけど返事があったこと", "But the fact that you wrote back"],
+       [113.44, "それだけで少し息ができた", "That alone let me breathe a little"]
+      ],
+      [
+       [115.79, "次のページはないけれど", "There isn't another page after this"],
+       [117.64, "僕らの話はまだ終わらない", "But our story isn't over yet"],
+       [119.96, "空いたところに何を書こう", "What should I write in the empty space?"],
+       [122.35, "今度は消さずに残そう", "This time I'll leave it, and not erase"]
+      ],
+      [
+       [127.64, "言葉にならない気持ちなら", "If a feeling won't turn into words"],
+       [131.62, "無理に埋めなくてもいい", "You don't have to force it to fill the space"],
+       [135.37, "書きかけのままの余白に", "If in this margin, still half-written"],
+       [138.74, "まだ続きがあるのなら", "There's still more to come"]
+      ],
+      [
+       [142.51, "答えを急がなくていい", "You don't have to rush an answer"],
+       [146.06, "静かな時間も言葉になる", "Quiet time can turn into words too"],
+       [150.13, "最後のページを閉じる前に", "Before you close the final page"],
+       [154.13, "少しだけ場所を残して", "Leave just a little room"]
+      ],
+      [
+       [157.93, "書き直せない昨日があって", "There's a yesterday we can't rewrite"],
+       [160.01, "書き足せる明日があって", "There's a tomorrow we can add to"],
+       [161.82, "空白だって意味があって", "Even the blank space has a meaning"],
+       [163.83, "二人の言葉が並んで", "And our words sit side by side"]
+      ],
+      [
+       [166.39, "まだ終わりじゃない", "It's not over yet"],
+       [169.05, "余白があるから", "Because there's room in the margin"]
+      ],
+      [
+       [172.45, "余白に", "In the margin"],
+       [174.31, "ひとこと", "Just one word"],
+       [176.4, "ありがとう", "Thank you"]
+      ]
+     ]
+    },
+    {
+     "title": "ブレたやつがいい",
+     "en": "The Blurry One",
+     "blend": "Shamisen and electronic pop",
+     "file": "10-the-blurry-one.mp3",
+     "seconds": 176.9,
+     "suno": "02cd7ba3-5cfd-4037-9f87-0b85e3b943d0",
+     "lyrics": [
+      [
+       [17.63, "カーテン外した 六畳一間", "Curtains taken down in a tiny one-room flat"],
+       [19.94, "手をたたいたら やけに響いた", "I clapped my hands and it echoed like crazy"],
+       [22.09, "「ここで歌えば よかったな」", "\"We should've sung in here\""],
+       [23.94, "「今さらかよ」って みんなで笑った", "\"Now you tell us?\" and we all laughed"]
+      ],
+      [
+       [26.4, "春の花見も 真夏の海も", "Spring cherry blossoms, the midsummer sea"],
+       [28.57, "年末にみんなで 囲んだ鍋も", "The hot pot we all shared at the year's end"],
+       [30.77, "何百枚も 撮ってきたけど", "I've taken hundreds of photos, but"],
+       [32.78, "僕が写ってるのは ほとんどない", "There are hardly any with me in them"]
+      ],
+      [
+       [35.13, "「じゃあ最後に 一枚撮るよ」", "\"Okay, I'll take one last picture\""],
+       [37.61, "いつものように カメラを構えたら", "I raised the camera like I always do"],
+       [39.88, "「おい、お前も はいれよ」って", "\"Hey, you get in here too,\" they said"],
+       [41.75, "みんなが少しずつ 横にずれた", "And everyone shuffled over a little"]
+      ],
+      [
+       [44.05, "段ボールに カメラを置いて", "I set the camera on a cardboard box"],
+       [46.24, "十秒あれば 余裕だろ", "Ten seconds should be plenty"],
+       [48.51, "あと一秒だけ", "Just one more second"],
+       [50.38, "待って、待って！", "Wait, wait!"]
+      ],
+      [
+       [52.6, "ブレたやつがいい", "I like the blurry one"],
+       [54.84, "ブレたやつがいい", "I like the blurry one"],
+       [56.8, "この一枚だけ", "In this one photo alone"],
+       [58.57, "笑い声がする", "I can hear us laughing"]
+      ],
+      [
+       [61.52, "誰もレンズを", "Nobody's looking"],
+       [63.66, "見てないけど", "At the lens, but"],
+       [65.96, "ブレたやつがいい", "I like the blurry one"],
+       [67.65, "これがいちばんいい", "This one's the best of all"],
+       [78.2, "これがいちばんいい", "This one's the best of all"]
+      ],
+      [
+       [88.54, "靴下ですべって 宙に浮く僕", "Me in midair, slipping in my socks"],
+       [90.83, "とっさに僕の 袖をつかむ君", "You, grabbing my sleeve on reflex"],
+       [93.05, "助ける気ゼロの 後ろの二人", "The two in back with no intention of helping"],
+       [95.21, "腹を抱えて ほぼ写ってない", "Doubled over laughing, barely in the shot"]
+      ],
+      [
+       [97.47, "二枚目は ちゃんと並んでる", "In the second, we're lined up properly"],
+       [99.41, "三枚目は ちゃんと笑ってる", "In the third, we're smiling properly"],
+       [101.71, "四枚目なんて 完璧じゃん", "And the fourth one's just perfect"],
+       [103.97, "で、どれ送ろっか？", "So, which one should I send?"]
+      ],
+      [
+       [105.88, "ブレたやつがいい", "I like the blurry one"],
+       [108.04, "ブレたやつがいい", "I like the blurry one"],
+       [109.94, "この一枚だけ", "In this one photo alone"],
+       [111.77, "笑い声がする", "I can hear us laughing"]
+      ],
+      [
+       [114.72, "誰もレンズを", "Nobody's looking"],
+       [116.85, "見てないけど", "At the lens, but"],
+       [119.08, "ブレたやつがいい", "I like the blurry one"],
+       [120.78, "これがいちばんいい", "This one's the best of all"]
+      ],
+      [
+       [123.52, "あれから三度目の 引っ越し", "My third time moving since that day"],
+       [127.81, "カーテンはまだ 箱の中", "The curtains are still in their box"],
+       [132.28, "手をたたいたら やけに響いた", "I clapped my hands and it echoed like crazy"]
+      ],
+      [
+       [136.64, "今度は 歌ってみた", "This time, I tried singing"]
+      ],
+      [
+       [141.0, "ブレたやつがいい", "I like the blurry one"],
+       [143.23, "ブレたやつがいい", "I like the blurry one"],
+       [145.13, "この一枚だけ", "In this one photo alone"],
+       [146.89, "笑い声がする", "I can hear us laughing"]
+      ],
+      [
+       [149.8, "ブレたやつがいい", "I like the blurry one"],
+       [151.7, "これがいちばんいい", "This one's the best of all"],
+       [154.16, "レンズの向こうで", "On the other side of the lens"]
+      ],
+      [
+       [157.5, "僕も笑ってる", "I'm laughing too"]
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
