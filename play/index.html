@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects &amp; Play — John-cade, Study Hall and JohnBox | John F. Villanueva</title>
-<meta name="description" content="Play John-cade browser games, practice in Study Hall and explore John F. Villanueva’s original music in JohnBox.">
+<title>Projects &amp; Play — John-cade, Study Hall and music | John F. Villanueva</title>
+<meta name="description" content="Play John-cade browser games, practice in Study Hall and listen to John F. Villanueva’s original albums.">
 <link rel="canonical" href="https://johnfvillanueva.com/play/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="John F. Villanueva | Banking &amp; Finance | Technology &amp; Games | Languages &amp; Culture">
@@ -27,13 +27,16 @@
 <link rel="stylesheet" href="/assets/v27/site.css">
 <script defer src="/assets/v27/site.js"></script>
 <style>
-.music-door { grid-column: 1/-1; background: linear-gradient(112deg,#18172a 40%,#63344a); color: #fff6e6; grid-template-columns: 1fr auto; align-items: center; align-content: center; }
-.music-door .kicker, .music-door h2 em { color: #ffcb85; }
-.music-door h2 { margin: .5rem 0; font-size: var(--step-2); }
-.music-door h2 em { font-size: .8em; }
-.music-door img { display: inline-block; border-radius: .25rem; vertical-align: middle; transform: rotate(-6deg); box-shadow: 0 6px 15px #09091780; }
-.music-door img + img { transform: rotate(6deg); margin-left: -1.5rem; }
-@media(max-width: 42rem) { .music-door { grid-template-columns: 1fr; gap: 1rem; } .music-door img { width: 5rem; } }
+.music-door { grid-column: 1/-1; background: linear-gradient(112deg,#18172a 40%,#63344a); color: #fff6e6; gap: 1.25rem; align-content: center; }
+.music-door:hover { transform: none; }
+.music-door .kicker { color: #ffcb85; }
+.music-door h2 { margin: .5rem 0 0; font-size: var(--step-2); }
+.music-door .albums { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.music-door .albums a { display: flex; align-items: center; gap: 1rem; padding: .75rem; border-radius: .6rem; background: #ffffff12; color: inherit; text-decoration: none; }
+.music-door .albums a:hover { background: #ffffff24; }
+.music-door img { flex: none; width: 6rem; height: 6rem; border-radius: .25rem; box-shadow: 0 6px 15px #09091780; }
+.music-door b { display: block; font-size: 1.15rem; }
+@media(max-width: 42rem) { .music-door .albums { grid-template-columns: 1fr; } .music-door img { width: 4.5rem; height: 4.5rem; } }
 </style>
 </head>
 <body>
@@ -48,7 +51,7 @@
 <div class="menu-sheet" id="play--site-menu">
 <div class="nav-links" id="play--primary-links">
 <a href="/work.html" data-desc="Banking, education, and credentials">Work</a>
-<a href="/play/" aria-current="page" data-desc="John-cade, Study Hall and JohnBox">Projects &amp; Play</a>
+<a href="/play/" aria-current="page" data-desc="John-cade, Study Hall and music">Projects &amp; Play</a>
 <a href="/life.html" data-desc="Photos, Japanese, gaming, family">Life</a>
 <a href="/timeline.html" data-desc="Jobs, classes, and projects by year">Timeline</a>
 <a class="nav-cta" href="/contact.html" data-desc="Send a note or connect on LinkedIn">Contact</a>
@@ -56,7 +59,7 @@
 <div class="menu-extras">
 <p class="kicker">Here to play?</p>
 <div class="quick-play">
-<a href="/play/johnbox/">JohnBox <span>Music ↗</span></a>
+<a href="/play/chasing-tomorrow/">Chasing Tomorrow <span>Listen ↗</span></a>
 <a href="/play/coin-drop/">Coin Drop <span>Play ↗</span></a>
 <a href="/play/manila/">The Siege of Manila: 1574 <span>Play ↗</span></a>
 <a href="/play/dino-kart-racer-2/">Dino-Kart Racer 2 <span>Race ↗</span></a>
@@ -76,7 +79,7 @@
 <section class="entrance-hero">
 <div class="wrap">
 <h1>Projects <em>&amp; Play</em></h1>
-<p class="lead" style="margin-top:1.25rem">I built John-cade for the games I want to play, Study Hall for the things I want to practice, and JohnBox for the music I create.</p>
+<p class="lead" style="margin-top:1.25rem">I built John-cade for the games I want to play, Study Hall for the things I want to practice, and album pages for the music I create.</p>
 <nav class="jump" aria-label="Jump straight in">
 <span>Jump straight in</span>
 <a class="j-cade" href="/play/coin-drop/">Coin Drop ↗</a>
@@ -84,7 +87,7 @@
 <a class="j-cade" href="/play/dino-kart-racer-2/">Dino-Kart Racer 2 ↗</a>
 <a class="j-cade" href="/dino-racers/">Dino Kart Racer ↗</a>
 <a class="j-hall" href="#play--kana-drill">Kana drill ↓</a>
-<a href="/play/johnbox/">JohnBox · Music ↗</a>
+<a href="#play--music">Music ↓</a>
 </nav>
 <div class="portal-split">
 <a class="portal-door cade" href="#play--john-cade">
@@ -97,17 +100,16 @@
 <span class="hall-mark">Study <u>Hall</u>.</span>
 <p>Practice languages, math, and science.</p>
 </a>
-<a class="portal-door music-door" href="/play/johnbox/" id="play--johnbox">
+<section class="portal-door music-door" id="play--music" aria-labelledby="play--music-title">
 <div>
   <span class="kicker">Original music</span>
-  <h2>JohnBox <em>— The Music Room</em></h2>
-  <p>Listen to <em>Chasing Tomorrow</em> and read the stories behind <span lang="ja">越境</span> — EKKYO.</p>
+  <h2 id="play--music-title">Albums by STARBURNER</h2>
 </div>
-<div aria-hidden="true">
-  <img width="120" height="120" loading="lazy" src="/play/johnbox/chasing-tomorrow.jpg" alt="">
-  <img width="120" height="120" loading="lazy" src="/play/johnbox/ekkyo.jpg" alt="">
+<div class="albums">
+  <a href="/play/chasing-tomorrow/"><img width="120" height="120" loading="lazy" src="/play/chasing-tomorrow/art/cover-small.webp" alt=""><span><b>Chasing Tomorrow</b> 15 songs with lyrics</span></a>
+  <a href="https://suno.com/album/ba536bff-4cc2-46e2-b521-eae85437e033" target="_blank" rel="noopener noreferrer"><img width="120" height="120" loading="lazy" src="/assets/ekkyo-cover.webp" alt=""><span><b><span lang="ja">越境</span> EKKYO</b> 10 songs on Suno ↗</span></a>
 </div>
-</a>
+</section>
 </div>
 </div>
 </section>
@@ -264,7 +266,7 @@
 <p>Banking, Japanese, and the games and study tools I build.</p>
 </div>
 <div><h2>Professional</h2><ul><li><a href="/work.html">Work</a></li><li><a href="/timeline.html">Timeline</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
-<div><h2>Projects &amp; Play</h2><ul><li><a href="/play/">Projects &amp; Play</a></li><li><a href="/play/john-cade/">John-cade</a></li><li><a href="/play/study-hall/">Study Hall</a></li><li><a href="/play/johnbox/">JohnBox · Music</a></li><li><a href="/play/coin-drop/">Coin Drop</a></li><li><a href="/play/manila/">The Siege of Manila: 1574</a></li><li><a href="/play/dino-kart-racer-2/">Dino-Kart Racer 2</a></li><li><a href="/dino-racers/">Dino Kart Racer</a></li></ul></div>
+<div><h2>Projects &amp; Play</h2><ul><li><a href="/play/">Projects &amp; Play</a></li><li><a href="/play/john-cade/">John-cade</a></li><li><a href="/play/study-hall/">Study Hall</a></li><li><a href="/play/chasing-tomorrow/">Chasing Tomorrow · Album</a></li><li><a href="/play/coin-drop/">Coin Drop</a></li><li><a href="/play/manila/">The Siege of Manila: 1574</a></li><li><a href="/play/dino-kart-racer-2/">Dino-Kart Racer 2</a></li><li><a href="/dino-racers/">Dino Kart Racer</a></li></ul></div>
 <div><h2>Personal</h2><ul><li><a href="/life.html">Life</a></li><li><a href="/about.html">About me</a></li><li><a href="https://www.linkedin.com/in/johnfvillanueva/" rel="noopener noreferrer" target="_blank">LinkedIn ↗</a></li></ul></div>
 </div>
 <div class="legal"><span>© <span data-current-year>2026</span> John F. Villanueva</span><span>Opinions here are my own. Nothing on this site is financial advice.</span></div>
