@@ -8,6 +8,8 @@
 :root {
   --night: #0b080a;
   --panel: linear-gradient(90deg, rgba(11, 8, 10, .7), rgba(11, 8, 10, .92) 12% 88%, rgba(11, 8, 10, .7));
+  --sheet: rgba(11, 8, 10, .9);
+  --lyrics-sheet: linear-gradient(rgba(11, 8, 10, .74), rgba(15, 9, 11, .82) 40%, rgba(32, 9, 14, .9));
   --raised: rgba(242, 228, 207, .08);
   --line: rgba(242, 228, 207, .17);
   --ink: #f6ead8;
@@ -71,14 +73,18 @@ footer p:first-child { font: italic 700 22px/1.3 var(--body); }
 .live .lyric.now .lyric-en { color: #ffb0ae; }
 
 @media (max-width: 760px) {
-  .page { background: linear-gradient(rgba(11, 8, 10, .12), rgba(11, 8, 10, .35) 250px, rgba(11, 8, 10, .92) 560px); }
-  .top { text-shadow: 0 1px 8px #0b080a; }
-  h1 { justify-items: center; }
-  h1 [lang] { font-size: 84px; }
-  h1 .roman { font-size: 26px; padding-left: .3em; }
+  .artist { margin-top: 14px; }
+  h1 { justify-items: center; gap: 10px; }
+  h1 [lang] { font-size: clamp(68px, 21vw, 92px); }
+  h1 .roman { font-size: 24px; padding-left: .3em; }
+  h1 .roman::after { margin-top: 12px; }
+  .chapters-nav a { align-content: start; }
   .chapters-nav .title-main { font-size: 21px; }
+  .chapters-nav .title-en { font-size: 13px; }
   .song-title { grid-template-columns: minmax(0, 1fr); gap: 1px; }
   .song-title .title-main { font-size: 23px; }
   .song-play { padding-block: 12px; }
-  .lyric-en { font-size: 15px; }
+  .song-time { margin-top: 2px; }
+  .lyric-en { font-size: 16px; }
+  #lyrics { background: var(--lyrics-sheet); }
 }
