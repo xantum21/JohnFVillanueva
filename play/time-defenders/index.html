@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Manila Bop: Time Defenders Demo</title>
+<meta name="description" content="Play the demo in your browser: carry dinosaur eggs home, free the Pack Mother, ride a mine cart, hold a castle gate, play golf on the moon, cross Shibuya and fly on wax wings. Controller, keyboard or touch.">
+<link rel="canonical" href="https://johnfvillanueva.com/play/time-defenders/">
+<meta property="og:url" content="https://johnfvillanueva.com/play/time-defenders/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Manila Bop: Time Defenders Demo">
+<meta property="og:description" content="Play the demo in your browser: carry dinosaur eggs home, free the Pack Mother, ride a mine cart, hold a castle gate, play golf on the moon, cross Shibuya and fly on wax wings. Controller, keyboard or touch.">
+<meta property="og:image" content="https://johnfvillanueva.com/play/time-defenders/cover.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23241b3d%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27none%27 stroke=%27%2338d6bb%27 stroke-width=%275%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b1440">
+<link rel="preload" href="fonts/grenze-gotisch-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/ui/style.css">
+</head>
+<body data-screen="load" data-device="keys">
+<canvas id="stage" aria-label="3D view of the game"></canvas>
+
+<div id="hud">
+  <div id="numbers" aria-hidden="true"></div><div id="danger"></div>
+  <div id="life">
+    <span class="pface big"><img id="heroface" alt="" hidden></span><b id="level">1</b>
+    <div class="bars"><div class="hpbar"><div id="hpghost" class="fill"></div><div id="hp" class="fill"></div><span id="hptext"></span></div><div class="xpbar"><div id="xp" class="fill"></div></div><ul id="arms"></ul></div>
+  </div>
+  <div id="mid">
+    <div id="job"><span id="jobicon"></span><p id="jobtext"></p><b id="jobcount"></b><b id="jobclock" hidden></b><div id="jobbar" hidden><div id="jobfill" class="fill"></div></div></div>
+    <ul id="chips" hidden></ul>
+    <div id="boss" hidden><span id="bossname"></span><div id="bossbars"><div><div class="fill"></div></div><div><div class="fill"></div></div><div><div class="fill"></div></div></div><ul id="bosscrystals" hidden></ul></div>
+    <p id="toast" hidden></p>
+  </div>
+  <div id="purseside">
+    <div id="coinbox"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="11" class="cut"/><path d="M24 18v12" class="cut"/></svg><b id="coins">0</b></div>
+    <ul id="ladlepips"></ul><b id="time" class="inrun">0:00</b>
+    <dl class="inhub"><div><dt>Ladles</dt><dd id="hubladles"></dd></div><div><dt>Jobs</dt><dd id="hubjobs"></dd></div></dl>
+    <button id="pausebtn" aria-label="Pause"></button>
+  </div>
+  <div id="marks" aria-hidden="true"></div>
+  <div id="spot" hidden><i></i><span id="spotfar"></span></div>
+  <div id="arrow" hidden><i id="arrowturn"></i><span id="arrowfar"></span></div>
+  <div id="prompt" hidden><div><span class="gl" data-gl="bonk"></span><b id="promptword"></b></div></div>
+  <div id="specialtip" class="inrun"><span id="specialring"></span><span id="specialicon"></span><b id="specialwait"></b><span class="stext"><span class="gl" data-gl="special"></span><span id="specialname"></span></span></div>
+  <div id="pad"><div id="padring"></div><div id="knob"></div></div>
+  <button id="slide" class="act"></button><button id="jump" class="act"></button><button id="special" class="act"></button><button id="bonk" class="act"></button>
+</div>
+<div id="bark" hidden aria-live="polite"><span class="pface" id="barkface"><img alt="" hidden></span><p><b id="barkname"></b><span id="barkwords"></span></p></div>
+
+<section id="title" class="screen">
+  <h1 class="logo"><span>Manila</span><span>Bop</span><small>Time Defenders</small></h1>
+  <div class="tfoot"><div id="titlemenu" class="list"></div>
+    <div id="titlesure" class="paper" hidden><p>Starting again erases your jobs, coins and heroes. Your options stay.</p><div class="list"><button class="item" data-f="no">Keep my game</button><button class="item" data-f="yes">Erase and start again</button></div></div></div>
+  <div id="titlehints"></div>
+</section>
+<section id="board" class="screen"></section>
+<section id="heroes" class="screen"></section>
+<section id="relics" class="screen"></section>
+<section id="quests" class="screen"></section>
+<section id="bench" class="screen"></section>
+<section id="choose" class="screen"></section>
+<section id="pause" class="screen"></section>
+<section id="results" class="screen"></section>
+<section id="join" class="screen"></section>
+<section id="defeat" class="screen"></section>
+<section id="options" class="screen"></section>
+<section id="credits" class="screen"></section>
+<section id="nogl" class="screen"><p>This browser could not start 3D graphics. Try opening the game in Chrome, Edge or Firefox.</p></section>
+
+<div id="talk" hidden>
+  <div class="shade"></div>
+  <div id="whol" class="who left" hidden><img alt=""></div><div id="whor" class="who right" hidden><img alt=""></div>
+  <div id="talkchoices" hidden></div>
+  <div id="talkbox"><b id="talkplate"></b><p id="talkwords" aria-live="polite"></p><span class="more"><span class="gl" data-gl="accept"></span><i></i></span></div>
+  <button id="talkskip" tabindex="-1"><i id="talkskipfill"></i><span class="gl" data-gl="back"></span><span>Hold to skip</span></button>
+</div>
+
+<div id="wipe"><canvas id="swirl"></canvas><div id="wipecard"><b id="wipetitle"></b><span id="wipesub"></span></div><div id="wipespin" class="up"></div></div>
+<div id="startup"><canvas width="32" height="18"></canvas><video src="video/startup.mp4" preload="auto" playsinline disablepictureinpicture></video></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
