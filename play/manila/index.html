@@ -90806,6 +90806,106 @@ const PadNotice = (() => {
   // Resuming is a decision to carry on with another device.
   UI.show = function (name) { show0.call(this, name); if (name === 'hud' && PadNotice.waiting) PadNotice.clear(); };
 }
+// The STARBURNER Studios startup. It stands alone so any game can use it:
+//   StarburnerStartup.play({src, volume, touch, prompt, done})
+// It always ends by calling done once: at the end of the film, on a second press, or when the film cannot play.
+// Browsers may hold back sound until the player presses something. Then it waits on a prompt, and that press starts it.
+const StarburnerStartup=(()=>{
+ const FADE=320,PATIENCE=4500,EVENTS=['keydown','pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click','dblclick','wheel','contextmenu'];
+ const CSS=`
+#starburner{position:fixed;inset:0;z-index:2147483647;background:#0b0f2e;overflow:hidden;cursor:pointer;opacity:1;transition:opacity ${FADE}ms linear;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#starburner.leaving{opacity:0}
+#starburner video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.78vh);height:auto;aspect-ratio:16/9;background:#0b0f2e}
+@media(min-aspect-ratio:182/100){#starburner video{-webkit-mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}}
+@media(max-aspect-ratio:173/100){#starburner video{-webkit-mask-image:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(#0000,#000 9%,#000 91%,#0000)}}
+#starburner button{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0 24px;border:0;background:#0b0f2e;color:#fde4bc;font:600 clamp(20px,3.4vmin,38px)/1.3 system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;outline:none}
+#starburner [hidden]{display:none}
+#starburner p{position:absolute;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0;color:#fde4bc;opacity:.6;font:500 clamp(13px,1.9vmin,20px)/1 system-ui,sans-serif;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){#starburner button span{animation:starburner-wait 1.6s ease-in-out infinite}@keyframes starburner-wait{50%{opacity:.45}}}`;
+ let show=null;
+ const now=()=>performance.now();
+ const padDown=()=>{try{return [...(navigator.getGamepads?.()||[])].some(g=>g?.connected&&g.buttons.some(b=>b.pressed))}catch{return false}};
+ function play({src,volume=1,touch=false,prompt=touch?'Tap to start':'Press any button to start',done=()=>{}}){
+  if(show)return false;
+  const box=document.createElement('div'),film=document.createElement('video');
+  if(typeof film.play!=='function'||!src){done();return false}
+  const style=document.createElement('style'),gate=document.createElement('button'),hint=document.createElement('p');
+  style.textContent=CSS;box.id='starburner';
+  film.src=src;film.preload='auto';film.playsInline=true;film.setAttribute('playsinline','');film.disablePictureInPicture=true;
+  film.volume=Math.min(1,Math.max(0,volume));film.setAttribute('aria-label','STARBURNER Studios');
+  gate.type='button';gate.innerHTML='<span></span>';gate.firstChild.textContent=prompt;gate.hidden=true;
+  hint.textContent=touch?'Tap to skip':'Press any button to skip';hint.hidden=true;
+  box.append(style,film,gate,hint);document.body.append(box);
+  const s=show={volume:film.volume,box,film,gate,hint,done,state:'start',moved:now(),at:0,pad:padDown(),raf:0,left:0,pressed:false};
+  film.addEventListener('ended',()=>leave(s));
+  film.addEventListener('error',()=>leave(s));
+  for(const e of EVENTS)window.addEventListener(e,input,{capture:true,passive:false});
+  document.addEventListener('visibilitychange',seen);
+  roll(s);s.raf=requestAnimationFrame(tick);
+  return true;
+ }
+ function roll(s,muted=false){
+  s.state='start';s.moved=now();s.gate.hidden=true;
+  s.film.muted=muted;
+  Promise.resolve(s.film.play()).then(()=>{if(show===s&&s.state==='start'){s.state='film';s.moved=now()}},error=>{
+   if(show!==s||s.state!=='start')return;
+   if(error?.name==='AbortError'&&document.hidden){s.state='film';return}
+   if(error?.name!=='NotAllowedError')return leave(s);
+   // A controller press does not count as permission for sound, so that film plays silently.
+   if(s.pressed&&!muted)return roll(s,true);
+   if(muted)return leave(s);
+   s.state='gate';s.gate.hidden=false;s.gate.focus?.({preventScroll:true});
+  });
+ }
+ function press(){
+  const s=show;if(!s)return;
+  if(s.state==='gate'){s.pressed=true;roll(s)}
+  else if(s.state==='film')leave(s);
+ }
+ // While it is up, no press reaches the game behind it. Browser shortcuts still work.
+ function input(e){
+  if(!show)return;
+  if(e.type==='keydown'&&(e.ctrlKey||e.metaKey||e.altKey||/^F\d+$/.test(e.key)))return;
+  e.stopImmediatePropagation();
+  if(e.type==='keydown'){
+   e.preventDefault();
+   if(e.repeat||['Shift','Control','Alt','Meta','CapsLock'].includes(e.key))return;
+   if(e.key==='Escape')leave(show);else press();
+  }else if(e.type==='click'){e.preventDefault();press()}
+  else if(e.type==='wheel'||e.type==='contextmenu')e.preventDefault();
+ }
+ function seen(){
+  const s=show;if(!s||s.state!=='film')return;
+  s.moved=now();
+  if(document.hidden)s.film.pause();else Promise.resolve(s.film.play()).catch(()=>leave(s));
+ }
+ function tick(){
+  const s=show;if(!s)return;
+  const t=now(),down=padDown();
+  if(down&&!s.pad)press();
+  s.pad=down;
+  if(s.film.currentTime!==s.at||document.hidden){s.at=s.film.currentTime;s.moved=t}
+  s.hint.hidden=!(s.state==='film'&&s.at>1&&s.at<4.2);
+  // A slow connection must never keep anyone out of the game.
+  if(['start','film'].includes(s.state)&&t-s.moved>PATIENCE)leave(s);
+  // Wait for the button to come up, so the skip does not also press something on the title.
+  if(s.state==='leaving')s.film.volume=s.volume*Math.max(0,1-(t-s.left)/FADE);
+  if(s.state==='leaving'&&t-s.left>=FADE&&(!down||t-s.left>1500))return end(s);
+  s.raf=requestAnimationFrame(tick);
+ }
+ function leave(s){
+  if(show!==s||s.state==='leaving')return;
+  s.state='leaving';s.left=now();s.gate.hidden=true;s.hint.hidden=true;s.box.classList.add('leaving');
+ }
+ function end(s){
+  show=null;cancelAnimationFrame(s.raf);
+  for(const e of EVENTS)window.removeEventListener(e,input,{capture:true});
+  document.removeEventListener('visibilitychange',seen);
+  s.film.pause();s.film.removeAttribute('src');s.film.load?.();s.box.remove();
+  s.done();
+ }
+ return {play,skip:()=>{if(show)leave(show)},active:()=>!!show,get state(){return show?.state||''}};
+})();
 /* ============================================================
    Boot, device event wiring and main loop
    ============================================================ */
@@ -90877,7 +90977,18 @@ function frame(ts) {
   if(ErrorReport.stopped)return;
   try{stepFrame(ts)}catch(error){ErrorReport.halt(error)}
 }
+// The studio startup comes before the title, once per visit. Links into a stage, co-op and other
+// worlds go straight in, and so does a player who asks for less motion.
+const STARTUP_SEEN='siege1574_startup';
+function openStartup(route){
+  if(KINGDOM||COOP||TEMP_PROFILE||route.size||[...route].length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  try{if(sessionStorage.getItem(STARTUP_SEEN))return;sessionStorage.setItem(STARTUP_SEEN,'1')}catch{return}
+  StarburnerStartup.play({src:'versions/2.9-Beta/assets/startup/starburner.mp4',volume:G.settings.vol??1,touch:Input.device==='touch',
+    done(){CombatClock.reset();if(navigator.userActivation?.hasBeenActive)AudioSys.init()}});
+}
 function stepFrame(ts) {
+  // The title, its music and its attract mode wait behind the startup.
+  if(StarburnerStartup.active()){lastT=ts;requestAnimationFrame(frame);return}
   ErrorReport.mark('clock');
   SmoothPlay.watch(ts);
   Playtime.tick(ts);
@@ -91059,6 +91170,7 @@ function boot() {
   else if(/[?&]machine=1(?:&|$)/.test(location.search))UI.act('machine');
   else if(TEMP_PROFILE||/[?&]choose=1(?:&|$)/.test(location.search))UI.show('modesel');
   UnfinishedRun.settle();
+  openStartup(route);
   requestAnimationFrame(frame);
   StudioSound.prefetch();
 }
