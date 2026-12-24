@@ -1,8 +1,9 @@
 # Coin Drop for Android
 
 An Android app that runs the game in `play/coin-drop`. Each build copies the game from
-that folder, so change the game there and rebuild. Everything works offline except the
-Mexico, China and Taiwan stops, whose photos load from those central banks' websites.
+that folder, so change the game there and rebuild. The app works
+with no internet connection. The website loads its Mexico, China and Taiwan photos from those
+central banks' sites, so the app uses the drawings in `drawings/` instead.
 
 The Starburner Studios startup in `intro/` plays before the title screen. It is only in
 the app, not on the website.

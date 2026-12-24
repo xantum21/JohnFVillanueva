@@ -27,10 +27,7 @@ final class GameAssets {
 
     static WebResourceResponse respond(AssetManager assets, WebResourceRequest request) {
         String path = request.getUrl().getPath();
-        if (!HOST.equals(request.getUrl().getHost())) {
-            return null; // A photo hosted by a central bank. Let it load from the web.
-        }
-        if (path == null || !path.startsWith("/game/")) {
+        if (!HOST.equals(request.getUrl().getHost()) || path == null || !path.startsWith("/game/")) {
             return notFound();
         }
         String file = path.substring(1);

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- No permissions: the whole game is inside the app and it never goes online. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
-    <!-- The peso, yuan and New Taiwan dollar photos load from those banks' own sites. -->
-    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"

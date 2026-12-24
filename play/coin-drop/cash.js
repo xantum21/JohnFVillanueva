@@ -80,7 +80,7 @@ function cashPhoto(c,{v,note},back=false){
     path=note ? "images/bill-"+v/100+".webp" : "images/"+usFaces[v]+(back?"-back":"-front")+".webp";
   }else if(c===currencies.EUR){
     path="cash/eur-"+(note?"note-"+v/100+(back?"-back":""):"coin-"+v)+".jpg";
-  }else if((c===currencies.JPY || c===currencies.CNY) && !note){
+  }else if((c===currencies.JPY || photoRecord(c,{v,note})?.url && c===currencies.CNY) && !note){
     const yen=c===currencies.JPY;
     const [x,y,size]=(yen?yenSheet:yuanSheet)[v], pct=n=>100*n/size+"%";
     const url=yen?cashFile("cash/yen.png"):photoRecord(c,{v,note}).url;
@@ -107,6 +107,7 @@ function cashCaption(d){
   if(d.currency==="EUR") return "Common coin faces and Europa series specimen notes © European Central Bank. Coin designs © European Union.";
   if(d.currency==="USD") return "U.S. Mint coin images and U.S. banknote scans from US Classic.";
   if(d.currency==="JPY") return "Coin photos by Tokyoship and Misogi. The ¥500 photo shows an earlier design. The gallery includes the 2024 notes.";
+  if(Object.values(cashPhotos[d.currency]||{}).some(p=>p.drawn)) return "Drawings with the real values and colours. Real designs have more detail.";
   const issuer=Object.values(cashPhotos[d.currency]||{}).find(p=>p.url);
   if(issuer) return `Images from ${issuer.author} · Internet connection required.`;
   const source=d.currency==="CAD"?"Photos from the Bank of Canada. ":"";
