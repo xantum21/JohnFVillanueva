@@ -88,13 +88,15 @@
 #jb-facts { font: 500 .87rem/1.65 var(--font-mono); white-space: pre-wrap; color: #fff1dd; }
 #jb-summary { margin-top: 1rem; font-size: clamp(1.06rem, 1.37vw, 1.2rem); line-height: 1.48; max-width: 34rem; color: #f1ebef; }
 .jb-actions { gap: .75rem; flex-wrap: wrap; margin-top: 1.55rem; }
-#johnbox--main .jb-actions button {
+#johnbox--main .jb-actions :is(button, #jb-page) {
   padding: 0 1.3rem; min-height: 2.95rem; border: 1px solid #ffffff70; border-radius: 2rem;
   gap: .58rem; font-size: 1rem; font-weight: 650; transition: background .2s, transform .2s;
 }
+#johnbox--main .jb-actions #jb-page { display: inline-flex; align-items: center; text-decoration: none; }
+#johnbox--main .jb-actions #jb-page[hidden] { display: none; }
 #johnbox--main .jb-actions #jb-listen { color: #211928; background: var(--gold); border-color: transparent; }
 #johnbox--main .jb-actions #jb-share { padding: 0; width: 2.95rem; }
-#johnbox--main .jb-actions button:hover { background: #fff2; transform: translateY(-2px); }
+#johnbox--main .jb-actions :is(button, #jb-page):hover { background: #fff2; transform: translateY(-2px); }
 #johnbox--main .jb-actions #jb-listen:hover { background: #ffe7c5; }
 #jb-message { position: absolute; top: 100%; left: 0; font-size: .9rem; padding-top: .35rem; }
 
@@ -198,7 +200,7 @@
   #jb-title { font-size: clamp(2.4rem, 5.3vw, 3.2rem); }
   #jb-summary { font-size: 1.04rem; }
   .jb-actions { gap: .5rem; }
-  #johnbox--main .jb-actions button { padding-inline: .95rem; font-size: .97rem; }
+  #johnbox--main .jb-actions :is(button, #jb-page) { padding-inline: .95rem; font-size: .97rem; }
   .jb-grid { grid-template-columns: minmax(0,1fr); gap: 2.6rem; }
   .jb-grid aside { display: contents; }
   .jb-shelf { order: -1; }
@@ -228,7 +230,7 @@
   #jb-facts { font-size: .77rem; }
   #jb-summary { margin: .75rem auto 0; max-width: 29rem; text-wrap: balance; }
   .jb-actions { margin-top: 1.15rem; }
-  #johnbox--main .jb-actions button { padding-inline: .85rem; min-height: 2.8rem; gap: .38rem; }
+  #johnbox--main .jb-actions :is(button, #jb-page) { padding-inline: .85rem; min-height: 2.8rem; gap: .38rem; }
   #johnbox--main .jb-actions #jb-share { width: 2.8rem; }
   .jb-grid { padding-block: 1.65rem 2.8rem; gap: 2rem; }
   #jb-covers { gap: .9rem; }
@@ -249,7 +251,7 @@
 }
 @media (max-width: 22rem) {
   .jb-bar a { font-size: .88rem; }
-  #johnbox--main .jb-actions button { font-size: .91rem; padding-inline: .62rem; }
+  #johnbox--main .jb-actions :is(button, #jb-page) { font-size: .91rem; padding-inline: .62rem; }
   .jb-actions #jb-about .jb-icon { display: none; }
   .jb-tile { display: block; }
   .jb-jacket { margin-bottom: .6rem; }

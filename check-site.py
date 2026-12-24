@@ -52,7 +52,7 @@ def exists(ref, page):
 
 NEW_DESIGN = {"index.html", "work.html", "life.html", "timeline.html", "contact.html", "about.html", "projects.html",
               "resume.html", "stanford-certificate.html", "berkeley-certificate.html", "play/index.html",
-              "play/johnbox/index.html", "play/john-cade/index.html", "play/study-hall/index.html", "dino-racers/index.html"}
+              "play/johnbox/index.html", "play/chasing-tomorrow/index.html", "play/john-cade/index.html", "play/study-hall/index.html", "dino-racers/index.html"}
 pages = list(html_files())
 for page in pages:
     text = open(page, encoding="utf-8", errors="ignore").read()
@@ -122,6 +122,21 @@ def check_johnbox():
             problems.append("JohnBox: missing game " + game["title"])
 
 check_johnbox()
+
+# Every song on the album page needs its MP3 and lyric times that only go forward.
+def check_album():
+    room = "play/chasing-tomorrow/"
+    with open(room + "songs.json", encoding="utf-8") as f:
+        album = json.load(f)
+    for chapter in album["chapters"]:
+        for song in chapter["songs"]:
+            if not os.path.isfile(room + "audio/" + song["file"]):
+                problems.append(f"Chasing Tomorrow: missing MP3 {song['file']}")
+            times = [line[0] for verse in song["lyrics"] for line in verse]
+            if times != sorted(times) or (times and times[-1] >= song["seconds"]):
+                problems.append(f"Chasing Tomorrow: lyric times out of order in {song['title']}")
+
+check_album()
 
 # December 2026 decisions
 for path in glob.glob("**/*", recursive=True):

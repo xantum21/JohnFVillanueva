@@ -70,7 +70,7 @@
     status.querySelector('p').textContent = 'The record shelf couldn’t load. Try refreshing, or listen directly on Suno.';
   };
   try {
-    const response = await fetch('./catalog.json?v=2');
+    const response = await fetch('./catalog.json?v=3');
     if (!response.ok) throw new Error('Catalog unavailable');
     catalog = await response.json();
     releases = catalog.releases.filter(a => a.title && /^[a-z0-9-]+$/.test(a.slug) && a.tracks?.length);
@@ -307,6 +307,9 @@
     byId('jb-facts').textContent = [album.year, album.tracks.length + (album.tracks.length === 1 ? ' track' : ' tracks'),
       Math.floor(duration / 60) + ' min ' + pad(duration % 60) + ' sec'].join('   ·   ');
     byId('jb-summary').textContent = album.summary;
+    const page = byId('jb-page');
+    page.hidden = !album.page;
+    if (album.page) page.href = album.page;
     listen.hidden = !album.tracks.some(t => available(album, t));
     byId('jb-unreleased').hidden = !listen.hidden;
     byId('jb-message').textContent = '';
