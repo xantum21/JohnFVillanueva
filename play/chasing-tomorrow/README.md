@@ -11,4 +11,4 @@ A static page at `/play/chasing-tomorrow/`. No build step. Serve the repository 
 
 ## Artwork
 
-`art/cover.webp` is the album cover. `dusk`, `night` and `dawn` are one matching coastline at three times of day, and each part of the album picks one with `scene`. The `-phone` files are crops for narrow screens.
+`art/cover.webp` is the album cover. `dusk`, `night` and `dawn` are one matching coastline at three times of day, and each part of the album picks one with `scene`. The `-phone` files are crops for narrow screens, where the scenery shows above the cover and at the start of each part.

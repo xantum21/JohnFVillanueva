@@ -6,6 +6,7 @@
   const $ = id => document.getElementById(id);
   const audio = $('audio');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = matchMedia('(max-width: 760px)');
   const SAVED = document.body.dataset.album || 'chasingTomorrow';
   const clock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
   const el = (tag, cls, text) => {
@@ -164,7 +165,12 @@
     $('now-line').textContent = album.artist;
     $('prev').disabled = i === 0;
     $('next').disabled = i === songs.length - 1;
-    rows.forEach((row, n) => row.classList.toggle('current', n === i));
+    rows.forEach((row, n) => {
+      row.classList.toggle('current', n === i);
+      if (n === i) row.firstChild.setAttribute('aria-current', 'true');
+      else row.firstChild.removeAttribute('aria-current');
+    });
+    labelSong();
     if (followLyrics) showLyrics(i);
     setScene(song.chapter.scene);
     if ('mediaSession' in navigator && 'MediaMetadata' in window) {
@@ -248,7 +254,16 @@
   const forward = () => { if (current < songs.length - 1) playSong(current + 1); };
   $('prev').addEventListener('click', back);
   $('next').addEventListener('click', forward);
+  // On a phone the song in the bar opens its lyrics; on wider screens, where the bar has a
+  // Lyrics button, it finds the song in the list.
+  function labelSong() {
+    if (current < 0) return;
+    const title = fullTitle(songs[current]);
+    $('player-song').setAttribute('aria-label', phone.matches ? `${title}, show lyrics` : `${title}, show in the track list`);
+  }
+  phone.addEventListener('change', labelSong);
   $('player-song').addEventListener('click', () => {
+    if (phone.matches) { openLyrics(current); return; }
     closeLyrics();
     rows[current].scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
   });
@@ -323,6 +338,7 @@
   function paintLyricsButtons() {
     const open = $('lyrics').open;
     $('player-lyrics').setAttribute('aria-pressed', String(open && shown === current));
+    $('player').classList.toggle('reading', open && shown === current);
     if (shown < 0) return;
     $('lyrics-play').hidden = shown === current;
     $('lyrics-play').textContent = 'Play ' + (songs[shown].en || songs[shown].title);
@@ -353,6 +369,7 @@
       opener = document.activeElement;
       $('lyrics').show();
       document.documentElement.style.overflow = 'hidden';
+      document.documentElement.classList.add('reading-lyrics');
       document.querySelector('.page').inert = true;
     }
     $('lyrics').classList.toggle('no-player', $('player').hidden);
@@ -363,6 +380,7 @@
     if (!$('lyrics').open) return;
     $('lyrics').close();
     document.documentElement.style.overflow = '';
+    document.documentElement.classList.remove('reading-lyrics');
     document.querySelector('.page').inert = false;
     paintLyricsButtons();
     opener?.focus({ preventScroll: true });
