@@ -52,7 +52,7 @@ def exists(ref, page):
 
 NEW_DESIGN = {"index.html", "work.html", "life.html", "timeline.html", "contact.html", "about.html", "projects.html",
               "resume.html", "stanford-certificate.html", "berkeley-certificate.html", "play/index.html",
-              "play/johnbox/index.html", "play/chasing-tomorrow/index.html", "play/john-cade/index.html", "play/study-hall/index.html", "dino-racers/index.html"}
+              "play/chasing-tomorrow/index.html", "play/john-cade/index.html", "play/study-hall/index.html", "dino-racers/index.html"}
 pages = list(html_files())
 for page in pages:
     text = open(page, encoding="utf-8", errors="ignore").read()
@@ -78,50 +78,6 @@ for page in NEW_DESIGN - {"404.html"}:
     url = SITE + "/" + (page[:-10] if page.endswith("index.html") else page)
     if url not in sitemap:
         problems.append(f"sitemap.xml is missing {url}")
-
-# The repository and its JSON are public. Never store a draft recording behind
-# a UI flag. Lyric sheets must belong to an explicitly listed public song.
-def check_johnbox():
-    room = "play/johnbox/"
-    with open(room + "catalog.json", encoding="utf-8") as f:
-        catalog = json.load(f)
-    with open(room + "lyrics.json", encoding="utf-8") as f:
-        sheets = json.load(f)
-    slugs, expected_sheets = set(), set()
-    uuid = r"[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}"
-    for album in catalog["releases"]:
-        slug = album["slug"]
-        if not re.fullmatch("[a-z0-9-]+", slug) or slug in slugs or slug in {"collection", "sound-lab", "soundtracks"}:
-            problems.append(f"JohnBox: invalid or duplicate slug {slug}")
-        slugs.add(slug)
-        if not album.get("tracks") or not os.path.isfile(room + album["cover"]):
-            problems.append(f"JohnBox: missing tracks or artwork for {slug}")
-        public = album.get("public") is True
-        if not public and (re.search(uuid, json.dumps(album)) or "services" in album or "sunoAlbum" in album):
-            problems.append(f"JohnBox: remove recording references from unreleased {slug}")
-        for i, track in enumerate(album["tracks"], 1):
-            tag = f"JohnBox: {slug} track {i}"
-            if not track.get("title") or not track.get("note") or not track.get("seconds", 0) > 0:
-                problems.append(tag + " needs a title, note and recorded length")
-            song = track.get("suno", "")
-            if "suno" in track and (not public or not re.fullmatch(uuid, song)):
-                problems.append(tag + " has an invalid or nonpublic Suno ID")
-            if track.get("lyrics"):
-                if not public or not song or track["lyrics"] is not True:
-                    problems.append(tag + " needs a public song ID and a separate verified lyric sheet")
-                expected_sheets.add(song)
-    if catalog["featured"] not in slugs:
-        problems.append("JohnBox: unknown featured release")
-    if set(sheets) != expected_sheets:
-        problems.append("JohnBox: missing or unlisted lyric sheet")
-    for sheet in sheets.values():
-        if not sheet or not set(sheet) <= {"en", "ja", "romaji", "translation"}:
-            problems.append("JohnBox: invalid lyric languages")
-    for game in catalog["soundtracks"]:
-        if not exists(game["href"], room + "index.html"):
-            problems.append("JohnBox: missing game " + game["title"])
-
-check_johnbox()
 
 # Every song on the album page needs its MP3 and lyric times that only go forward.
 def check_album():
