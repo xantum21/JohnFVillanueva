@@ -1,0 +1,49 @@
+<!-- Starburner Studios startup, shown before the title screen. Tap, press a key or go Back to skip it. -->
+<style>
+#intro{position:fixed;inset:0;z-index:99;overflow:hidden;background:#000;transition:opacity .35s,background-color .5s}
+#intro.night{background:#0d112f} /* the video's own backdrop, which fades from and to black */
+#intro.done{opacity:0;pointer-events:none}
+#intro video{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:100%;object-fit:cover}
+/* On a tall screen, zoom until the logo fills the width and blend the top and bottom edges away. */
+@media (max-aspect-ratio:5/4){
+  #intro video{width:155vw;height:auto;aspect-ratio:16/9;
+    -webkit-mask-image:linear-gradient(transparent,#000 16%,#000 86%,transparent);
+    mask-image:linear-gradient(transparent,#000 16%,#000 86%,transparent)}
+}
+/* On a phone held sideways, show the full height and blend the left and right edges away. */
+@media (min-aspect-ratio:16/9){
+  #intro video{width:auto;height:100%;aspect-ratio:16/9;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+}
+</style>
+<div id="intro" role="button" aria-label="Starburner Studios. Skip intro."><video src="starburner.mp4" playsinline disablepictureinpicture></video></div>
+<script>
+(function(){
+  var intro=document.getElementById("intro"), video=intro.querySelector("video"), over=false;
+  function finish(){
+    if(over) return;
+    over=true;
+    clearTimeout(stalled);
+    document.removeEventListener("keydown",skip,true);
+    document.removeEventListener("visibilitychange",follow);
+    intro.classList.add("done");
+    video.pause();
+    setTimeout(function(){ intro.remove(); },400);
+  }
+  function skip(e){ e.preventDefault(); e.stopImmediatePropagation(); finish(); }
+  function play(){ video.play().catch(function(e){ if(e.name!=="AbortError") finish(); }); }
+  function follow(){ if(document.hidden) video.pause(); else play(); }
+  // Never let a video problem keep anyone out of the game.
+  var stalled=setTimeout(finish,5000);
+  video.addEventListener("playing",function(){ clearTimeout(stalled); });
+  video.addEventListener("timeupdate",function(){ intro.classList.toggle("night",video.currentTime>.1 && video.duration-video.currentTime>.8); });
+  video.addEventListener("ended",finish);
+  video.addEventListener("error",finish);
+  intro.addEventListener("click",skip);
+  document.addEventListener("keydown",skip,true);
+  document.addEventListener("visibilitychange",follow);
+  try{ video.muted=JSON.parse(localStorage.getItem("coindrop.settings")||"{}").sfx===false; }catch(e){}
+  play();
+})();
+</script>
