@@ -48564,6 +48564,58 @@ const Theater=(()=>{
   return true
  }
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // The commercial follows the "Get the full game" card at the end of a won run. done always runs once:
+ // at the end, on Skip, or when it cannot play. A stalled connection never holds the results back.
+ const COMMERCIAL='/play/manila/versions/2.9-Beta/assets/trailer/commercial.mp4',CARD_TIME=8000;
+ const advertised=()=>!!COMMERCIAL&&!reduced()&&!navigator.connection?.saveData;
+ function commercial(done=()=>{}){
+  if(close||Finale.active||!advertised()){done();return false}
+  const video=document.createElement('video');
+  if(!video.canPlayType?.('video/mp4')){done();return false}
+  const stage=$('stage'),box=document.createElement('div'),btn=document.createElement('button'),opened=performance.now();
+  const run=projection={ready:false,offset:0,score:null};
+  let timer,held=false;
+  box.id='projector';box.className='feature-film commercial';
+  box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Manila 1574 commercial');
+  btn.type='button';btn.id='film-skip';btn.textContent='Skip';Prompts.tag(btn,'back');Prompts.tag(box,'pause');
+  function end(){
+   if(projection!==run)return;
+   clearTimeout(timer);document.removeEventListener('visibilitychange',visibility);
+   video.onended=video.onerror=video.ontimeupdate=null;
+   video.pause();video.removeAttribute('src');video.load?.();
+   projection=null;close=holdFilm=null;box.remove();stage.inert=false;Input.settle(600);WinCard.arm();
+   done()
+  }
+  // The press that closed the card must not also skip this.
+  const skip=()=>{if(performance.now()-opened>600)end()};
+  function watch(){clearTimeout(timer);if(!held&&!document.hidden)timer=setTimeout(end,9000)}
+  function roll(){
+   if(projection!==run||held||document.hidden)return;
+   watch();
+   video.play().catch(error=>{
+    if(projection!==run||error.name==='AbortError')return;
+    // A controller press does not count as permission for sound, so it plays silently.
+    if(error.name!=='NotAllowedError'||video.muted)return end();
+    video.muted=true;roll()
+   })
+  }
+  function visibility(){if(document.hidden){clearTimeout(timer);video.pause()}else roll()}
+  close=skip;btn.onclick=skip;
+  holdFilm=()=>{
+   held=!held;box.classList.toggle('paused',held);
+   if(held){clearTimeout(timer);video.pause()}else roll()
+  };
+  video.playsInline=true;video.preload='auto';
+  video.volume=clamp(G.settings.vol??.6,0,1);video.muted=!video.volume;
+  video.setAttribute('aria-label','Manila 1574 commercial');
+  video.onended=video.onerror=end;video.ontimeupdate=watch;
+  box.append(video,btn);document.body.appendChild(box);
+  stage.inert=true;Input.settle(600);btn.focus({preventScroll:true});
+  MusicSys.endTrack(.035);
+  document.addEventListener('visibilitychange',visibility);
+  video.src=COMMERCIAL;roll();
+  return true
+ }
  let projection=null;
  // While the poster is up, keep both the outgoing cue and the score silent.
  // The first playing event starts the bells at zero. A resumed stream alone
@@ -48611,14 +48663,16 @@ const Theater=(()=>{
     if(savedPosition===undefined)MusicSys.positions.delete(f.score);
     else MusicSys.positions.set(f.score,savedPosition)
    }
-   if(onReturn)onReturn();
+   if(onReturn&&!FILMS)commercial(onReturn);
+   else if(onReturn)onReturn();
    else focus?.focus?.({preventScroll:true})
   }
   function fallback(){
    if(!live()||still)return;
    still=true;detach();box.classList.remove('paused');box.classList.add('still');
    if(onReturn)btn.textContent='Continue';
-   btn.focus({preventScroll:true})
+   btn.focus({preventScroll:true});
+   if(!FILMS&&onReturn&&advertised())timer=setTimeout(function next(){if(document.hidden)timer=setTimeout(next,1000);else finish()},CARD_TIME)
   }
   function watch(){
    clearTimeout(timer);
@@ -48761,7 +48815,7 @@ const Theater=(()=>{
    if(silver[h]?.[key])return project(h,key);
  }
  const track=()=>projection?(projection.ready?projection.score:null):close?'second_bell':'theater4';
- return {archivePrice,buy,open,select,replay,replayFeature,betaCut,feature,story,schedule,begin,tick,victory,track,scoreOffset:()=>projection?.offset||0,active:()=>!!close,skip:()=>close?.(),toggle}
+ return {archivePrice,buy,open,select,replay,replayFeature,betaCut,feature,story,schedule,begin,tick,victory,commercial,advertised,CARD_TIME,track,scoreOffset:()=>projection?.offset||0,active:()=>!!close,skip:()=>close?.(),toggle}
 })()
 // Personal bests are whole runs. Never combine a time from one run with
 // a wave or kill count from another. Mastery only changes presentation.

@@ -48575,6 +48575,58 @@ const Theater=(()=>{
   return true
  }
  const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // The commercial follows the "Get the full game" card at the end of a won run. done always runs once:
+ // at the end, on Skip, or when it cannot play. A stalled connection never holds the results back.
+ const COMMERCIAL='versions/2.9-Beta/assets/trailer/commercial.mp4',CARD_TIME=8000;
+ const advertised=()=>!!COMMERCIAL&&!reduced()&&!navigator.connection?.saveData;
+ function commercial(done=()=>{}){
+  if(close||Finale.active||!advertised()){done();return false}
+  const video=document.createElement('video');
+  if(!video.canPlayType?.('video/mp4')){done();return false}
+  const stage=$('stage'),box=document.createElement('div'),btn=document.createElement('button'),opened=performance.now();
+  const run=projection={ready:false,offset:0,score:null};
+  let timer,held=false;
+  box.id='projector';box.className='feature-film commercial';
+  box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Manila 1574 commercial');
+  btn.type='button';btn.id='film-skip';btn.textContent='Skip';Prompts.tag(btn,'back');Prompts.tag(box,'pause');
+  function end(){
+   if(projection!==run)return;
+   clearTimeout(timer);document.removeEventListener('visibilitychange',visibility);
+   video.onended=video.onerror=video.ontimeupdate=null;
+   video.pause();video.removeAttribute('src');video.load?.();
+   projection=null;close=holdFilm=null;box.remove();stage.inert=false;Input.settle(600);WinCard.arm();
+   done()
+  }
+  // The press that closed the card must not also skip this.
+  const skip=()=>{if(performance.now()-opened>600)end()};
+  function watch(){clearTimeout(timer);if(!held&&!document.hidden)timer=setTimeout(end,9000)}
+  function roll(){
+   if(projection!==run||held||document.hidden)return;
+   watch();
+   video.play().catch(error=>{
+    if(projection!==run||error.name==='AbortError')return;
+    // A controller press does not count as permission for sound, so it plays silently.
+    if(error.name!=='NotAllowedError'||video.muted)return end();
+    video.muted=true;roll()
+   })
+  }
+  function visibility(){if(document.hidden){clearTimeout(timer);video.pause()}else roll()}
+  close=skip;btn.onclick=skip;
+  holdFilm=()=>{
+   held=!held;box.classList.toggle('paused',held);
+   if(held){clearTimeout(timer);video.pause()}else roll()
+  };
+  video.playsInline=true;video.preload='auto';
+  video.volume=clamp(G.settings.vol??.6,0,1);video.muted=!video.volume;
+  video.setAttribute('aria-label','Manila 1574 commercial');
+  video.onended=video.onerror=end;video.ontimeupdate=watch;
+  box.append(video,btn);document.body.appendChild(box);
+  stage.inert=true;Input.settle(600);btn.focus({preventScroll:true});
+  MusicSys.endTrack(.035);
+  document.addEventListener('visibilitychange',visibility);
+  video.src=COMMERCIAL;roll();
+  return true
+ }
  let projection=null;
  // While the poster is up, keep both the outgoing cue and the score silent.
  // The first playing event starts the bells at zero. A resumed stream alone
@@ -48622,14 +48674,16 @@ const Theater=(()=>{
     if(savedPosition===undefined)MusicSys.positions.delete(f.score);
     else MusicSys.positions.set(f.score,savedPosition)
    }
-   if(onReturn)onReturn();
+   if(onReturn&&!FILMS)commercial(onReturn);
+   else if(onReturn)onReturn();
    else focus?.focus?.({preventScroll:true})
   }
   function fallback(){
    if(!live()||still)return;
    still=true;detach();box.classList.remove('paused');box.classList.add('still');
    if(onReturn)btn.textContent='Continue';
-   btn.focus({preventScroll:true})
+   btn.focus({preventScroll:true});
+   if(!FILMS&&onReturn&&advertised())timer=setTimeout(function next(){if(document.hidden)timer=setTimeout(next,1000);else finish()},CARD_TIME)
   }
   function watch(){
    clearTimeout(timer);
@@ -48772,7 +48826,7 @@ const Theater=(()=>{
    if(silver[h]?.[key])return project(h,key);
  }
  const track=()=>projection?(projection.ready?projection.score:null):close?'second_bell':'theater4';
- return {archivePrice,buy,open,select,replay,replayFeature,betaCut,feature,story,schedule,begin,tick,victory,track,scoreOffset:()=>projection?.offset||0,active:()=>!!close,skip:()=>close?.(),toggle}
+ return {archivePrice,buy,open,select,replay,replayFeature,betaCut,feature,story,schedule,begin,tick,victory,commercial,advertised,CARD_TIME,track,scoreOffset:()=>projection?.offset||0,active:()=>!!close,skip:()=>close?.(),toggle}
 })()
 // Personal bests are whole runs. Never combine a time from one run with
 // a wave or kill count from another. Mastery only changes presentation.
@@ -91191,7 +91245,7 @@ function boot() {
 const Slice=(()=>{
  const LAST=WAVES.length,RIFT_LEVEL=15,BOSS_HEALTH={easy:1.35,medium:1.35};
  const NOTE={mateo:'Close range',datu:'Medium range',diego:'Long range'};
- let hero='datu',point=null,stage='street',art=0,tally={kills:0,time:0},shut=0,leaving=0,falls=0,form=0;
+ let hero='datu',point=null,stage='street',art=0,tally={kills:0,time:0},shut=0,leaving=0,falls=0,form=0,advert=null;
  // The way back in is kept on disk too: phones reload a page they have not shown for a while.
  const KEPT='slice-run';
  function keep(){try{point?localStorage.setItem(KEPT,JSON.stringify({v:1,hero,stage,falls,point})):localStorage.removeItem(KEPT)}catch{}}
@@ -91241,6 +91295,7 @@ const Slice=(()=>{
    return '<div class="slice-stats"><span><b>'+fmtTime(tally.time)+'</b>Time</span><span><b>'+tally.kills+'</b>Enemies</span><span><b>'+tally.level+'</b>Level</span></div>';
  }
  function note(){tally={kills:G.p.kills,time:G.runTime,level:G.p.level}}
+ const FULL=name=>'<p class="slice-full"><b>Get the full game to unlock the ending!</b><br>Work in progress. '+name+'’s ending is coming with the full desktop game.</p>';
  const others=()=>Object.keys(NOTE).filter(h=>h!==hero).map(h=>'<button class="btn next-card" data-act="slice-hero" data-arg="'+h+'"><img alt="" src="'+iconURL(SPR[h].portrait||SPR[h].r[0])+'"><span>Try '+esc(HEROES[h].name)+'<small>'+NOTE[h]+'</small></span></button>').join('');
 
  /* ---------- the road ---------- */
@@ -91314,9 +91369,24 @@ const Slice=(()=>{
  function won(){
    note();stage='won';point=null;keep();
    sfx('victory');
+   if(!Theater.advertised())return results();
+   // The word about the full game comes first, then the commercial, then the results.
+   const mine=advert={},name=esc(HEROES[hero].name);
+   screen('<h2>The rift is closed</h2><p>'+name+' steps back into Manila as the sun comes up over the bay.</p>'+FULL(name)+
+     '<div class="slice-row">'+button('slice-advert','Continue',true)+'</div>',false);
+   setTimeout(function next(){
+     if(advert!==mine||UI.current!=='slice')return;
+     if(document.hidden)setTimeout(next,1000);else commercial();
+   },Theater.CARD_TIME);
+ }
+ function commercial(){
+   if(!advert)return;
+   advert=null;Theater.commercial(results);
+ }
+ function results(){
    screen('<h2>The rift is closed</h2><p>'+esc(HEROES[hero].name)+' steps back into Manila as the sun comes up over the bay. Far away, another sky begins to crack.</p>'+stats()+
      '<div class="slice-row">'+others()+button('slice-again','Play again',true)+'</div>'+
-     '<p class="slice-full"><b>Get the full game to unlock the ending!</b><br>Work in progress. '+esc(HEROES[hero].name)+'’s ending is coming with the full desktop game.</p>',false);
+     FULL(esc(HEROES[hero].name)),false);
  }
  function lost(){
    note();falls++;keep();
@@ -91342,7 +91412,7 @@ const Slice=(()=>{
    if(outcome==='victory')setTimeout(won,0);else lost();
    return true;
  }
- function home(){leave();point=null;keep();stage='street';G.state='menu';UI.show('menu')}
+ function home(){advert=null;leave();point=null;keep();stage='street';G.state='menu';UI.show('menu')}
  function act(a,arg){
    const cur=UI.current;
    if(cur==='slice'){
@@ -91362,6 +91432,7 @@ const Slice=(()=>{
      if(!a.startsWith('slice-'))return true;
      sfx('click');
      if(a==='slice-through')through();
+     else if(a==='slice-advert')commercial();
      else if(a==='slice-retry')retry();
      else if(a==='slice-drop')home();
      else if(a==='slice-easy'){Difficulty.choose('easy');retry()}
